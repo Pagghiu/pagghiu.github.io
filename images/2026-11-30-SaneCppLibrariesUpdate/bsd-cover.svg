@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="600" viewBox="0 0 1470 600" role="img" aria-labelledby="title description">
+  <title id="title">Sane C++ on BSD</title>
+  <desc id="description">Experimental support for NetBSD 11, FreeBSD 15.1, and OpenBSD 8.0 on amd64 and ARM64.</desc>
+  <defs>
+    <linearGradient id="background" x2="100%" y2="100%">
+      <stop stop-color="#1b1234"/>
+      <stop offset="1" stop-color="#081424"/>
+    </linearGradient>
+    <linearGradient id="brand">
+      <stop stop-color="#a43de0"/>
+      <stop offset="1" stop-color="#365aff"/>
+    </linearGradient>
+    <linearGradient id="tile" x2="0%" y2="100%">
+      <stop stop-color="#21223f"/>
+      <stop offset="1" stop-color="#13213a"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#adbdff" stroke-opacity=".10"/>
+    </pattern>
+  </defs>
+  <rect width="1470" height="600" fill="url(#background)"/>
+  <rect width="1470" height="600" fill="url(#grid)"/>
+  <g fill="none" stroke-width="2">
+    <circle cx="1300" cy="-95" r="220" stroke="#9055df" stroke-opacity=".29"/>
+    <circle cx="1300" cy="-95" r="275" stroke="#694dec" stroke-opacity=".23"/>
+    <circle cx="1300" cy="-95" r="330" stroke="#508afb" stroke-opacity=".16"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <rect x="76" y="49" width="74" height="74" rx="19" fill="url(#brand)"/>
+    <text x="113" y="95" text-anchor="middle" fill="#a3eaff" font-size="26" font-weight="700">SC++</text>
+    <text x="174" y="95" fill="#b9c9e6" font-size="23" font-weight="700" letter-spacing="3">SANE C++ LIBRARIES</text>
+    <text x="72" y="224" fill="#f3f6ff" font-size="93" font-weight="700" letter-spacing="-3">Sane C++ on <tspan fill="#87e1ff">BSD</tspan></text>
+    <g fill="url(#tile)" stroke="#6b78a9" stroke-opacity=".55" stroke-width="2">
+      <rect x="76" y="270" width="422" height="164" rx="20"/>
+      <rect x="524" y="270" width="422" height="164" rx="20"/>
+      <rect x="972" y="270" width="422" height="164" rx="20"/>
+    </g>
+    <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M119 374v-51l26 11 26-11v51m-52-30 26 11 26-11" stroke="#c7a6ff"/>
+      <path d="M567 352l25-29 27 29-27 28zm0 0h52m-27-29v57" stroke="#aab9ff"/>
+      <path d="M1041 321l27 16v30l-27 16-27-16v-30zm-27 16 27 15 27-15m-27 15v31" stroke="#88dfff"/>
+    </g>
+    <g fill="#f3f6ff" font-size="42" font-weight="700">
+      <text x="198" y="346">NetBSD</text>
+      <text x="646" y="346">FreeBSD</text>
+      <text x="1094" y="346">OpenBSD</text>
+    </g>
+    <g fill="#c6d5f1" font-family="Menlo, Consolas, monospace" font-size="31">
+      <text x="198" y="396">11</text>
+      <text x="646" y="396">15.1</text>
+      <text x="1094" y="396">8.0</text>
+    </g>
+    <rect x="76" y="466" width="1318" height="68" rx="15" fill="#1d2c48" stroke="#647da7" stroke-opacity=".6"/>
+    <g font-size="26" font-weight="700">
+      <text x="105" y="509" fill="#f0f5ff">amd64 <tspan fill="#8ca4cb">&#183;</tspan> ARM64</text>
+      <text x="1365" y="509" text-anchor="end" fill="#9ae2ff">Experimental support</text>
+    </g>
+  </g>
+</svg>
