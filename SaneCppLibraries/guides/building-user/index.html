@@ -176,16 +176,19 @@ file read or formatter.</p>
 <h2 id="account-for-platform-libraries">Account for platform libraries</h2>
 <p>The unity build selects platform implementations at compile time. Depending on the libraries used, a target may need:</p>
 <ul>
-<li>Apple system frameworks such as CoreFoundation or CoreServices;</li>
-<li>Linux system libraries such as <code>dl</code> and <code>pthread</code>;</li>
+<li>Apple system frameworks such as CoreFoundation or CoreServices.</li>
+<li>Linux system libraries such as <code>dl</code> and <code>pthread</code>.</li>
+<li>NetBSD system libraries such as <code>execinfo</code> and <code>pthread</code>. The base system provides the dynamic loader API and digest routines.</li>
+<li>FreeBSD system libraries such as <code>dl</code>, <code>execinfo</code>, <code>md</code>, and <code>pthread</code>.</li>
+<li>OpenBSD system libraries such as <code>execinfo</code> and <code>pthread</code>. OpenSSL 3 is an optional package runtime.</li>
 <li>Windows system libraries, many of which are selected by the headers with <code>#pragma comment(lib, ...)</code>.</li>
 </ul>
 <p>Start from the link settings used by the corresponding repository example or test rather than adding every possible
 system library. This keeps a small consumer target honest about what it actually uses.</p>
 <h2 id="plugins-need-exported-library-symbols">Plugins need exported library symbols</h2>
 <p>When using <a href="/SaneCppLibraries/libraries/plugin/">Plugin</a> without <code>SC::Build</code>, define <code>SC_EXPORT_LIBRARY_&lt;LIBRARY&gt;=1</code> in the host for
-each Sane C++ library that a plugin must resolve. Linux hosts also need exported executable symbols, normally through
-<code>-rdynamic</code>.</p>
+each Sane C++ library that a plugin must resolve. Linux, NetBSD, FreeBSD, and OpenBSD hosts also need exported executable
+symbols, normally through <code>-rdynamic</code>.</p>
 <h2 id="when-to-use-sc-build">When to use SC::Build</h2>
 <p>Your existing build system remains a valid choice. Use <a href="/SaneCppLibraries/guides/build/">SC::Build</a> when its C++ build descriptions,
 native backend, cross-target profiles, or package-managed toolchains remove work from your project. The external-use

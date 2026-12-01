@@ -184,9 +184,13 @@ struct&#160;</td><td class="memItemRight" valign="bottom"><b>FiberScheduler</b><
 <tr class="memitem:aacb5b2cefd886c62471a0c605ba828e7" id="r_aacb5b2cefd886c62471a0c605ba828e7"><td class="memItemLeft" align="right" valign="top"><a id="aacb5b2cefd886c62471a0c605ba828e7" name="aacb5b2cefd886c62471a0c605ba828e7"></a>
 struct&#160;</td><td class="memItemRight" valign="bottom"><b>FiberVirtualStack</b></td></tr>
 <tr class="separator:aacb5b2cefd886c62471a0c605ba828e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54d22181b386aef2c8a9100d4d8b95b2" id="r_a54d22181b386aef2c8a9100d4d8b95b2"><td class="memItemLeft" align="right" valign="top"><a id="a54d22181b386aef2c8a9100d4d8b95b2" name="a54d22181b386aef2c8a9100d4d8b95b2"></a>
+struct&#160;</td><td class="memItemRight" valign="bottom"><b>FiberStackClassInternal</b></td></tr>
+<tr class="separator:a54d22181b386aef2c8a9100d4d8b95b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Caller-owned stack storage used by fiber contexts. </p>
+<p>OpenBSD registers full pages inside the supplied raw span during context creation. Reserve <a class="el" href="structSC_1_1FiberVirtualStack.html" title="Virtual-memory-backed stack storage with an optional no-access guard page below the stack.">FiberVirtualStack</a> or <a class="el" href="structSC_1_1FiberStackClass.html" title="Virtual-memory-backed fixed-size stack slots with caller-controlled capacity.">FiberStackClass</a> storage when the creating thread has an alternate signal stack. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a93ab8175696b1ca6adf949bd73adc838" name="a93ab8175696b1ca6adf949bd73adc838"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a93ab8175696b1ca6adf949bd73adc838">&#9670;&#160;</a></span>highWaterUsedBytes()</h2>

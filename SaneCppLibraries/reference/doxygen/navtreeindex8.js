@@ -1,5 +1,8 @@
 var NAVTREEINDEX8 =
 {
+"structSC_1_1FileSystemIterator.html#ad48b96d1532d88815ab00f6397028588":[17,10,0,4],
+"structSC_1_1FileSystemIterator.html#af1efa7365fb46b74b8af53f4b340a968":[17,10,0,3],
+"structSC_1_1FileSystemIterator.html#af1efa7365fb46b74b8af53f4b340a968a0b27918290ff5323bea1e3b78a9cf04e":[17,10,0,3,1],
 "structSC_1_1FileSystemIterator.html#af1efa7365fb46b74b8af53f4b340a968ae73cda510e8bb947f7e61089e5581494":[17,10,0,3,0],
 "structSC_1_1FileSystemIterator.html#afff35fe653ef12bf2fa5663bd407f83c":[17,10,0,9],
 "structSC_1_1FileSystemIterator_1_1Entry.html":[17,10,0,0],
@@ -38,6 +41,7 @@ var NAVTREEINDEX8 =
 "structSC_1_1FileSystemWatcher.html#a97111929c4c1ba3be0f8659b9cdc3fe0a35e0c8c0b180c95d4e122e55ed62cc64":[17,11,0,5,0],
 "structSC_1_1FileSystemWatcher.html#a97111929c4c1ba3be0f8659b9cdc3fe0ae0ff1b3de115701e9f3074c8331167cf":[17,11,0,5,1],
 "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61a":[17,11,0,4],
+"structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aa094674ed3ef428680c15e3a3d77523ea":[17,11,0,4,3],
 "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8":[17,11,0,4,2],
 "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aaf3c453771235a3922b016a08ed31a5f2":[17,11,0,4,1],
 "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aaf4ec5f57bd4d31b803312d873be40da9":[17,11,0,4,0],
@@ -47,10 +51,11 @@ var NAVTREEINDEX8 =
 "structSC_1_1FileSystemWatcherAsyncT.html":[17,11,1],
 "structSC_1_1FileSystemWatcher_1_1EventLoopRunner.html":[17,11,0,0],
 "structSC_1_1FileSystemWatcher_1_1FolderWatcher.html":[17,11,0,1],
-"structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#a5e385be5f0997604bb77b0d199855e44":[17,11,0,1,3],
+"structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#a5e385be5f0997604bb77b0d199855e44":[17,11,0,1,4],
 "structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#a8418e0fd0109efe765c12a9ad281c4be":[17,11,0,1,0],
-"structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#a9cab21b55295768586011f1ae0f597ae":[17,11,0,1,2],
-"structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#aa4276c5e53745476ce324e651ca4e1bf":[17,11,0,1,1],
+"structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#a9cab21b55295768586011f1ae0f597ae":[17,11,0,1,3],
+"structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#aa4276c5e53745476ce324e651ca4e1bf":[17,11,0,1,2],
+"structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#abd49a1aedde1d6442e28813def7235ba":[17,11,0,1,1],
 "structSC_1_1FileSystemWatcher_1_1Notification.html":[17,11,0,2],
 "structSC_1_1FileSystemWatcher_1_1Notification.html#a00dcc4776aefcb4f56b11979375e08f2":[17,11,0,2,3],
 "structSC_1_1FileSystemWatcher_1_1Notification.html#a07b9b9525e5acdc1bce17be7f2e16c28":[17,11,0,2,5],
@@ -244,10 +249,5 @@ var NAVTREEINDEX8 =
 "structSC_1_1HttpClientRequest.html#a85bd0be3287fa3a2e6fa50019881859c":[17,15,14,0],
 "structSC_1_1HttpClientRequestBody.html":[17,15,7],
 "structSC_1_1HttpClientRequestBody.html#a34821d4cdb311d97df957d17c7dd1131":[17,15,7,1],
-"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049":[17,15,7,0],
-"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049a223164ab00e03ba0f505a16351dcb17b":[17,15,7,0,2],
-"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049aa8260b79f5af623ed6a7995a34eb736a":[17,15,7,0,0],
-"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049afce63842f5907822a26e97e971bf0c72":[17,15,7,0,1],
-"structSC_1_1HttpClientRequestBodyProvider.html":[17,15,16],
-"structSC_1_1HttpClientRequestBodyProvider.html#acbebce02291fdf29d2f9fe7ed210008b":[17,15,16,0]
+"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049":[17,15,7,0]
 };

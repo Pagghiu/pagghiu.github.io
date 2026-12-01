@@ -125,6 +125,7 @@ $(function(){initNavTree('structSC_1_1FileSystemWatcher_1_1FolderWatcher.html','
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="#friends">Friends</a> &#124;
 <a href="structSC_1_1FileSystemWatcher_1_1FolderWatcher-members.html">List of all members</a>  </div>
@@ -142,12 +143,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8418e0fd0109efe765c12a9ad281c4be" id="r_a8418e0fd0109efe765c12a9ad281c4be"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8418e0fd0109efe765c12a9ad281c4be">FolderWatcher</a> (Span&lt; char &gt; subFolderRelativePathsBuffer={})</td></tr>
 <tr class="memdesc:a8418e0fd0109efe765c12a9ad281c4be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a folder watcher.  <br /></td></tr>
 <tr class="separator:a8418e0fd0109efe765c12a9ad281c4be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd49a1aedde1d6442e28813def7235ba" id="r_abd49a1aedde1d6442e28813def7235ba"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd49a1aedde1d6442e28813def7235ba">FolderWatcher</a> (Span&lt; char &gt; subFolderRelativePathsBuffer, Span&lt; char &gt; entryStorage)</td></tr>
+<tr class="memdesc:abd49a1aedde1d6442e28813def7235ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supplies optional storage for more watched entries on BSD.  <br /></td></tr>
+<tr class="separator:abd49a1aedde1d6442e28813def7235ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9cab21b55295768586011f1ae0f597ae" id="r_a9cab21b55295768586011f1ae0f597ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSC_1_1ResultFileSystemWatcher.html">ResultFileSystemWatcher</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9cab21b55295768586011f1ae0f597ae">stopWatching</a> ()</td></tr>
 <tr class="memdesc:a9cab21b55295768586011f1ae0f597ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop watching this directory.  <br /></td></tr>
 <tr class="separator:a9cab21b55295768586011f1ae0f597ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa4276c5e53745476ce324e651ca4e1bf" id="r_aa4276c5e53745476ce324e651ca4e1bf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4276c5e53745476ce324e651ca4e1bf">setDebugName</a> (const char *debugName)</td></tr>
 <tr class="memdesc:aa4276c5e53745476ce324e651ca4e1bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets debug name for <a class="el" href="structSC_1_1AsyncExternalCompletion.html" title="Integrates externally-submitted completion based operations with AsyncEventLoop.">AsyncExternalCompletion</a> used on Windows (used only for debug purposes)  <br /></td></tr>
 <tr class="separator:aa4276c5e53745476ce324e651ca4e1bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a5a4fa957b9787c7bf9a1e1fb8ea6ee35" id="r_a5a4fa957b9787c7bf9a1e1fb8ea6ee35"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a4fa957b9787c7bf9a1e1fb8ea6ee35">entryStorageSize</a> (size_t numberOfEntries)</td></tr>
+<tr class="memdesc:a5a4fa957b9787c7bf9a1e1fb8ea6ee35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Byte storage sufficient for at least <code>numberOfEntries</code> BSD entries, or zero if the size overflows.  <br /></td></tr>
+<tr class="separator:a5a4fa957b9787c7bf9a1e1fb8ea6ee35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -170,7 +180,7 @@ template&lt;typename T_AsyncEventLoop &gt; </td></tr>
 <p>While in use, the address of this object must not change, as it's inserted in a linked list. </p><dl class="section note"><dt>Note</dt><dd>You can create an <a class="el" href="structSC_1_1ArenaMap.html" title="A sparse vector keeping objects at a stable memory location.">SC::ArenaMap</a> to create a buffer of these objects, that can be easily reused. </dd></dl>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a8418e0fd0109efe765c12a9ad281c4be" name="a8418e0fd0109efe765c12a9ad281c4be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8418e0fd0109efe765c12a9ad281c4be">&#9670;&#160;</a></span>FolderWatcher()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8418e0fd0109efe765c12a9ad281c4be">&#9670;&#160;</a></span>FolderWatcher() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -187,14 +197,72 @@ template&lt;typename T_AsyncEventLoop &gt; </td></tr>
 <p>Constructs a folder watcher. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">subFolderRelativePathsBuffer</td><td>User provided buffer used to sub-folders relative paths. When an empty span is passed, the internal 1Kb buffer is used. This buffer is used on Linux only when watching folders recursively, it's unused on Windows / macOS. </td></tr>
+    <tr><td class="paramname">subFolderRelativePathsBuffer</td><td>User provided buffer used to sub-folders relative paths. When an empty span is passed, the internal 4 KiB buffer is used. This buffer is used for recursive paths on Linux and BSD; it is unused on Windows and macOS. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
+<a id="abd49a1aedde1d6442e28813def7235ba" name="abd49a1aedde1d6442e28813def7235ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd49a1aedde1d6442e28813def7235ba">&#9670;&#160;</a></span>FolderWatcher() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SC::FileSystemWatcher::FolderWatcher::FolderWatcher </td>
+          <td>(</td>
+          <td class="paramtype">Span&lt; char &gt;</td>          <td class="paramname"><span class="paramname"><em>subFolderRelativePathsBuffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Span&lt; char &gt;</td>          <td class="paramname"><span class="paramname"><em>entryStorage</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Supplies optional storage for more watched entries on BSD. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subFolderRelativePathsBuffer</td><td>Optional storage for relative path components. </td></tr>
+    <tr><td class="paramname">entryStorage</td><td>Optional byte storage for native entries and reconciliation marks. It must not overlap the path buffer or be used for anything else until this watcher is stopped. Other platforms ignore it. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>On BSD, use entryStorageSize(numberOfEntries) to reserve enough bytes for the requested entries, including the root; a zero-length span selects the built-in storage. </dd></dl>
+
+</div>
+</div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5a4fa957b9787c7bf9a1e1fb8ea6ee35" name="a5a4fa957b9787c7bf9a1e1fb8ea6ee35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a4fa957b9787c7bf9a1e1fb8ea6ee35">&#9670;&#160;</a></span>entryStorageSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr size_t SC::FileSystemWatcher::FolderWatcher::entryStorageSize </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>numberOfEntries</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Byte storage sufficient for at least <code>numberOfEntries</code> BSD entries, or zero if the size overflows. </p>
+
+</div>
+</div>
 <a id="aa4276c5e53745476ce324e651ca4e1bf" name="aa4276c5e53745476ce324e651ca4e1bf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa4276c5e53745476ce324e651ca4e1bf">&#9670;&#160;</a></span>setDebugName()</h2>
 

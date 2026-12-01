@@ -1,5 +1,10 @@
 var NAVTREEINDEX11 =
 {
+"structSC_1_1SocketDescriptor.html#ac2cecb26db1f2f4cfd168e2f4bce397b":[17,17,3,1],
+"structSC_1_1SocketDescriptor.html#af0d26790abd6ca235bf0b4b5e835dc09":[17,17,3,3],
+"structSC_1_1SocketErrorContext_1_1ActualBytes.html":[17,17,8,0],
+"structSC_1_1SocketErrorContext_1_1RequiredBytes.html":[17,17,8,1],
+"structSC_1_1SocketErrorContext_1_1ResolverError.html":[17,17,8,2],
 "structSC_1_1SocketFlags.html":[17,17,0],
 "structSC_1_1SocketFlags.html#a357d032950bdf447d6c95bcfe9f1600e":[17,17,0,5],
 "structSC_1_1SocketFlags.html#a357d032950bdf447d6c95bcfe9f1600ea4c9f6424d4cdbf38ac35c8bdf3d17488":[17,17,0,5,0],
@@ -244,10 +249,5 @@ var NAVTREEINDEX11 =
 "structSC_1_1Time_1_1HighResolutionCounter.html#adf96060ea29a8b88c52bb7da8c9a1865":[17,28,7,5],
 "structSC_1_1Time_1_1Milliseconds.html":[17,28,1],
 "structSC_1_1Time_1_1Monotonic.html":[17,28,5],
-"structSC_1_1Time_1_1Monotonic.html#a277cbcb5a698e6c5695b494aec858d34":[17,28,5,2],
-"structSC_1_1Time_1_1Monotonic.html#a89d4f6f7cd5b0a5989a369a7ac5cfee9":[17,28,5,1],
-"structSC_1_1Time_1_1Monotonic.html#ad041506edaed5b5d23e98d5d1bec3c9c":[17,28,5,0],
-"structSC_1_1Time_1_1Nanoseconds.html":[17,28,0],
-"structSC_1_1Time_1_1Realtime.html":[17,28,6],
-"structSC_1_1Time_1_1Realtime.html#a37e286bfe70f015504904f624bc1d7a8":[17,28,6,2]
+"structSC_1_1Time_1_1Monotonic.html#a277cbcb5a698e6c5695b494aec858d34":[17,28,5,2]
 };

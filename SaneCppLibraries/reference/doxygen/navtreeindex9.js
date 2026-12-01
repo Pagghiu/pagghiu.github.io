@@ -1,5 +1,10 @@
 var NAVTREEINDEX9 =
 {
+"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049a223164ab00e03ba0f505a16351dcb17b":[17,15,7,0,2],
+"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049aa8260b79f5af623ed6a7995a34eb736a":[17,15,7,0,0],
+"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049afce63842f5907822a26e97e971bf0c72":[17,15,7,0,1],
+"structSC_1_1HttpClientRequestBodyProvider.html":[17,15,16],
+"structSC_1_1HttpClientRequestBodyProvider.html#acbebce02291fdf29d2f9fe7ed210008b":[17,15,16,0],
 "structSC_1_1HttpClientRequestOptions.html":[17,15,13],
 "structSC_1_1HttpClientRequestProtocolOptions.html":[17,15,11],
 "structSC_1_1HttpClientRequestProxyOptions.html":[17,15,12],
@@ -244,10 +249,5 @@ var NAVTREEINDEX9 =
 "structSC_1_1NamedPipeServer.html":[17,8,9],
 "structSC_1_1NamedPipeServer.html#a6c6ca3c494cc3c6f9bac819ae027a0ae":[17,8,9,1],
 "structSC_1_1NamedPipeServer.html#a8105991197bcc0f5349c406fc5bbb1ee":[17,8,9,2],
-"structSC_1_1NamedPipeServer.html#ad78eba77a36201915473eb58743d3e36":[17,8,9,0],
-"structSC_1_1NamedPipeServerOptions.html":[17,8,7],
-"structSC_1_1NamedPipeServerOptions.html#a03a51ce5dcda50d2b15adb5dbd95e488":[17,8,7,2],
-"structSC_1_1NamedPipeServerOptions.html#af49b95de32fb9a472a8d93f5a41682f4":[17,8,7,1],
-"structSC_1_1NamedPipeServerOptions_1_1Posix.html":[17,8,7,0],
-"structSC_1_1NamedPipeServerOptions_1_1Posix.html#a4d94e743fb2795d3ce339d600017506b":[17,8,7,0,0]
+"structSC_1_1NamedPipeServer.html#ad78eba77a36201915473eb58743d3e36":[17,8,9,0]
 };

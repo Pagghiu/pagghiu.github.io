@@ -198,7 +198,7 @@ Static Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Platform-backed symmetric cryptography primitives. </p>
 <p><br  />
-The native backend uses operating system cryptographic primitives and keeps the core interface synchronous, allocation-free and span-based. Linux can explicitly select a runtime-loaded OpenSSL 3 backend, whose internal allocations are outside the library's control. Apple GCM is narrowly composed over CommonCrypto AES. </p><dl class="section warning"><dt>Warning</dt><dd>This is a Draft, unaudited low-level primitive API. Prefer AEAD, keep keys and nonces under an explicit protocol policy, and use AES-CBC only for compatibility with an existing authenticated construction. </dd></dl>
+The native backend uses operating system cryptographic primitives and keeps the core interface synchronous, allocation-free and span-based. Callers can explicitly select a runtime-loaded OpenSSL 3 backend, whose internal allocations are outside the library's control. On NetBSD and FreeBSD, select OpenSSL for symmetric operations. Apple GCM is narrowly composed over CommonCrypto AES. </p><dl class="section warning"><dt>Warning</dt><dd>This is a Draft, unaudited low-level primitive API. Prefer AEAD, keep keys and nonces under an explicit protocol policy, and use AES-CBC only for compatibility with an existing authenticated construction. </dd></dl>
 </div><h2 class="groupheader">Member Enumeration Documentation</h2>
 <a id="a3451af8473a1f41a9be619f32c19f65c" name="a3451af8473a1f41a9be619f32c19f65c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3451af8473a1f41a9be619f32c19f65c">&#9670;&#160;</a></span>Backend</h2>

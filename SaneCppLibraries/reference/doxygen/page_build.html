@@ -133,24 +133,37 @@ $(function(){initNavTree('page_build.html',''); initResizable(true); });
   </li>
   <li class="level1">
     <a href="#autotoc_md4">Build and run a target</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md5">Experimental BSD tier</a>
+        <ul>
+          <li class="level3">
+            <a href="#autotoc_md6">Native OpenBSD</a>
+          </li>
+          <li class="level3">
+            <a href="#autotoc_md7">BSD support matrix</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md5">Read a build definition</a>
+    <a href="#autotoc_md8">Read a build definition</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md6">Native and generated workflows</a>
+    <a href="#autotoc_md9">Native and generated workflows</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md7">Choose the integration size</a>
+    <a href="#autotoc_md10">Choose the integration size</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md8">Cross builds are three decisions</a>
+    <a href="#autotoc_md11">Cross builds are three decisions</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md9">Experimental Fil-C toolchain</a>
+    <a href="#autotoc_md12">Experimental Fil-C toolchain</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md10">Continue from here</a>
+    <a href="#autotoc_md13">Continue from here</a>
   </li>
 </ul>
 </div>
@@ -167,7 +180,49 @@ Build and run a target</h1>
 <div class="line">./SC.sh build run SaneHttpGet Debug</div>
 </div><!-- fragment --><p>Use <code>SC.bat</code> on Windows. <code>build run</code> brings stale target inputs up to date before launching the executable. Contributor and test workflows still use an explicit compile step first because it makes build failures and program failures easy to distinguish.</p>
 <p>The native backend is the default on macOS, Linux, and Windows. It writes intermediates and outputs below <code>_Build</code> without requiring generated project files.</p>
-<h1><a class="anchor" id="autotoc_md5"></a>
+<h2><a class="anchor" id="autotoc_md5"></a>
+Experimental BSD tier</h2>
+<p>NetBSD 11, FreeBSD 15.1, and OpenBSD 8.0 form a lower support tier than macOS, Windows, and Linux. Their verified scope is release-specific and does not imply support for other BSD systems or releases. GitHub Actions runs the shared suite on x86_64 guests and runs cross-built tests in ARM64 guests for all three systems.</p>
+<p>Native builds have been verified with <code>SCTest</code> in Debug and Release on NetBSD with GCC and FreeBSD with Clang. Run the standard configure, compile, and run commands from a guest-local checkout. On either the NetBSD or FreeBSD host, <code>build configure</code> generates the usual Visual Studio, Xcode, and Make projects for Windows, macOS, and Linux. It also prepares the local native build directories. BSD targets require the Native backend for native and cross-builds. From Linux or macOS with Clang, LLD and LLVM binutils on PATH, cross-build an ARM64 test executable with a release-matched sysroot:</p>
+<div class="fragment"><div class="line">./SC.sh build compile SCTest Release --target freebsd-arm64 --sysroot /path/to/freebsd-sysroot</div>
+<div class="line">./SC.sh build compile SCTest Release --target netbsd-arm64 --sysroot /path/to/netbsd-sysroot</div>
+<div class="line">./SC.sh build compile SCTest Release --target openbsd-arm64 --sysroot /path/to/openbsd-sysroot</div>
+</div><!-- fragment --><p>Run the executable in a matching BSD guest. See the validation script below for the checkout layout.</p>
+<p>Run <code>sh Tests/SCTest/BSD/run.sh</code> from the guest checkout to validate both native configurations and the generated single-file libraries. The README in <code>Tests/SCTest/BSD</code> lists the runtime prerequisites and how to use headers generated in a matching checkout.</p>
+<p>Native Debug leaves ASan off by default on both BSDs. The tested NetBSD GCC sanitizer was incompatible with the guest's ASLR policy, and the FreeBSD Clang sanitizer could deadlock during concurrent fork and thread startup. Projects may enable it explicitly when their toolchain and workload support it. Sane C++ library integration supplies the base system link libraries, including <code>libmd</code> on FreeBSD.</p>
+<h3><a class="anchor" id="autotoc_md6"></a>
+Native OpenBSD</h3>
+<p>Experimental OpenBSD support uses OpenBSD 8.0 and base Clang. Install Git for pinned build dependencies and curl for the HttpClient tests. From a guest-local checkout, run the shared suite in both configurations. The tested base compiler set does not provide the AddressSanitizer runtime, so native Debug builds remain unsanitized.</p>
+<div class="fragment"><div class="line">for configuration in Debug Release; do</div>
+<div class="line">    ./SC.sh build compile SCTest &quot;$configuration&quot; &amp;&amp;</div>
+<div class="line">        ./SC.sh build run SCTest &quot;$configuration&quot; -- --all-tests || exit 1</div>
+<div class="line">done</div>
+</div><!-- fragment --><p>The OpenBSD port uses kqueue for Async and file watching, with buffered Async file sends. The real certificate-validation and HTTP/2 loopback fixture runs on OpenBSD amd64 and ARM64 with HTTP/2-enabled libcurl. The optional Cryptography provider can use the OpenBSD OpenSSL 3.5 package (&lsquo;pkg_add 'openssl%3.5&rsquo;`). The base LibreSSL library supplies the platform WebSocket digest path. Incremental fiber stacks use the native fault context on amd64 and ARM64.</p>
+<p>The BSD GitHub Actions workflow runs the shared <code>SCTest --all-tests</code> suite in Debug and Release on amd64 and ARM64. It also builds the generated single-file targets on amd64. The ARM64 job cross-builds on Ubuntu x86_64 using LLVM 22 and the release sysroot, then runs the executables inside the OpenBSD guest. Both jobs require the OpenSSL 3 provider and incremental stack growth, then reuse the Debug and Release executables for the real HTTP/2 fixture and synthetic libcurl runtime matrix. See <code>Tests/SCTest/BSD/README.md</code> for the shared run commands.</p>
+<h3><a class="anchor" id="autotoc_md7"></a>
+BSD support matrix</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Area   </th><th class="markdownTableHeadNone">Verified experimental BSD coverage   </th><th class="markdownTableHeadNone">Requirements and limits    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Native build   </td><td class="markdownTableBodyNone">Shared SCTest suite on NetBSD 11, FreeBSD 15.1, and OpenBSD 8.0; all 56 generated single-file targets and executable exports for plugins   </td><td class="markdownTableBodyNone">Generated BSD targets and cross-builds from BSD hosts are unsupported.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Filesystem and Async   </td><td class="markdownTableBodyNone">File copying and iteration, recursive watches with NetBSD/OpenBSD kqueue and FreeBSD inotify in threaded and event loop modes, timers, sockets, and process I/O   </td><td class="markdownTableBodyNone">Watchers use bounded inventory storage. NetBSD and OpenBSD Async file sends use buffered I/O. FreeBSD uses native <code>sendfile</code>.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Memory and fibers   </td><td class="markdownTableBodyNone">Protected reservations, incremental fiber stack growth, and AsyncFibers   </td><td class="markdownTableBodyNone">Incremental stack growth on BSD is available on ARM64 and x86_64. The runtime-owned stack mode requires Fil-C on glibc.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Hashing and cryptography   </td><td class="markdownTableBodyNone">MD5, SHA-1, SHA-256, native entropy, and OpenSSL 3 provider tests on all three BSDs   </td><td class="markdownTableBodyNone">Native BSD cryptography supplies entropy. AES and HMAC require the OpenSSL 3 provider. FreeBSD hashing links <code>libmd</code>; OpenBSD uses the packaged OpenSSL 3.5 runtime.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Compression and HTTP   </td><td class="markdownTableBodyNone">zlib streams, HTTP and WebSocket suites, and a separate TLS and HTTP/2 loopback fixture   </td><td class="markdownTableBodyNone">HttpClient loads libcurl at runtime. TLS and HTTP/2 depend on its capabilities.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Plugins   </td><td class="markdownTableBodyNone">Native compilation, diamond dependencies, interface calls, and reload from a watcher event   </td><td class="markdownTableBodyNone">The host exports the libraries used by the plugin. The host and plugin need a compatible C++ ABI and an acyclic dependency graph.    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Packages   </td><td class="markdownTableBodyNone">Pinned Git assets and SHA-256-pinned archive installation; base <code>ftp</code>/<code>fetch</code> fallback on NetBSD and FreeBSD   </td><td class="markdownTableBodyNone">Built-in binary toolchain and cross-build installers report an unsupported host.    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Serial ports   </td><td class="markdownTableBodyNone">POSIX pseudoterminal tests   </td><td class="markdownTableBodyNone">Physical devices remain unverified.   </td></tr>
+</table>
+<p>Read about the BSD port in the <a href="https://pagghiu.github.io/site/blog/2026-11-30-SaneCppLibrariesUpdate.html">November 2026 Update</a>.</p>
+<h1><a class="anchor" id="autotoc_md8"></a>
 Read a build definition</h1>
 <p>A small external definition has three jobs: name the target, add its source, and add Sane C++ Libraries.</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &quot;SaneCppBuild.h&quot;</span></div>
@@ -188,20 +243,20 @@ Read a build definition</h1>
 <li><code>Configuration</code> changes settings for builds such as Debug and Release.</li>
 </ul>
 <p>Settings can be attached at project, configuration, or file-group level. Start at project level and move a setting deeper only when a target genuinely needs a different value.</p>
-<h1><a class="anchor" id="autotoc_md6"></a>
+<h1><a class="anchor" id="autotoc_md9"></a>
 Native and generated workflows</h1>
 <p>Use the native backend for normal command-line development:</p>
 <div class="fragment"><div class="line">./SC.sh build compile SCTest Debug</div>
 </div><!-- fragment --><p>Generate projects when the project file is itself useful, for example to work inside Xcode or Visual Studio:</p>
 <div class="fragment"><div class="line">./SC.sh build configure SCTest</div>
 </div><!-- fragment --><p>Generated files live under <code>_Build/_Projects</code>. Native and generated outputs live under <code>_Build/_Outputs</code>, separated by platform, architecture, backend, compiler, and configuration. These directories are disposable build products.</p>
-<h1><a class="anchor" id="autotoc_md7"></a>
+<h1><a class="anchor" id="autotoc_md10"></a>
 Choose the integration size</h1>
 <p><code>addSaneCppLibraries(project, parameters)</code> adds the unity-build <code>SC.cpp</code> form. It is the simplest option for most programs because the library set becomes one compilation unit.</p>
 <p>To compile the individual library sources instead:</p>
 <div class="fragment"><div class="line">SC_TRY(addSaneCppLibraries(project, parameters, Libraries::Multiple));</div>
 </div><!-- fragment --><p>Both forms add the public <code>Includes</code> directory, so target sources include library entry points such as <code>SaneCppStrings.h</code> rather than repository-internal paths.</p>
-<h1><a class="anchor" id="autotoc_md8"></a>
+<h1><a class="anchor" id="autotoc_md11"></a>
 Cross builds are three decisions</h1>
 <p>Cross compilation is easier to reason about when three concerns stay separate:</p>
 <ol type="1">
@@ -215,14 +270,14 @@ Cross builds are three decisions</h1>
 </div><!-- fragment --><p>Package-managed compilers, sysroots, and runners are installed through <a class="el" href="page_tools.html">SC::Package</a>. Not every host and target pair has the same build or run support. Use the command help for the current matrix:</p>
 <div class="fragment"><div class="line">./SC.sh build compile --help</div>
 <div class="line">./SC.sh build run --help</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md9"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md12"></a>
 Experimental Fil-C toolchain</h1>
 <p>On Linux, <code>--toolchain filc</code> selects the native host architecture. The rootless Fil-C 0.687 packages are available for Intel64 (<code>x86_64</code>) and ARM64 (<code>aarch64</code>); the imported compiler's target triple must match the host. Fil-C remains toolchain-only and does not add a <code>linux-filc-*</code> target profile.</p>
 <p>Install the archive for the current host, then build without an explicit cross-target:</p>
 <div class="fragment"><div class="line">./SC.sh package install filc</div>
 <div class="line">./SC.sh build compile SaneHttpGet Debug --toolchain filc</div>
 </div><!-- fragment --><p>The ARM64 distribution is experimental and requires a 4 KiB kernel page size. Archive setup requires <code>patchelf</code>. Use <code>--import-directory</code> only for an installation that has already completed upstream's <code>setup.sh</code>.</p>
-<h1><a class="anchor" id="autotoc_md10"></a>
+<h1><a class="anchor" id="autotoc_md13"></a>
 Continue from here</h1>
 <ul>
 <li>Use <a class="el" href="page_build_external.html">SC::Build (External use)</a> to adopt the build system outside this repository.</li>

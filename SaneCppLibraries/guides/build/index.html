@@ -125,6 +125,94 @@ and test workflows still use an explicit compile step first because it makes bui
 distinguish.</p>
 <p>The native backend is the default on macOS, Linux, and Windows. It writes intermediates and outputs below <code>_Build</code>
 without requiring generated project files.</p>
+<h3 id="experimental-bsd-tier">Experimental BSD tier</h3>
+<p>NetBSD 11, FreeBSD 15.1, and OpenBSD 8.0 form a lower support tier than macOS, Windows, and Linux. Their verified scope
+is release-specific and does not imply support for other BSD systems or releases. GitHub Actions runs the shared suite
+on x86_64 guests and runs cross-built tests in ARM64 guests for all three systems.</p>
+<p>Native builds have been verified with <code>SCTest</code> in Debug and Release on NetBSD with GCC and FreeBSD with Clang. Run the
+standard configure, compile, and run commands from a guest-local checkout.
+On either the NetBSD or FreeBSD host, <code>build configure</code> generates the usual Visual Studio, Xcode, and Make projects for Windows,
+macOS, and Linux. It also prepares the local native build directories. BSD targets require the Native backend
+for native and cross-builds. From Linux or macOS with Clang, LLD and LLVM binutils on PATH, cross-build an
+ARM64 test executable with a release-matched sysroot:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> compile</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Release</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --target</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> freebsd-arm64</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --sysroot</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> /path/to/freebsd-sysroot</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> compile</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Release</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --target</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> netbsd-arm64</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --sysroot</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> /path/to/netbsd-sysroot</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> compile</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Release</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --target</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> openbsd-arm64</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --sysroot</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> /path/to/openbsd-sysroot</span></span></code></pre><p>Run the executable in a matching BSD guest. See the validation script below for the checkout layout.</p>
+<p>Run <code>sh Tests/SCTest/BSD/run.sh</code> from the guest checkout to validate both native configurations and the
+generated single-file libraries. The README in <code>Tests/SCTest/BSD</code> lists the runtime prerequisites and
+how to use headers generated in a matching checkout.</p>
+<p>Native Debug leaves ASan off by default on both BSDs. The tested NetBSD GCC sanitizer was incompatible with the
+guest&#39;s ASLR policy, and the FreeBSD Clang sanitizer could deadlock during concurrent fork and thread startup.
+Projects may enable it explicitly when their toolchain and workload support it. Sane C++ library integration supplies
+the base system link libraries, including <code>libmd</code> on FreeBSD.</p>
+<h4>Native OpenBSD</h4>
+<p>Experimental OpenBSD support uses OpenBSD 8.0 and base Clang. Install Git for pinned build
+dependencies and curl for the HttpClient tests. From a guest-local checkout, run the shared suite in both configurations.
+The tested base compiler set does not provide the AddressSanitizer runtime, so native Debug builds remain unsanitized.</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">for</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> configuration </span><span style="color:#D73A49;--shiki-dark:#CBA6F7">in</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Debug</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Release</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> do</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    ./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> compile</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "</span><span style="color:#24292E;--shiki-dark:#CDD6F4">$configuration</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"</span><span style="color:#24292E;--shiki-dark:#9399B2"> &#x26;&#x26;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        ./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> run</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "</span><span style="color:#24292E;--shiki-dark:#CDD6F4">$configuration</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --all-tests</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> ||</span><span style="color:#005CC5;--shiki-light-font-style:inherit;--shiki-dark:#F38BA8;--shiki-dark-font-style:italic"> exit</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 1</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">done</span></span></code></pre><p>The OpenBSD port uses kqueue for Async and file watching, with buffered Async file sends. The real
+certificate-validation and HTTP/2 loopback fixture runs on OpenBSD amd64 and ARM64 with HTTP/2-enabled libcurl.
+The optional Cryptography provider can use the OpenBSD OpenSSL 3.5 package (<code>pkg_add &#39;openssl%3.5&#39;</code>). The base
+LibreSSL library supplies the platform WebSocket digest path. Incremental fiber stacks use the native fault context
+on amd64 and ARM64.</p>
+<p>The BSD GitHub Actions workflow runs the shared <code>SCTest --all-tests</code> suite in Debug and Release on amd64 and ARM64.
+It also builds the generated single-file targets on amd64. The ARM64 job cross-builds on Ubuntu x86_64 using
+LLVM 22 and the release sysroot, then runs the executables inside the OpenBSD guest. Both jobs require the
+OpenSSL 3 provider and incremental stack growth, then reuse the Debug and Release executables for the real HTTP/2
+fixture and synthetic libcurl runtime matrix. See <code>Tests/SCTest/BSD/README.md</code> for the shared run commands.</p>
+<h4>BSD support matrix</h4>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Verified experimental BSD coverage</th>
+<th>Requirements and limits</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Native build</td>
+<td>Shared SCTest suite on NetBSD 11, FreeBSD 15.1, and OpenBSD 8.0; all 56 generated single-file targets and executable exports for plugins</td>
+<td>Generated BSD targets and cross-builds from BSD hosts are unsupported.</td>
+</tr>
+<tr>
+<td>Filesystem and Async</td>
+<td>File copying and iteration, recursive watches with NetBSD/OpenBSD kqueue and FreeBSD inotify in threaded and event loop modes, timers, sockets, and process I/O</td>
+<td>Watchers use bounded inventory storage. NetBSD and OpenBSD Async file sends use buffered I/O. FreeBSD uses native <code>sendfile</code>.</td>
+</tr>
+<tr>
+<td>Memory and fibers</td>
+<td>Protected reservations, incremental fiber stack growth, and AsyncFibers</td>
+<td>Incremental stack growth on BSD is available on ARM64 and x86_64. The runtime-owned stack mode requires Fil-C on glibc.</td>
+</tr>
+<tr>
+<td>Hashing and cryptography</td>
+<td>MD5, SHA-1, SHA-256, native entropy, and OpenSSL 3 provider tests on all three BSDs</td>
+<td>Native BSD cryptography supplies entropy. AES and HMAC require the OpenSSL 3 provider. FreeBSD hashing links <code>libmd</code>; OpenBSD uses the packaged OpenSSL 3.5 runtime.</td>
+</tr>
+<tr>
+<td>Compression and HTTP</td>
+<td>zlib streams, HTTP and WebSocket suites, and a separate TLS and HTTP/2 loopback fixture</td>
+<td>HttpClient loads libcurl at runtime. TLS and HTTP/2 depend on its capabilities.</td>
+</tr>
+<tr>
+<td>Plugins</td>
+<td>Native compilation, diamond dependencies, interface calls, and reload from a watcher event</td>
+<td>The host exports the libraries used by the plugin. The host and plugin need a compatible C++ ABI and an acyclic dependency graph.</td>
+</tr>
+<tr>
+<td>Packages</td>
+<td>Pinned Git assets and SHA-256-pinned archive installation; base <code>ftp</code>/<code>fetch</code> fallback on NetBSD and FreeBSD</td>
+<td>Built-in binary toolchain and cross-build installers report an unsupported host.</td>
+</tr>
+<tr>
+<td>Serial ports</td>
+<td>POSIX pseudoterminal tests</td>
+<td>Physical devices remain unverified.</td>
+</tr>
+</tbody></table>
+<p>Read about the BSD port in the <a href="https://pagghiu.github.io/site/blog/2026-11-30-SaneCppLibrariesUpdate.html">November 2026 Update</a>.</p>
 <h2 id="read-a-build-definition">Read a build definition</h2>
 <p>A small external definition has three jobs: name the target, add its source, and add Sane C++ Libraries.</p>
 <pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F9E2AF">#include</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "SaneCppBuild.h"</span></span>
@@ -183,7 +271,7 @@ Use <code>--import-directory</code> only for an installation that has already co
 <li>Read <code>Tools/SC-build/Build.h</code> when you need the exact public API.</li>
 <li>Read <code>Tools/SC-build.cpp</code> for the build graph used by this repository.</li>
 </ul>
-</article>   </div> <aside class="sidebar" data-astro-cid-lpdweqsn> <div class="card toc-card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>On this page</strong> <nav aria-label="Page sections" data-astro-cid-lpdweqsn> <a href="#the-build-model" data-astro-cid-lpdweqsn>The build model</a><a href="#build-and-run-a-target" data-astro-cid-lpdweqsn>Build and run a target</a><a href="#read-a-build-definition" data-astro-cid-lpdweqsn>Read a build definition</a><a href="#native-and-generated-workflows" data-astro-cid-lpdweqsn>Native and generated workflows</a><a href="#choose-the-integration-size" data-astro-cid-lpdweqsn>Choose the integration size</a><a href="#cross-builds-are-three-decisions" data-astro-cid-lpdweqsn>Cross builds are three decisions</a><a href="#experimental-fil-c-toolchain" data-astro-cid-lpdweqsn>Experimental Fil-C toolchain</a><a href="#continue-from-here" data-astro-cid-lpdweqsn>Continue from here</a> </nav> </div> <div class="card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>Reference fallback</strong> <a href="/SaneCppLibraries/reference/doxygen/page_build.html" data-astro-cid-lpdweqsn>Open legacy generated page</a> </div> <div class="card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>Next places to look</strong> <a href="/SaneCppLibraries/libraries/" data-astro-cid-lpdweqsn>Library catalog</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-lpdweqsn>Generated reference</a> <a href="/SaneCppLibraries/community/" data-astro-cid-lpdweqsn>Contributing and community</a> </div> </aside> </section>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
+</article>   </div> <aside class="sidebar" data-astro-cid-lpdweqsn> <div class="card toc-card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>On this page</strong> <nav aria-label="Page sections" data-astro-cid-lpdweqsn> <a href="#the-build-model" data-astro-cid-lpdweqsn>The build model</a><a href="#build-and-run-a-target" data-astro-cid-lpdweqsn>Build and run a target</a><a class="nested" href="#experimental-bsd-tier" data-astro-cid-lpdweqsn>Experimental BSD tier</a><a href="#read-a-build-definition" data-astro-cid-lpdweqsn>Read a build definition</a><a href="#native-and-generated-workflows" data-astro-cid-lpdweqsn>Native and generated workflows</a><a href="#choose-the-integration-size" data-astro-cid-lpdweqsn>Choose the integration size</a><a href="#cross-builds-are-three-decisions" data-astro-cid-lpdweqsn>Cross builds are three decisions</a><a href="#experimental-fil-c-toolchain" data-astro-cid-lpdweqsn>Experimental Fil-C toolchain</a><a href="#continue-from-here" data-astro-cid-lpdweqsn>Continue from here</a> </nav> </div> <div class="card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>Reference fallback</strong> <a href="/SaneCppLibraries/reference/doxygen/page_build.html" data-astro-cid-lpdweqsn>Open legacy generated page</a> </div> <div class="card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>Next places to look</strong> <a href="/SaneCppLibraries/libraries/" data-astro-cid-lpdweqsn>Library catalog</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-lpdweqsn>Generated reference</a> <a href="/SaneCppLibraries/community/" data-astro-cid-lpdweqsn>Contributing and community</a> </div> </aside> </section>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
 A compact set of independent libraries for building efficient programs with coding agents.
 </p> </div> <div class="footer-links" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a> <a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a> <a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/discussions" data-astro-cid-37fxchfa>Discussions</a> <a href="https://discord.gg/tyBfFp33Z6" data-astro-cid-37fxchfa>Discord</a> </div> </div> </footer> <script>
   const siteHeader = document.querySelector("[data-site-header]");

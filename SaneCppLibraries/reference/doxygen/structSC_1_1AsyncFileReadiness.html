@@ -288,7 +288,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>isThreadPoolForced</b
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Starts a file descriptor readiness operation. </p>
-<p>Uses <code>kevent</code> (macOS), <code>epoll</code> (Linux) and <code>io_uring</code> (Linux). Callback will be called when the OS signals readiness events on the given file descriptor. </p>
+<p>Uses <code>kevent</code> (macOS, NetBSD and FreeBSD), <code>epoll</code> (Linux) and <code>io_uring</code> (Linux). Callback will be called when the OS signals readiness events on the given file descriptor. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a9a3a81d6fa1636ce2ad1a790aae5121e" name="a9a3a81d6fa1636ce2ad1a790aae5121e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9a3a81d6fa1636ce2ad1a790aae5121e">&#9670;&#160;</a></span>start()</h2>

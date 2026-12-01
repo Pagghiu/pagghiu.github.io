@@ -305,13 +305,15 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>isThreadPoolForced</b
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Sends file contents to a socket using zero-copy when available (sendfile, TransmitFile). </p>
 <p>Falls back to read/write loop on platforms or configurations where zero-copy is unavailable. Callback will be called when the file has been sent or an error occurred.</p>
-<dl class="section note"><dt>Note</dt><dd>On epoll/macOS/Windows this runs synchronously when scheduled and can optionally use a thread pool for better concurrency. </dd>
+<dl class="section note"><dt>Note</dt><dd>On epoll, kqueue and Windows this runs synchronously when scheduled and can optionally use a thread pool for better concurrency. </dd>
 <dd>
 On io_uring this uses native async sendfile (IORING_OP_SEND_ZC when available).</dd></dl>
-<h2><a class="anchor" id="autotoc_md421"></a>
+<h2><a class="anchor" id="autotoc_md428"></a>
 File Opening Requirements</h2>
 <p><b>Windows:</b> Files <b>must</b> be opened with <code><a class="el" href="structSC_1_1FileOpen.html#aeab1ae17d0e3c5f8abd6ef230862c443" title="Set to false if file will be used for Async I/O (see Async)">FileOpen::blocking</a> = true</code> because the Windows implementation uses synchronous <code>ReadFile</code>/<code>WSASend</code> internally. Opening files with <code>blocking = false</code> (which adds <code>FILE_FLAG_OVERLAPPED</code>) will cause <code>ReadFile</code> to fail or return 0 bytes. The async aspect comes from being scheduled within the event loop, not from overlapped I/O.</p>
 <p><b>Posix (macOS/Linux with epoll):</b> Files should be opened with <code><a class="el" href="structSC_1_1FileOpen.html#aeab1ae17d0e3c5f8abd6ef230862c443" title="Set to false if file will be used for Async I/O (see Async)">FileOpen::blocking</a> = false</code> to enable non-blocking <code>sendfile</code>. If opened with <code>blocking = true</code>, <code>sendfile</code> will block the event loop thread until completion.</p>
+<p><b>FreeBSD:</b> File sends use native <code>sendfile</code>; use a non-blocking socket for event-loop operation. Disk or system resource waits may still block, so configure a supplied thread pool when that is undesirable.</p>
+<p><b>NetBSD:</b> File sends use a bounded <code>pread</code>/<code>send</code> buffer instead of zero-copy. File reads can block the event loop; configure a supplied thread pool when that is undesirable. <code>usedZeroCopy()</code> reports <code>false</code>.</p>
 <p><b>Linux with io_uring:</b> Files can be opened with any mode (blocking or non-blocking). The implementation uses <code>IORING_OP_SPLICE</code> for efficient zero-copy transfer. Pipe used for splice is automatically created as non-blocking. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a2d427d0658bdfe2739cff3abff6c457e" name="a2d427d0658bdfe2739cff3abff6c457e"></a>

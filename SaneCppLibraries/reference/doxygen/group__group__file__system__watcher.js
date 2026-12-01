@@ -4,6 +4,7 @@ var group__group__file__system__watcher =
       [ "EventLoopRunner", "structSC_1_1FileSystemWatcher_1_1EventLoopRunner.html", null ],
       [ "FolderWatcher", "structSC_1_1FileSystemWatcher_1_1FolderWatcher.html", [
         [ "FolderWatcher", "structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#a8418e0fd0109efe765c12a9ad281c4be", null ],
+        [ "FolderWatcher", "structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#abd49a1aedde1d6442e28813def7235ba", null ],
         [ "setDebugName", "structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#aa4276c5e53745476ce324e651ca4e1bf", null ],
         [ "stopWatching", "structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#a9cab21b55295768586011f1ae0f597ae", null ],
         [ "notifyCallback", "structSC_1_1FileSystemWatcher_1_1FolderWatcher.html#a5e385be5f0997604bb77b0d199855e44", null ]
@@ -20,7 +21,8 @@ var group__group__file__system__watcher =
       [ "NotificationKind", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61a", [
         [ "Change", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aaf4ec5f57bd4d31b803312d873be40da9", null ],
         [ "RescanRequired", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aaf3c453771235a3922b016a08ed31a5f2", null ],
-        [ "WatchStopped", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8", null ]
+        [ "WatchStopped", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8", null ],
+        [ "CoverageLimited", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aa094674ed3ef428680c15e3a3d77523ea", null ]
       ] ],
       [ "Operation", "structSC_1_1FileSystemWatcher.html#a97111929c4c1ba3be0f8659b9cdc3fe0", [
         [ "Modified", "structSC_1_1FileSystemWatcher.html#a97111929c4c1ba3be0f8659b9cdc3fe0a35e0c8c0b180c95d4e122e55ed62cc64", null ],

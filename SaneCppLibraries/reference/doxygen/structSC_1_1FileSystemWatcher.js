@@ -7,7 +7,8 @@ var structSC_1_1FileSystemWatcher =
     [ "NotificationKind", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61a", [
       [ "Change", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aaf4ec5f57bd4d31b803312d873be40da9", null ],
       [ "RescanRequired", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aaf3c453771235a3922b016a08ed31a5f2", null ],
-      [ "WatchStopped", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8", null ]
+      [ "WatchStopped", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8", null ],
+      [ "CoverageLimited", "structSC_1_1FileSystemWatcher.html#aa66ce3c85d94764fb7c3d33313a1d61aa094674ed3ef428680c15e3a3d77523ea", null ]
     ] ],
     [ "Operation", "structSC_1_1FileSystemWatcher.html#a97111929c4c1ba3be0f8659b9cdc3fe0", [
       [ "Modified", "structSC_1_1FileSystemWatcher.html#a97111929c4c1ba3be0f8659b9cdc3fe0a35e0c8c0b180c95d4e122e55ed62cc64", null ],

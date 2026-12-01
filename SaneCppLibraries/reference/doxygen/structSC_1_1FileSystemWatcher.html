@@ -166,6 +166,8 @@ Public Types</h2></td></tr>
 &#160;&#160;<a class="el" href="#aa66ce3c85d94764fb7c3d33313a1d61aaf3c453771235a3922b016a08ed31a5f2">RescanRequired</a>
 , <br />
 &#160;&#160;<a class="el" href="#aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8">WatchStopped</a>
+, <br />
+&#160;&#160;<a class="el" href="#aa66ce3c85d94764fb7c3d33313a1d61aa094674ed3ef428680c15e3a3d77523ea">CoverageLimited</a>
 <br />
  }</td></tr>
 <tr class="memdesc:aa66ce3c85d94764fb7c3d33313a1d61a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describes whether a notification represents a change or a loss of monitoring information.  <a href="#aa66ce3c85d94764fb7c3d33313a1d61a">More...</a><br /></td></tr>
@@ -343,7 +345,9 @@ The underlying OS APIs monitor directory entries rather than all possible file a
 </td></tr>
 <tr><td class="fieldname"><a id="aa66ce3c85d94764fb7c3d33313a1d61aaf3c453771235a3922b016a08ed31a5f2" name="aa66ce3c85d94764fb7c3d33313a1d61aaf3c453771235a3922b016a08ed31a5f2"></a>RescanRequired&#160;</td><td class="fielddoc"><p>Changes were lost; rescan the watched tree and restore coverage if necessary. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8" name="aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8"></a>WatchStopped&#160;</td><td class="fielddoc"><p>Monitoring has stopped for this root; inspect <a class="el" href="structSC_1_1FileSystemWatcher_1_1Notification.html#ac0f48153ff7d80ccbc39a87241141884" title="Failure when kind is WatchStopped; successful otherwise.">Notification::failure</a> before restarting. </p>
+<tr><td class="fieldname"><a id="aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8" name="aa66ce3c85d94764fb7c3d33313a1d61aa144d7e231471f8b5878e914f7b769ca8"></a>WatchStopped&#160;</td><td class="fielddoc"><p>Monitoring has stopped for this root; inspect <a class="el" href="structSC_1_1FileSystemWatcher_1_1Notification.html#ac0f48153ff7d80ccbc39a87241141884" title="Failure for WatchStopped or CoverageLimited; successful otherwise.">Notification::failure</a> before restarting. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aa66ce3c85d94764fb7c3d33313a1d61aa094674ed3ef428680c15e3a3d77523ea" name="aa66ce3c85d94764fb7c3d33313a1d61aa094674ed3ef428680c15e3a3d77523ea"></a>CoverageLimited&#160;</td><td class="fielddoc"><p>Some entries cannot be monitored directly; inspect <a class="el" href="structSC_1_1FileSystemWatcher_1_1Notification.html#ac0f48153ff7d80ccbc39a87241141884" title="Failure for WatchStopped or CoverageLimited; successful otherwise.">Notification::failure</a>. </p>
 </td></tr>
 </table>
 

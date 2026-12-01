@@ -1,5 +1,10 @@
 var NAVTREEINDEX10 =
 {
+"structSC_1_1NamedPipeServerOptions.html":[17,8,7],
+"structSC_1_1NamedPipeServerOptions.html#a03a51ce5dcda50d2b15adb5dbd95e488":[17,8,7,2],
+"structSC_1_1NamedPipeServerOptions.html#af49b95de32fb9a472a8d93f5a41682f4":[17,8,7,1],
+"structSC_1_1NamedPipeServerOptions_1_1Posix.html":[17,8,7,0],
+"structSC_1_1NamedPipeServerOptions_1_1Posix.html#a4d94e743fb2795d3ce339d600017506b":[17,8,7,0,0],
 "structSC_1_1NamedPipeServerOptions_1_1Posix.html#a8f40191d58d5947afc2b8d62c801824a":[17,8,7,0,1],
 "structSC_1_1Path.html":[17,9,5],
 "structSC_1_1Path.html#adfe658c511303987f907ab7aa77195bd":[17,9,5,3],
@@ -244,10 +249,5 @@ var NAVTREEINDEX10 =
 "structSC_1_1SocketDescriptor.html#a81c3c5f4260d3fa8ad2c8eb5d2499953":[17,17,3,8],
 "structSC_1_1SocketDescriptor.html#a820280825646db214c14275a6dc0d96d":[17,17,3,15],
 "structSC_1_1SocketDescriptor.html#a997454270cb9fa8dc01171477c6c718e":[17,17,3,6],
-"structSC_1_1SocketDescriptor.html#ab51ea0450b48a89f502b937fb6e9a25f":[17,17,3,16],
-"structSC_1_1SocketDescriptor.html#ac2cecb26db1f2f4cfd168e2f4bce397b":[17,17,3,1],
-"structSC_1_1SocketDescriptor.html#af0d26790abd6ca235bf0b4b5e835dc09":[17,17,3,3],
-"structSC_1_1SocketErrorContext_1_1ActualBytes.html":[17,17,8,0],
-"structSC_1_1SocketErrorContext_1_1RequiredBytes.html":[17,17,8,1],
-"structSC_1_1SocketErrorContext_1_1ResolverError.html":[17,17,8,2]
+"structSC_1_1SocketDescriptor.html#ab51ea0450b48a89f502b937fb6e9a25f":[17,17,3,16]
 };

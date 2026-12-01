@@ -1,5 +1,8 @@
 var NAVTREEINDEX4 =
 {
+"structSC_1_1AsyncFiberSocketReceiveFromResult.html":[18,0,0,22],
+"structSC_1_1AsyncFiberSocketReceiveFromResult.html":[19,0,0,22],
+"structSC_1_1AsyncFiberSocketReceiveResult.html":[18,0,0,23],
 "structSC_1_1AsyncFiberSocketReceiveResult.html":[19,0,0,23],
 "structSC_1_1AsyncFiberSocketSendResult.html":[18,0,0,24],
 "structSC_1_1AsyncFiberSocketSendResult.html":[19,0,0,24],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "structSC_1_1AsyncReadableStream.html#af25c9b20ac56ec1153f1ace8b4406c3a":[18,0,0,41,23],
 "structSC_1_1AsyncReadableStream.html#af25c9b20ac56ec1153f1ace8b4406c3a":[19,0,0,41,23],
 "structSC_1_1AsyncReadableStream_1_1Request.html":[18,0,0,41,0],
-"structSC_1_1AsyncReadableStream_1_1Request.html":[19,0,0,41,0],
-"structSC_1_1AsyncRequest.html":[18,0,0,42],
-"structSC_1_1AsyncRequest.html":[19,0,0,42],
-"structSC_1_1AsyncRequest.html#a07a607966dcbfd9347e789160578e0c2":[18,0,0,42,9]
+"structSC_1_1AsyncReadableStream_1_1Request.html":[19,0,0,41,0]
 };

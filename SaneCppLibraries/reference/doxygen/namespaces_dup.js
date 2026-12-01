@@ -714,7 +714,8 @@ var namespaces_dup =
         [ "OpenSSL3HmacCreateContext", "group__group__cryptography.html#gga13f710dc6ead8221aeebbb5fcdb719c5a390914ed4748d0afa42568c7615f2f58", null ],
         [ "OpenSSL3HmacInitialize", "group__group__cryptography.html#gga13f710dc6ead8221aeebbb5fcdb719c5a80be2929749133b950d7708a7ef1fda8", null ],
         [ "OpenSSL3HmacUpdate", "group__group__cryptography.html#gga13f710dc6ead8221aeebbb5fcdb719c5a688e19e7f3a66473dbc2eedaf57996dc", null ],
-        [ "OpenSSL3HmacFinalize", "group__group__cryptography.html#gga13f710dc6ead8221aeebbb5fcdb719c5a223583948342440e57328b81e21bad40", null ]
+        [ "OpenSSL3HmacFinalize", "group__group__cryptography.html#gga13f710dc6ead8221aeebbb5fcdb719c5a223583948342440e57328b81e21bad40", null ],
+        [ "BSDGetEntropy", "group__group__cryptography.html#gga13f710dc6ead8221aeebbb5fcdb719c5a107ca8a390e2367ccae7df934801ef54", null ]
       ] ],
       [ "FibersError", "group__group__fibers.html#ga6f4157f2fa4a86f64309e6b72ee03611", [
         [ "InvalidState", "group__group__fibers.html#gga6f4157f2fa4a86f64309e6b72ee03611aedf260198e4d75d1cb3c7588f7380120", null ],
@@ -965,7 +966,8 @@ var namespaces_dup =
         [ "WatchSetupFailed", "group__group__file__system__watcher.html#gga4929229d788c83e8fa1edf66e781839dac657570d9c7de4d22e8a5dd4248d8e63", null ],
         [ "StopWatchingFailed", "group__group__file__system__watcher.html#gga4929229d788c83e8fa1edf66e781839da9de548cab93646d337032919b0f1531d", null ],
         [ "CloseFailed", "group__group__file__system__watcher.html#gga4929229d788c83e8fa1edf66e781839da51e0bf5342d28b4824d0c74ef161c2c0", null ],
-        [ "MonitoringFailed", "group__group__file__system__watcher.html#gga4929229d788c83e8fa1edf66e781839dac6f735e7a5fc3013177155a557181af3", null ]
+        [ "MonitoringFailed", "group__group__file__system__watcher.html#gga4929229d788c83e8fa1edf66e781839dac6f735e7a5fc3013177155a557181af3", null ],
+        [ "CoverageLimited", "group__group__file__system__watcher.html#gga4929229d788c83e8fa1edf66e781839da094674ed3ef428680c15e3a3d77523ea", null ]
       ] ],
       [ "FileSystemWatcherErrorDetail", "group__group__file__system__watcher.html#ga78210c0a13e63ffe680e0df78e29db2c", [
         [ "None", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca6adf97f83acf6453d4a6a4b1070f3754", null ],
@@ -1007,6 +1009,18 @@ var namespaces_dup =
         [ "InotifyOpenSubdirectory", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2cad00c9cdb72c59f9ce14445bfa5a98f64", null ],
         [ "InotifyReadEvents", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2caf2b5d9076aa07281c04adc3f839937a7", null ],
         [ "InotifyWaitForEvents", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2cab57093c055dfeb49b4d427b5587ee935", null ],
+        [ "KqueueCreate", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca8404ecfad1d08891cc261aff3f3026b7", null ],
+        [ "KqueueRegisterControlEvent", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca40beaf38d8cba09868c6ce47930ab79e", null ],
+        [ "KqueueTriggerControlEvent", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2caec994d1a61f401c930283d1797b3a62e", null ],
+        [ "KqueueOpenRootDirectory", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca86f92fb44bbfed9222d7ea9915875bba", null ],
+        [ "KqueueInventory", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2cafbf80f3022b4f8fab67eb6b9ca7e069a", null ],
+        [ "KqueueReconcile", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2cacf731596f8f31a8232182b27c5c33d54", null ],
+        [ "KqueueWaitForEvents", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2caa3a55e93d8483c2ff7b4931af158eb74", null ],
+        [ "KqueueReadEvents", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca0566e7ad1c6ff455f444af10d4589069", null ],
+        [ "BSDPassiveEntries", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2cabff38e5aab55672892b1589cdc03a76a", null ],
+        [ "BSDEntryStorage", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca5e2e72bbd11d93c2412ee34ea65b8ca9", null ],
+        [ "KqueueCleanup", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2caf5c8483d80b87d81d91bab901c9cffe5", null ],
+        [ "KqueueVnodeRevoked", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca460ad29dc6606807cdeb149bf19298eb", null ],
         [ "InotifyWatchInvalidated", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca3e8252abdfcf39b820867e726750eaf0", null ],
         [ "AppleResolveWatchRoot", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca471c0cd952d9947fdde295604680ae62", null ],
         [ "AppleWatchInvalidated", "group__group__file__system__watcher.html#gga78210c0a13e63ffe680e0df78e29db2ca5b6e3b87085334cd05971c8354d09f86", null ],

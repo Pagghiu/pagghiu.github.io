@@ -155,6 +155,9 @@ source, reuses unchanged <code>Tools.cpp</code> support objects, compiles the to
 action and arguments.</p>
 <p><code>ToolsBootstrap</code> is deliberately small. The selected tool is linked with the Sane C++ unity build, so custom tools can
 use the libraries without maintaining another project definition. Build products remain below <code>_Build/_Tools</code>.</p>
+<p>On the tested NetBSD, FreeBSD, and OpenBSD hosts, the tool bootstrap builds the unity sources and runs the native build
+and full shared test suite. Package support depends on the selected installer. All three BSD systems belong to the lower
+experimental platform tier. See the <a href="/SaneCppLibraries/guides/build/">BSD build instructions</a> for the exact support boundary.</p>
 <h2 id="know-the-boundary">Know the boundary</h2>
 <p>Use a tool for a bounded development operation with a command-line lifecycle. Use SC::Build for a graph of application
 targets. Use a library when behavior belongs in reusable program code. Keeping those roles separate prevents the
