@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-37fxchfa> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Https | Sane C++ Libraries</title><meta name="description" content="Build HTTP/1.1 clients and servers over TLS"><meta property="og:title" content="Https | Sane C++ Libraries"><meta property="og:description" content="Build HTTP/1.1 clients and servers over TLS"><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/SaneCppLibraries/libraries/https/"><link rel="canonical" href="https://pagghiu.github.io/SaneCppLibraries/libraries/https/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"><script>
+      (() => {
+        const savedTheme = localStorage.getItem("sc-theme");
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.Bgq02xfL.css">
+<style>.maturity-badge[data-astro-cid-blexnnyn]{display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .75rem;border-radius:8px;border:1px solid var(--border);background:#ffffff0a;color:var(--muted-strong);font-size:.82rem;font-weight:700}.maturity-badge[data-astro-cid-blexnnyn].strong{padding:.52rem .9rem;border-color:color-mix(in srgb,var(--badge-color) 35%,var(--border));background:color-mix(in srgb,var(--badge-color) 18%,transparent);color:color-mix(in srgb,var(--badge-color) 28%,var(--text));box-shadow:inset 0 1px #ffffff14}.dot[data-astro-cid-blexnnyn]{width:.58rem;height:.58rem;border-radius:50%;background:var(--badge-color);box-shadow:0 0 .7rem color-mix(in srgb,var(--badge-color) 60%,transparent)}.draft[data-astro-cid-blexnnyn]{--badge-color: #ff6a7b}.mvp[data-astro-cid-blexnnyn]{--badge-color: #ffd166}.usable[data-astro-cid-blexnnyn]{--badge-color: #8deab0}.complete[data-astro-cid-blexnnyn]{--badge-color: #78daff}.unknown[data-astro-cid-blexnnyn]{--badge-color: #b5bfd3}
+</style>
+<link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<link rel="stylesheet" href="/_astro/_slug_.C7Nc6uu5.css"></head> <body data-astro-cid-37fxchfa> <header class="site-header" data-site-header data-astro-cid-37fxchfa> <div class="shell header-row" data-astro-cid-37fxchfa> <a class="brand" href="/SaneCppLibraries/" data-astro-cid-37fxchfa> <img class="logo-mark" src="/SaneCppLibraries/brand/sc-logo.svg" alt="Sane C++ Libraries logo" width="46" height="46" loading="eager" data-astro-cid-yykneotp>  <span data-astro-cid-37fxchfa> <strong data-astro-cid-37fxchfa>Sane C++ Libraries</strong> <small data-astro-cid-37fxchfa> <span data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</span> </small> </span> </a> <div class="nav-cluster" data-nav-cluster data-astro-cid-37fxchfa> <nav class="desktop-nav" aria-label="Primary" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a><a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a><a href="/SaneCppLibraries/skills/" data-astro-cid-37fxchfa>Skills</a><a href="https://pagghiu.github.io" target="_blank" rel="noreferrer" data-astro-cid-37fxchfa>Blog</a><a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a><a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a><a href="/SaneCppLibraries/community/" data-astro-cid-37fxchfa>Community</a> </nav> <div class="header-actions" data-astro-cid-37fxchfa> <button class="search-trigger" type="button" data-search-open data-astro-cid-otpdt6jm> <span data-astro-cid-otpdt6jm>Search the site</span> <kbd data-astro-cid-otpdt6jm>/</kbd> </button> <dialog class="search-dialog panel" data-search-dialog data-pagefind-base="/" data-astro-cid-otpdt6jm> <form method="dialog" class="search-shell" data-astro-cid-otpdt6jm> <div class="search-header" data-astro-cid-otpdt6jm> <input type="search" name="q" placeholder="Search libraries, guides, blog, reference..." autocomplete="off" data-search-input data-astro-cid-otpdt6jm> <button type="submit" class="button" data-astro-cid-otpdt6jm>Close</button> </div> <div class="search-results" data-search-results data-astro-cid-otpdt6jm></div> </form> </dialog> <script>
+  const dialog = document.querySelector("[data-search-dialog]");
+  const openButton = document.querySelector("[data-search-open]");
+  const input = document.querySelector("[data-search-input]");
+  const results = document.querySelector("[data-search-results]");
+  const searchBase = dialog?.dataset.pagefindBase || "/";
+  let pagefind;
+
+  async function loadPagefind() {
+    if (!pagefind) {
+      pagefind = await import(`${searchBase}pagefind/pagefind.js`);
+    }
+    return pagefind;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  async function runSearch(query) {
+    if (!results) return;
+    if (!query.trim()) {
+      results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+      return;
+    }
+    try {
+      const pagefindApi = await loadPagefind();
+      const search = await pagefindApi.search(query);
+      const items = await Promise.all(search.results.slice(0, 8).map((item) => item.data()));
+      results.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+                <a class="search-result" href="${escapeHtml(item.url)}">
+                  <strong>${escapeHtml(item.meta.title ?? item.url)}</strong>
+                  <span>${item.excerpt ?? ""}</span>
+                </a>`
+            )
+            .join("")
+        : '<p class="copy-muted">No results yet. Try a library name, guide, or feature.</p>';
+    } catch (error) {
+      console.warn("Pagefind search failed", error);
+      results.innerHTML = '<p class="copy-muted">Search index is not available. Run a production build before testing search locally.</p>';
+    }
+  }
+
+  function openSearch() {
+    dialog?.showModal();
+    results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+    setTimeout(() => input?.focus(), 20);
+  }
+
+  openButton?.addEventListener("click", openSearch);
+  input?.addEventListener("input", (event) => runSearch(event.currentTarget.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.metaKey && !event.ctrlKey) {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape" && dialog?.open) {
+      dialog.close();
+    }
+  });
+</script>  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  <a class="button primary" href="https://github.com/Pagghiu/SaneCppLibraries" data-astro-cid-37fxchfa>View GitHub</a> </div> </div> <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation" data-astro-cid-37fxchfa> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-37fxchfa>menu</span> </button> </div> </header> <main class="site-main" data-astro-cid-37fxchfa> <div class="site-main-shell" data-astro-cid-37fxchfa> <aside class="docs-sidebar" aria-label="Sane C++ documentation" data-astro-cid-qrwn6rcr> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Libraries</span> <span class="count" data-astro-cid-qrwn6rcr>30</span> </summary> <nav aria-label="Libraries" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/" data-astro-cid-qrwn6rcr>Library index</a> <a href="/SaneCppLibraries/libraries/async/" data-astro-cid-qrwn6rcr> Async </a><a href="/SaneCppLibraries/libraries/async-fibers/" data-astro-cid-qrwn6rcr> AsyncFibers </a><a href="/SaneCppLibraries/libraries/async-streams/" data-astro-cid-qrwn6rcr> Async Streams </a><a href="/SaneCppLibraries/libraries/await/" data-astro-cid-qrwn6rcr> Await </a><a href="/SaneCppLibraries/libraries/containers/" data-astro-cid-qrwn6rcr> Containers </a><a href="/SaneCppLibraries/libraries/containers-reflection/" data-astro-cid-qrwn6rcr> Containers Reflection </a><a href="/SaneCppLibraries/libraries/cryptography/" data-astro-cid-qrwn6rcr> Cryptography </a><a href="/SaneCppLibraries/libraries/fibers/" data-astro-cid-qrwn6rcr> Fibers </a><a href="/SaneCppLibraries/libraries/file/" data-astro-cid-qrwn6rcr> File </a><a href="/SaneCppLibraries/libraries/file-system/" data-astro-cid-qrwn6rcr> File System </a><a href="/SaneCppLibraries/libraries/file-system-iterator/" data-astro-cid-qrwn6rcr> File System Iterator </a><a href="/SaneCppLibraries/libraries/file-system-watcher/" data-astro-cid-qrwn6rcr> File System Watcher </a><a href="/SaneCppLibraries/libraries/foundation/" data-astro-cid-qrwn6rcr> Foundation </a><a href="/SaneCppLibraries/libraries/hashing/" data-astro-cid-qrwn6rcr> Hashing </a><a href="/SaneCppLibraries/libraries/http/" data-astro-cid-qrwn6rcr> Http </a><a href="/SaneCppLibraries/libraries/http-client/" data-astro-cid-qrwn6rcr> Http Client </a><a class="active" href="/SaneCppLibraries/libraries/https/" aria-current="page" data-astro-cid-qrwn6rcr> Https </a><a href="/SaneCppLibraries/libraries/memory/" data-astro-cid-qrwn6rcr> Memory </a><a href="/SaneCppLibraries/libraries/plugin/" data-astro-cid-qrwn6rcr> Plugin </a><a href="/SaneCppLibraries/libraries/process/" data-astro-cid-qrwn6rcr> Process </a><a href="/SaneCppLibraries/libraries/reflection/" data-astro-cid-qrwn6rcr> Reflection </a><a href="/SaneCppLibraries/libraries/serialization-binary/" data-astro-cid-qrwn6rcr> Serialization Binary </a><a href="/SaneCppLibraries/libraries/serialization-text/" data-astro-cid-qrwn6rcr> Serialization Text </a><a href="/SaneCppLibraries/libraries/serial-port/" data-astro-cid-qrwn6rcr> SerialPort </a><a href="/SaneCppLibraries/libraries/socket/" data-astro-cid-qrwn6rcr> Socket </a><a href="/SaneCppLibraries/libraries/strings/" data-astro-cid-qrwn6rcr> Strings </a><a href="/SaneCppLibraries/libraries/testing/" data-astro-cid-qrwn6rcr> Testing </a><a href="/SaneCppLibraries/libraries/threading/" data-astro-cid-qrwn6rcr> Threading </a><a href="/SaneCppLibraries/libraries/time/" data-astro-cid-qrwn6rcr> Time </a><a href="/SaneCppLibraries/libraries/tls/" data-astro-cid-qrwn6rcr> Tls </a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Experimental</span><span class="count" data-astro-cid-qrwn6rcr>2</span></summary> <nav aria-label="Experimental" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#experimental" data-astro-cid-qrwn6rcr>Experimental policy and index</a> <a href="/SaneCppLibraries/experimental/async-execution/" data-astro-cid-qrwn6rcr>AsyncExecution</a><a href="/SaneCppLibraries/experimental/tls-network-framework/" data-astro-cid-qrwn6rcr>Network.framework TLS and HTTPS validation</a> </nav> </details> <details data-default-open="false" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Deprecated</span><span class="count" data-astro-cid-qrwn6rcr>3</span></summary> <nav aria-label="Deprecated" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#deprecated" data-astro-cid-qrwn6rcr>Deprecated library index</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/FoundationExtra.md" data-astro-cid-qrwn6rcr>Foundation Extra ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/ReflectionAuto.md" data-astro-cid-qrwn6rcr>Reflection Auto ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/SerializationBinaryTypeErased.md" data-astro-cid-qrwn6rcr>Serialization Binary Type Erased ↗</a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Guides</span> <span class="count" data-astro-cid-qrwn6rcr>14</span> </summary> <nav aria-label="Guides" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/guides/" data-astro-cid-qrwn6rcr>Guide index</a> <a href="/SaneCppLibraries/guides/building-user/" data-astro-cid-qrwn6rcr> Building (User) </a><a href="/SaneCppLibraries/guides/examples/" data-astro-cid-qrwn6rcr> Examples </a><a href="/SaneCppLibraries/guides/build/" data-astro-cid-qrwn6rcr> SC::Build </a><a href="/SaneCppLibraries/guides/build-external/" data-astro-cid-qrwn6rcr> SC::Build (External use) </a><a href="/SaneCppLibraries/guides/package/" data-astro-cid-qrwn6rcr> SC::Package </a><a href="/SaneCppLibraries/guides/format/" data-astro-cid-qrwn6rcr> SC::Format </a><a href="/SaneCppLibraries/guides/tools/" data-astro-cid-qrwn6rcr> Tools </a><a href="/SaneCppLibraries/guides/platforms/" data-astro-cid-qrwn6rcr> Platforms </a><a href="/SaneCppLibraries/guides/tests/" data-astro-cid-qrwn6rcr> Tests </a><a href="/SaneCppLibraries/guides/faq/" data-astro-cid-qrwn6rcr> FAQ </a><a href="/SaneCppLibraries/guides/principles/" data-astro-cid-qrwn6rcr> Principles </a><a href="/SaneCppLibraries/guides/building-contributor/" data-astro-cid-qrwn6rcr> Building (Contributor) </a><a href="/SaneCppLibraries/guides/coding-style/" data-astro-cid-qrwn6rcr> Coding Style </a><a href="/SaneCppLibraries/guides/tls-https-draft-policy/" data-astro-cid-qrwn6rcr> TLS And HTTPS Draft Policy </a> </nav> </details> </aside> <script type="module">const t=window.matchMedia("(max-width: 1100px)"),s=document.querySelectorAll(".docs-sidebar details"),a=()=>{s.forEach(e=>{e.open=t.matches?!1:e.dataset.defaultOpen==="true"})};a();t.addEventListener("change",a);</script>  <div class="site-content" data-astro-cid-37fxchfa>  <section class="docs-layout" data-astro-cid-7c432cc5> <details class="mobile-context-nav" data-astro-cid-7c432cc5> <summary data-astro-cid-7c432cc5>On this page</summary> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md305">How it works</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md306">Try the basic HTTPS server</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md307">Make an HTTPS request</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md308">Build your own HTTPS server</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md309">Inspect the connection</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md310">macOS TLS 1.3</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md311">Windows TLS 1.3</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md312">Stop the server</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md313">Choose the right HTTP layer</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md314">Platform support and identities</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md315">Configure trust and backend selection</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md316">Provider-specific options</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md317">Errors, memory, and lifetimes</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md318">Not implemented</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md319">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md320">Design and test details</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md321">API reference</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md322">HttpsClientOptions</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md323">HttpsClientTransport</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md324">HttpsServerOptions</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md325">HttpsServerConnection</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md326">HttpsServerTransport</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md327">Statistics</a>
+  </li>
+</ul>
+</div></div> </details> <div class="library-main" data-astro-cid-7c432cc5> <section class="page-hero library-hero" data-astro-cid-7c432cc5> <div class="library-heading" data-astro-cid-7c432cc5> <div class="eyebrow" data-astro-cid-7c432cc5>Library</div> <h1 data-astro-cid-7c432cc5>Https</h1> <p data-astro-cid-7c432cc5>Build HTTP/1.1 clients and servers over TLS</p> <span class="maturity-badge unknown strong" data-astro-cid-blexnnyn> <span class="dot" data-astro-cid-blexnnyn></span> <span data-astro-cid-blexnnyn>Not specified</span> </span>  </div> </section> <section class="meta-grid" data-astro-cid-7c432cc5> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Dependencies</strong> <p class="dependency-links" data-astro-cid-7c432cc5> <a href="/SaneCppLibraries/libraries/http/" data-astro-cid-7c432cc5>Http</a><a href="/SaneCppLibraries/libraries/tls/" data-astro-cid-7c432cc5>Tls</a> </p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Single file</strong> <p data-astro-cid-7c432cc5>No single-file download link yet</p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Reference</strong> <p data-astro-cid-7c432cc5><a href="/SaneCppLibraries/reference/doxygen/library_https.html" data-astro-cid-7c432cc5>Open generated API/docs</a></p> </div> </section> <article class="panel prose article doxygen-content" data-astro-cid-7c432cc5><div class="textblock"><p>🟥 Build HTTP/1.1 clients and servers over TLS</p>
+<p><code>Https</code> adds encrypted, authenticated connections to the SC <a class="el" href="/SaneCppLibraries/libraries/http/">Http</a> client and server. Use it to serve an HTTPS endpoint or make <code><a href="https://">https://</a></code> requests while keeping Http's request/response API, asynchronous streams, and caller-owned connection storage.</p>
+<p>For example, an application can expose a small HTTPS service with four connection slots, handle each request with <code>HttpConnection</code>, and send a response with <code>sendText()</code>. Https handles the TLS connection underneath; your request handler continues to work with HTTP messages.</p>
+<p>The API is 🟥 <b>Draft</b>, with a bounded support scope covering Windows, macOS, and Linux. Start with the example below; the platform requirements and detailed ownership rules follow the tutorials.</p>
+<h1><a class="anchor" id="autotoc_md305"></a>
+How it works</h1>
+<p>An HTTPS connection carries ordinary HTTP messages inside a TLS session. The three libraries divide that work:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Layer   </th><th class="markdownTableHeadNone">What it does    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Your application   </td><td class="markdownTableBodyNone">Chooses requests, handles endpoints, and produces or consumes bodies    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="/SaneCppLibraries/libraries/http/">Http</a>   </td><td class="markdownTableBodyNone">Parses and writes HTTP/1.1 messages and manages TCP connections    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>Https</code>   </td><td class="markdownTableBodyNone">Attaches TLS to an Http client or server and delays HTTP until the handshake succeeds    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="/SaneCppLibraries/libraries/tls/">Tls</a>   </td><td class="markdownTableBodyNone">Authenticates the peer and encrypts/decrypts bytes using an OS or runtime provider   </td></tr>
+</table>
+<p>On a client, Https takes the server name from the URL and verifies its certificate. On a server, you supply a certificate and access to its matching private key. A certificate identifies the server; the client must trust its issuer and the certificate must match the requested hostname.</p>
+<p>You supply the event loop and HTTP connection storage. Use <code>HttpsServer&lt;N&gt;</code> for a fixed-capacity server, or attach the lower-level transport adapters to an existing Http client or server.</p>
+<p>Windows and macOS use OS TLS APIs. Linux loads an installed GnuTLS or OpenSSL 3 provider at runtime. Consumers do not need provider headers or TLS link flags. Platform-specific certificate formats are described below.</p>
+<h1><a class="anchor" id="autotoc_md306"></a>
+Try the basic HTTPS server</h1>
+<p><code>Examples/BasicHttpsServer/BasicHttpsServer.cpp</code> is a complete fixed-storage server, not a test fixture. From the repository root:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">.</span><span style="color:#D73A49;--shiki-dark:#94E2D5">/</span><span style="color:#24292E;--shiki-dark:#CDD6F4">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">sh build configure BasicHttpsServer</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">.</span><span style="color:#D73A49;--shiki-dark:#94E2D5">/</span><span style="color:#24292E;--shiki-dark:#CDD6F4">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">sh build compile BasicHttpsServer Debug</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">.</span><span style="color:#D73A49;--shiki-dark:#94E2D5">/</span><span style="color:#24292E;--shiki-dark:#CDD6F4">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">sh build run BasicHttpsServer Debug </span><span style="color:#D73A49;--shiki-dark:#94E2D5">--</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> --</span><span style="color:#24292E;--shiki-dark:#CDD6F4">help</span></span></code></pre><p>Use <code>SC.bat</code> on Windows. Supply PEM files on Linux, a PKCS#12 file on macOS, or a DER certificate and existing CNG key name on Windows. The server returns <code>Hello over HTTPS</code> and stops naturally after <code>--seconds</code> (30 by default). The <a class="el" href="/SaneCppLibraries/reference/doxygen/md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html">example README</a> contains exact platform commands and verified-client instructions. No CA needs to be installed globally for the example.</p>
+<p>This is the complete runnable starting point, including identity loading, an event loop, error reporting and cleanup. Use its README to supply an identity for your platform, then run the verifying client in a second terminal. A successful request returns <code>Hello over HTTPS</code> followed by a newline. The timer stops the server so that you can observe teardown. The following snippets explain the pieces to use in your own application; they are not standalone programs.</p>
+<h1><a class="anchor" id="autotoc_md307"></a>
+Make an HTTPS request</h1>
+<p>Assume socket networking and an <code>AsyncEventLoop</code> named <code>loop</code> are initialized. This fragment belongs inside a function returning <code>Result</code>, so <code>SC_TRY</code> can propagate setup errors. First initialize the HTTP client with its storage, then attach Https before starting a request:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpAsyncClientConnection</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#FAB387">4</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 6</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 8</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> *</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 1024</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 8</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> *</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 1024</span><span style="color:#D73A49;--shiki-dark:#94E2D5">></span><span style="color:#24292E;--shiki-dark:#CDD6F4"> connectionStorage</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpAsyncClient client</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">init</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">connectionStorage</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsClientTransport https</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">https</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">init</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">onResponse </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#9399B2"> [](</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">HttpAsyncClientResponse</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> response</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">{</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // Consume response.getReadableStream() as with an ordinary Http client.</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">get</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">loop</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "https://example.com/"</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">loop</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">run</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">close</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">// Drain pending socket cancellation before releasing the transport's exclusive Http claim.</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">loop</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">run</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">https</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">close</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span></code></pre><p><code>get()</code> starts the asynchronous request; <code>loop.run()</code> drives connection setup, TLS and HTTP callbacks. The response callback is where you attach a body consumer, using the same stream API as a plain HTTP client. The abbreviated callback above is an insertion point for that consumer, not a complete response-body example. See <a class="el" href="/SaneCppLibraries/libraries/http/">Http</a> for body-stream handling. In a real application also install <code>client.onError</code> to handle asynchronous failures; a successful <code>get()</code> does not mean the request has completed.</p>
+<p>Certificate and hostname verification are enabled by default. Https derives SNI and the verification identity from the URL; callers cannot silently authenticate a different host.</p>
+<p>Sequential requests to the same scheme, host, and port can reuse the established TLS connection. A different origin creates a new connection and fresh TLS state.</p>
+<h1><a class="anchor" id="autotoc_md308"></a>
+Build your own HTTPS server</h1>
+<p>A server needs an identity before it can accept TLS connections. In this fragment, the certificate/key variables refer to data you have already loaded and will retain through shutdown. The platform branches select the matching identity format. The complete example shows how to load them.</p>
+<p>Include <code>SaneCppHttps.h</code>. The server reserves TLS storage for four simultaneous clients. Each HTTP slot can be reused by later clients. Select the exact TLS version once:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">using</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> ServerConnection</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> =</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">HttpAsyncConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#FAB387">4</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 6</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 8</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> *</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 1024</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 8</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> *</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 1024</span><span style="color:#24292E;--shiki-dark:#9399B2">>;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">static</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> ServerConnection serverConnections</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">4</span><span style="color:#24292E;--shiki-dark:#9399B2">];</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">static</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsServer</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#FAB387">4</span><span style="color:#D73A49;--shiki-dark:#94E2D5">></span><span style="color:#24292E;--shiki-dark:#CDD6F4"> server</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">auto</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> options </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#CDD6F4">HttpsServer</span><span style="color:#24292E;--shiki-dark:#9399B2">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#FAB387">4</span><span style="color:#24292E;--shiki-dark:#9399B2">>::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">forVersion</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">TlsVersion</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">TLS13</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F9E2AF">#if</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> SC_PLATFORM_WINDOWS</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">schannelBorrowedIdentity</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">leafCertificateDer </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> leafDer</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">schannelBorrowedIdentity</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">intermediateCertificatesDer </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> intermediateDerSpans</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">schannelBorrowedIdentity</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">keyName </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> keyNameUtf16</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F9E2AF">#elif</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> SC_PLATFORM_APPLE</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">pkcs12Identity</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">data     </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> pkcs12Bytes</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">pkcs12Identity</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">password </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> identityPassword</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F9E2AF">#else</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">certificate</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">pemCertificateChain </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> certificatePem</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">certificate</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">pemPrivateKey       </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> privateKeyPem</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F9E2AF">#endif</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">onError </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#9399B2"> [](</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">Result</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> error</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">{</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // Report the error. A failure before readiness requires stopping the listener.</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    if</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#D73A49;--shiki-dark:#94E2D5">not</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">isReady</span><span style="color:#24292E;--shiki-dark:#9399B2">()</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> and</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">isStarted</span><span style="color:#24292E;--shiki-dark:#9399B2">())</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">        (</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">void</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">stop</span><span style="color:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">onRequest </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#9399B2"> [](</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">HttpConnection</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> connection</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">{</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    (</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">void</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span><span style="color:#24292E;--shiki-dark:#CDD6F4">connection</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">response</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">sendText</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#005CC5;--shiki-dark:#FAB387">200</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "Hello over HTTPS"</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">start</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">loop</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> serverConnections</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "127.0.0.1"</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 8443</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> options</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span></code></pre><p>Set both handlers and use a nonzero port. Install <code>onReady</code> before starting if you need to announce the address. It can run during <code>start()</code> or later on the loop. Use <code>TLS12</code> instead for exact TLS 1.2. After <code>server.start()</code>, drive <code>loop.run()</code> to accept clients and invoke <code>onRequest</code>. Arrange a timer or another application event to call <code>server.stop()</code> when you want to finish, as the runnable example does. Check the <code>sendText()</code> result in your handler and report failures through your application's error path.</p>
+<h2><a class="anchor" id="autotoc_md309"></a>
+Inspect the connection</h2>
+<p>Inside <code>onRequest</code>, use the HTTPS adapter to inspect the negotiated TLS session:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">const</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">TlsBackendInfo</span><span style="color:#D73A49;--shiki-dark:#94E2D5">*</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> info </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">getTlsInfo</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">connection</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">if</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">info </span><span style="color:#D73A49;--shiki-dark:#94E2D5">!=</span><span style="color:#005CC5;--shiki-dark:#F38BA8"> nullptr</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">{</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    console</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">print</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"{} / {}</span><span style="color:#005CC5;--shiki-dark:#F5C2E7">\n</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> info</span><span style="color:#24292E;--shiki-dark:#9399B2">-></span><span style="color:#24292E;--shiki-dark:#CDD6F4">negotiatedProtocol</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> info</span><span style="color:#24292E;--shiki-dark:#9399B2">-></span><span style="color:#24292E;--shiki-dark:#CDD6F4">cipherName</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">}</span></span></code></pre><p>The query returns null during negotiation, after TLS failure/close, or for another server's connection. It is a live view, not a snapshot: query on the server loop and copy strings into your own storage if retaining them beyond this connection. A fresh query on a reused slot describes its current peer. Provider-dependent fields can be empty; native Schannel and Secure Transport currently omit the cipher name.</p>
+<p>The basic example defaults to TLS 1.2. On all three platforms, <code>--tls-version 1.3</code> requires TLS 1.3. On macOS this selects Network.framework rather than Secure Transport.</p>
+<h2><a class="anchor" id="autotoc_md310"></a>
+macOS TLS 1.3</h2>
+<p>Use the separate network adapters with Apple Clang blocks enabled. They own TCP; they cannot upgrade an existing socket. This path was tested on macOS 27.2.1 on Apple Silicon.</p>
+<p><b>Client:</b> initialize the <a class="el" href="/SaneCppLibraries/libraries/tls/">TLS channel</a> with the HTTP client's <code>httpStorage.buffersPool</code>. Let the adapter start the connection from the URL:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsNetworkClientTransport transport</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsNetworkClientOptions options</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">minimumVersion </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">TlsVersion</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">TLS13</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">transport</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">setOptions</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">transport</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">init</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> channel</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span></code></pre><p>Use the usual HTTP request API. After the exchange, close the client, drain pending callbacks, close the adapter, then shut down the channel.</p>
+<p><b>Lower-level server:</b> when using an existing <code>HttpAsyncServer</code> instead of <code>HttpsServer&lt;N&gt;</code>, initialize the TLS listener with two slots, each using its matching HTTP connection's buffer pool. Keep the mappings alive alongside the server:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsNetworkServerConnection mappings</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">2</span><span style="color:#24292E;--shiki-dark:#9399B2">];</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">for</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">int</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> i </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 0</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> i </span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 2</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> ++</span><span style="color:#24292E;--shiki-dark:#CDD6F4">i</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    mappings</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#24292E;--shiki-dark:#CDD6F4">i</span><span style="color:#24292E;--shiki-dark:#9399B2">].</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">setStorage</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">connections</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#24292E;--shiki-dark:#CDD6F4">i</span><span style="color:#24292E;--shiki-dark:#9399B2">],</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> slots</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#24292E;--shiki-dark:#CDD6F4">i</span><span style="color:#24292E;--shiki-dark:#9399B2">]);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsNetworkServerTransport transport</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsNetworkServerOptions options</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">minimumVersion </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">TlsVersion</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">TLS13</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">transport</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">setOptions</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">transport</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">init</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> listener</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> mappings</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">transport</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">start</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">loop</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 8443</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> identity</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span></code></pre><p>Install the HTTP request handler and transport readiness/error handlers before starting. Each busy peer occupies one slot. Call <code>transport.stop()</code>, drain the loop, close the server, listener and adapter, then shut down the listener and channels. See <code>Examples/BasicHttpsServer</code> for the complete four-slot version.</p>
+<h2><a class="anchor" id="autotoc_md311"></a>
+Windows TLS 1.3</h2>
+<p>To require TLS 1.3 in a Windows application, set the minimum on <code>HttpsClientOptions</code> or <code>HttpsServerOptions</code> before initializing the transport.</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">minimumVersion </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">TlsVersion</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">TLS13</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span></code></pre><p>Keep the normal server identity and client verification settings. The connection requires TLS 1.3 and fails if the platform or peer cannot provide it. See <a class="el" href="/SaneCppLibraries/libraries/tls/">Tls</a> for the tested Windows build, cipher suites and buffer limits.</p>
+<h2><a class="anchor" id="autotoc_md312"></a>
+Stop the server</h2>
+<p>For <code>HttpsServer&lt;N&gt;</code>, request a stop, then finish cleanup after the event loop drains:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">// In the application stop event (for example, the lifetime timer):</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">stop</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">// After loop.run() returns, outside callbacks:</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">close</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span></code></pre><p>After a synchronous start failure, drain and close without calling stop. Keep the server, HTTP slots and borrowed identity alive through this sequence and callback return. Check every close result. A timed server stop cancels remaining connections; it is not an unlimited graceful-drain service policy.</p>
+<h1><a class="anchor" id="autotoc_md313"></a>
+Choose the right HTTP layer</h1>
+<p>Use Https when you want the existing SC HTTP/1.1 parser, streams, keep-alive behavior, and fixed connection storage over TLS.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Need   </th><th class="markdownTableHeadNone">Library    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Plain HTTP/1.1 client or server   </td><td class="markdownTableBodyNone"><a class="el" href="/SaneCppLibraries/libraries/http/">Http</a>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">The SC HTTP/1.1 stack over TLS   </td><td class="markdownTableBodyNone"><code>Https</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Native proxy handling, redirects, or HTTP/2   </td><td class="markdownTableBodyNone"><a class="el" href="/SaneCppLibraries/libraries/http-client/">HttpClient</a>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">TLS for a non-HTTP protocol   </td><td class="markdownTableBodyNone"><a class="el" href="/SaneCppLibraries/libraries/tls/">Tls</a>   </td></tr>
+</table>
+<p>Attaching Https to an <code>HttpAsyncClient</code> does not disable plain HTTP. <code><a href="http://">http://</a></code> continues directly over the socket; <code><a href="https://">https://</a></code> performs a TLS handshake first.</p>
+<h1><a class="anchor" id="autotoc_md314"></a>
+Platform support and identities</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Platform   </th><th class="markdownTableHeadNone">HTTPS client   </th><th class="markdownTableHeadNone">HTTPS server   </th><th class="markdownTableHeadNone">Default TLS backend    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Windows   </td><td class="markdownTableBodyNone">Yes; system trust   </td><td class="markdownTableBodyNone">Yes; caller-provisioned CurrentUser key   </td><td class="markdownTableBodyNone">OS Schannel, TLS 1.2 by default, explicit 1.3    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">macOS   </td><td class="markdownTableBodyNone">Yes; system or custom trust   </td><td class="markdownTableBodyNone">Yes; memory-only PKCS#12 identity   </td><td class="markdownTableBodyNone">Secure Transport 1.2 or explicit Network.framework 1.3    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Linux   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">GnuTLS or OpenSSL 3, TLS 1.2/1.3   </td></tr>
+</table>
+<p>HTTPS uses full-session TLS close only after an exchange that will not reuse the connection. This drains accepted output but does not wait for further peer data. It is not a lossless write-half-close. See <a class="el" href="/SaneCppLibraries/libraries/tls/">Tls</a>.</p>
+<p>Windows servers use DER certificates and an existing CurrentUser RSA signing key in Microsoft Software Key Storage Provider. Root-only, hostname-verified OpenSSL peers receive HTTPS responses and reuse a server slot in Debug and Release in the tested Windows 11 user context. This remains experimental and limited to that user context; services, LocalMachine keys and older Windows versions are not established support. Windows PKCS#12 imports are unsupported. Do not disable certificate verification to work around a failure.</p>
+<p>The macOS Draft covers Apple Silicon on macOS 27.2.1 only. Linux validation includes Ubuntu 24 ARM64 with GnuTLS 3.8.3 and OpenSSL 3.0.13.</p>
+<p>In plain terms:</p>
+<ul>
+<li>You can make verified HTTP/1.1 HTTPS requests on all three desktop platforms.</li>
+<li>You can create a basic HTTP/1.1 HTTPS server on Windows, macOS, and Linux.</li>
+<li>Windows servers borrow one caller-provisioned CNG key; macOS servers load one PKCS#12 identity. Both default to TLS 1.2.</li>
+<li>Linux servers use PEM identities and can also enable ALPN, mutual TLS, and TLS 1.3.</li>
+<li>Linux needs an accepted GnuTLS or OpenSSL 3 shared library at runtime; setup returns an error when neither is present.</li>
+</ul>
+<p><code>https.init()</code> requires a stopped, currently unattached HTTP server. It loads the selected provider and validates the server identity, protocol bounds, ALPN policy, client-auth policy, and SNI configuration before attaching to Http or accepting a connection. Unsupported policy and malformed or mismatched identities therefore fail before the listener starts. Calling <code>setOptions()</code> while attached stages policy for the next <code>init()</code>; active connections continue using the validated snapshot.</p>
+<p>The Windows branch requires an already provisioned RSA signing key of at least 2048 bits, accessible without UI in the current user's loaded profile. <code>keyNameUtf16</code> is a null-terminated UTF-16 span; <code>intermediateDerSpans</code> is a read-only span of DER certificate spans. Do not combine this identity with PEM or PKCS#12 fields on Schannel. The other branches supply only the identity format used by that native/runtime provider.</p>
+<p>Native Windows and macOS servers support TLS 1.2, one default identity, and HTTP/1.1 fallback without ALPN. Explicit Secure Transport selection requires memory-only PKCS#12 import and does not silently substitute an external provider. Older-macOS OpenSSL compatibility is outside this native Draft scope.</p>
+<p>Schannel does not create, import, replace or delete the persisted key. The application owns its provisioning, permissions and rotation; keep the key accessible until all borrowing server/connection state has drained. Use a new key name for rotation rather than replacing a live borrowed key. Setup checks the certificate/key match and returns an error rather than changing permissions or selecting a different key scope.</p>
+<p>Every accepted connection on this listener uses TLS. A server does not mix plain HTTP and HTTPS on one port. Certificates, private keys, passwords, CA data, ALPN strings, and SNI mappings in the validated options are borrowed; keep them valid and unchanged until <code>HttpsServerTransport::close()</code>, including periods with no active connection.</p>
+<h1><a class="anchor" id="autotoc_md315"></a>
+Configure trust and backend selection</h1>
+<p>Set options before starting the request that should use them:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsClientOptions options</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">backend</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">backend </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">TlsBackendKind</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">Auto</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">verifyMode   </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">TlsVerifyMode</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">VerifyPeer</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tls</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">caCertificates </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> privateCaPem</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">handshakeTimeout   </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">TimeMs</span><span style="color:#24292E;--shiki-dark:#9399B2">{</span><span style="color:#005CC5;--shiki-dark:#FAB387">10000</span><span style="color:#24292E;--shiki-dark:#9399B2">};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">https</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">setOptions</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span></code></pre><p>A custom CA PEM buffer works with Secure Transport, GnuTLS, and OpenSSL 3 and replaces system roots for that connection. Schannel currently supports system trust only. Windows may retrieve a missing intermediate through AIA, but still rejects self-signed and untrusted-root chains. Unsupported options produce a <code>Result</code> error instead of being ignored.</p>
+<p><code>https.getTlsInfo()</code> exposes available negotiated backend, TLS version, cipher, and ALPN information while the HTTPS connection is active.</p>
+<p>Changing options while a TLS connection is active marks its policy stale. Close the client before making another HTTPS request under the new policy; the old authenticated session is never silently reused.</p>
+<h1><a class="anchor" id="autotoc_md316"></a>
+Provider-specific options</h1>
+<p>The basic example defaults to TLS 1.2 on every platform. Linux adapters also expose TLS 1.3, ALPN and mutual TLS; see the <a class="el" href="/SaneCppLibraries/libraries/tls/">Tls capability table</a> before enabling them. Https accepts only <code>http/1.1</code> ALPN and rejects <code>h2</code>, <code>h3</code>, or other protocols rather than negotiating something Http cannot parse.</p>
+<h1><a class="anchor" id="autotoc_md317"></a>
+Errors, memory, and lifetimes</h1>
+<p>Only one transport adapter may attach to an Http client or server. A competing attachment fails without replacing the current adapter's hooks. Release occurs after Http and native transport cancellation have completed; <code>close()</code> may return a quiescence error while socket requests are still cancelling. Drain those requests on the owning loop and retry close, keeping both Http and Https storage alive through callback return.</p>
+<p>Handshake timeout, unavailable backend, certificate rejection, ALPN mismatch, queue exhaustion, and record errors flow through the normal Http <code>Result</code> and error paths. HTTP does not send or parse bytes until TLS setup succeeds.</p>
+<p>Errors retain their originating category: HTTP errors remain <code>HttpError</code>, TLS errors remain <code>TlsError</code>, and HTTPS policy errors use <code>HttpsError</code>. Inspect identities rather than comparing diagnostic text:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">if</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">result</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">isError</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">HttpsResultCategory</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">HttpsError</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">ClientTransportInvalidDNSHostname</span><span style="color:#24292E;--shiki-dark:#9399B2">))</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">{</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // Reject the request authority before attempting a connection.</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">}</span></span></code></pre><p>For human-readable diagnostics, explicitly include <code><a class="el" href="/SaneCppLibraries/reference/doxygen/HttpsErrorFormatter_8h_source.html">Libraries/Https/HttpsErrorFormatter.h</a></code> and call <code>SC::formatHttpsError(result, diagnosticBuffer)</code>. It formats HTTPS-owned errors only; use the corresponding Tls or Http formatter for those categories. All formatters write to caller-provided storage without allocation.</p>
+<p>Client and server adapter <code>close()</code> operations finish all local teardown and return the first provider cleanup failure. Failures raised inside Http's transport-close callback are retained until the explicit Https adapter <code>close()</code> call.</p>
+<p>The portable server embeds the TLS slots. The example uses static storage to avoid large stack frames. These are measured ARM64 Debug sizes in bytes, excluding identities and provider allocations:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Platform   </th><th class="markdownTableHeadRight">HTTP slot (example)   </th><th class="markdownTableHeadRight">Additional HTTPS slot   </th><th class="markdownTableHeadRight">Entire <code>HttpsServer&lt;4&gt;</code> without HTTP slots    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Windows (Schannel)   </td><td class="markdownTableBodyRight">24,000   </td><td class="markdownTableBodyRight">88,408   </td><td class="markdownTableBodyRight">354,856    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">macOS   </td><td class="markdownTableBodyRight">23,920   </td><td class="markdownTableBodyRight">39,256   </td><td class="markdownTableBodyRight">157,912    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Linux (GnuTLS or OpenSSL 3)   </td><td class="markdownTableBodyRight">23,920   </td><td class="markdownTableBodyRight">39,256   </td><td class="markdownTableBodyRight">158,032   </td></tr>
+</table>
+<p>On macOS the portable server reserves the larger of the two transports, not both. For a Network.framework-only service, the lower-level API uses 7,432 bytes per TLS slot including scratch storage and mapping, plus shared listener state. The OS and provider can allocate additional memory per connection.</p>
+<p>Keep these objects alive in this order:</p>
+<ul>
+<li>Keep <code>HttpsClientTransport</code> alive until its <code>HttpAsyncClient</code> has closed.</li>
+<li>Keep <code>HttpsServerTransport</code>, both server connection arrays, certificates, keys, and option buffers alive until the server and active connections have stopped.</li>
+<li>Keep request and response spans alive according to the normal <a class="el" href="/SaneCppLibraries/libraries/http/">Http</a> stream rules.</li>
+</ul>
+<p>The default handshake timeout is 30 seconds. Transport teardown removes its timer without pumping unrelated event-loop callbacks. After the close sequence, also wait for any in-progress stream notification dispatch to return before destroying or reinitializing Https storage. In particular, calling <code>close()</code> from a callback does not permit freeing the adapter inside that callback: removing listeners does not retire an already captured notification snapshot.</p>
+<h1><a class="anchor" id="autotoc_md318"></a>
+Not implemented</h1>
+<ul>
+<li>Native TLS 1.3 on an existing macOS socket</li>
+<li>Server ALPN with Secure Transport or Schannel, native SNI certificate selection or mutual TLS</li>
+<li>HTTP/2, HTTP/3, QUIC, redirects, retries, or native proxy integration</li>
+<li>Mixed HTTP and HTTPS on one listener</li>
+<li>Automatic certificate issuance, renewal, reload, or key rotation</li>
+<li>Portable server-side negotiated TLS metadata</li>
+<li>Verified IP-literal parity, Unicode IDNA normalization, or browser-equivalent URL policy</li>
+<li>Kernel TLS handoff</li>
+</ul>
+<p>Use a mature reverse proxy or TLS terminator when certificate automation, HTTP/2/3, rate limiting, or broader internet-facing hardening is required.</p>
+<h1><a class="anchor" id="autotoc_md319"></a>
+Dependencies</h1>
+<ul>
+<li>Dependencies: <a class="el" href="/SaneCppLibraries/libraries/http/">Http</a>, <a class="el" href="/SaneCppLibraries/libraries/tls/">Tls</a></li>
+<li>All dependencies: <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a>, <a class="el" href="/SaneCppLibraries/libraries/async-streams/">AsyncStreams</a>, <a class="el" href="/SaneCppLibraries/libraries/file/">File</a>, <a class="el" href="/SaneCppLibraries/libraries/file-system/">FileSystem</a>, <a class="el" href="/SaneCppLibraries/libraries/http/">Http</a>, <a class="el" href="/SaneCppLibraries/libraries/socket/">Socket</a>, <a class="el" href="/SaneCppLibraries/libraries/threading/">Threading</a>, <a class="el" href="/SaneCppLibraries/libraries/tls/">Tls</a></li>
+</ul>
+<p><img src="/SaneCppLibraries/reference/doxygen/Https.svg" alt="Dependency Graph" style="pointer-events: none;" class="inline"/></p>
+<h1><a class="anchor" id="autotoc_md320"></a>
+Design and test details</h1>
+<ul>
+<li><a class="el" href="/SaneCppLibraries/guides/tls-https-draft-policy/">Draft support, updates and security reporting</a></li>
+<li><code>Architecture/Https/https-architecture.md</code></li>
+<li><code>Architecture/Https/https-0001-compose-http-and-tls-without-reversing-dependencies.md</code></li>
+<li><code>Architecture/Https/https-0002-defer-http-until-transport-setup-completes.md</code></li>
+<li><code>Architecture/Https/https-0003-bind-url-identity-and-http11-alpn.md</code></li>
+<li><a class="el" href="/SaneCppLibraries/libraries/tls/">Tls guide</a> for backend-specific capabilities</li>
+<li><code>Tests/Libraries/Https/HttpsTest.cpp</code> for current end-to-end behavior</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md321"></a>
+API reference</h1>
+<h2><a class="anchor" id="autotoc_md322"></a>
+HttpsClientOptions</h2>
+<p>TLS policy and backend selection for an HTTPS client transport.   </p>
+<p>The client server name is derived from each <code><a href="https://">https://</a></code> URL. All pointed-to TLS option buffers must outlive requests that use this transport.   </p>
+<h2><a class="anchor" id="autotoc_md323"></a>
+HttpsClientTransport</h2>
+<p>HTTPS adapter installed on one <code>HttpAsyncClient</code>.   </p>
+<p>The adapter preserves plain <code><a href="http://">http://</a></code> support on the attached client and upgrades only <code><a href="https://">https://</a></code> connections.   </p>
+<h2><a class="anchor" id="autotoc_md324"></a>
+HttpsServerOptions</h2>
+<p>TLS policy and backend selection for an HTTPS server transport.   </p>
+<p>The pointed-to certificate, key, CA, SNI, and ALPN buffers are borrowed by the validated option snapshot and must remain valid and unchanged until <code>HttpsServerTransport::close()</code>.   </p>
+<h2><a class="anchor" id="autotoc_md325"></a>
+HttpsServerConnection</h2>
+<p>Caller-provided TLS state for one accepted HTTPS server connection.   </p>
+<h2><a class="anchor" id="autotoc_md326"></a>
+HttpsServerTransport</h2>
+<p>HTTPS adapter installed on an <code>HttpAsyncServer</code>.   </p>
+<p>The caller supplies one <code>HttpsServerConnection</code> per <code>HttpConnection</code> passed to <code>HttpAsyncServer::init()</code>.   </p>
+<h1><a class="anchor" id="autotoc_md327"></a>
+Statistics</h1>
+<p>LOC counts exclude comments. Library counts files physically under <code>Libraries/Https</code>. Single File counts <code>SaneCppHttps.h</code>. Standalone counts <code>SaneCppHttpsStandalone.h</code> and includes dependency payloads.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadNone">Header   </th><th class="markdownTableHeadNone">Source   </th><th class="markdownTableHeadNone">Sum    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Library   </td><td class="markdownTableBodyNone">89   </td><td class="markdownTableBodyNone">396   </td><td class="markdownTableBodyNone">485    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Single File   </td><td class="markdownTableBodyNone">116   </td><td class="markdownTableBodyNone">395   </td><td class="markdownTableBodyNone">511    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Standalone   </td><td class="markdownTableBodyNone">11909   </td><td class="markdownTableBodyNone">28460   </td><td class="markdownTableBodyNone">40369   </td></tr>
+</table></article>  </div> <aside class="context-rail" aria-label="Page context" data-astro-cid-7c432cc5> <div class="card context-panel" data-astro-cid-7c432cc5> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md305">How it works</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md306">Try the basic HTTPS server</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md307">Make an HTTPS request</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md308">Build your own HTTPS server</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md309">Inspect the connection</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md310">macOS TLS 1.3</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md311">Windows TLS 1.3</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md312">Stop the server</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md313">Choose the right HTTP layer</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md314">Platform support and identities</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md315">Configure trust and backend selection</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md316">Provider-specific options</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md317">Errors, memory, and lifetimes</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md318">Not implemented</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md319">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md320">Design and test details</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md321">API reference</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md322">HttpsClientOptions</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md323">HttpsClientTransport</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md324">HttpsServerOptions</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md325">HttpsServerConnection</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md326">HttpsServerTransport</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md327">Statistics</a>
+  </li>
+</ul>
+</div></div> </div> </aside> </section>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
+A compact set of independent libraries for building efficient programs with coding agents.
+</p> </div> <div class="footer-links" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a> <a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a> <a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/discussions" data-astro-cid-37fxchfa>Discussions</a> <a href="https://discord.gg/tyBfFp33Z6" data-astro-cid-37fxchfa>Discord</a> </div> </div> </footer> <script>
+  const siteHeader = document.querySelector("[data-site-header]");
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuIcon = menuToggle?.querySelector(".material-symbols-outlined");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = siteHeader?.classList.toggle("menu-open") ?? false;
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    if (menuIcon) menuIcon.textContent = isOpen ? "close" : "menu";
+  });
+</script> </body></html> 

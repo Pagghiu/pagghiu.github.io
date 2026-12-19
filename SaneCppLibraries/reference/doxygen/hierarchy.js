@@ -58,7 +58,9 @@ var hierarchy =
           [ "SC::AsyncCipherTransformStreamT< T_Cipher >", "structSC_1_1AsyncCipherTransformStreamT.html", null ],
           [ "SC::AsyncZLibTransformStreamT< T_AsyncEventLoop >", "structSC_1_1AsyncZLibTransformStreamT.html", null ]
         ] ],
-        [ "SC::SyncZLibTransformStream", "structSC_1_1SyncZLibTransformStream.html", null ]
+        [ "SC::SyncZLibTransformStream", "structSC_1_1SyncZLibTransformStream.html", null ],
+        [ "SC::TlsAsyncDecryptStream", "structSC_1_1TlsAsyncDecryptStream.html", null ],
+        [ "SC::TlsAsyncEncryptStream", "structSC_1_1TlsAsyncEncryptStream.html", null ]
       ] ],
       [ "SC::AsyncRequestReadableStream< AsyncRequestType, AsyncEventLoopType >", "structSC_1_1AsyncRequestReadableStream.html", null ],
       [ "SC::HttpIncomingMessage::BodyStream", "structSC_1_1HttpIncomingMessage_1_1BodyStream.html", null ]
@@ -379,9 +381,15 @@ var hierarchy =
     [ "SC::HttpRouteMatch", "structSC_1_1HttpRouteMatch.html", null ],
     [ "SC::HttpRouteParam", "structSC_1_1HttpRouteParam.html", null ],
     [ "SC::HttpRouter", "structSC_1_1HttpRouter.html", null ],
+    [ "SC::HttpsClientOptions", "structSC_1_1HttpsClientOptions.html", null ],
+    [ "SC::HttpsClientTransport", "structSC_1_1HttpsClientTransport.html", null ],
     [ "SC::HttpSetCookieAttributeIterator", "structSC_1_1HttpSetCookieAttributeIterator.html", null ],
     [ "SC::HttpSetCookieBuilder", "structSC_1_1HttpSetCookieBuilder.html", null ],
     [ "SC::HttpSetCookieView", "structSC_1_1HttpSetCookieView.html", null ],
+    [ "SC::HttpsServer< Capacity >", "structSC_1_1HttpsServer.html", null ],
+    [ "SC::HttpsServerConnection", "structSC_1_1HttpsServerConnection.html", null ],
+    [ "SC::HttpsServerOptions", "structSC_1_1HttpsServerOptions.html", null ],
+    [ "SC::HttpsServerTransport", "structSC_1_1HttpsServerTransport.html", null ],
     [ "SC::HttpURLParser", "structSC_1_1HttpURLParser.html", null ],
     [ "SC::HttpURLQueryItem", "structSC_1_1HttpURLQueryItem.html", null ],
     [ "SC::HttpURLQueryIterator", "structSC_1_1HttpURLQueryIterator.html", null ],
@@ -596,6 +604,23 @@ var hierarchy =
         [ "SC::Time::Realtime", "structSC_1_1Time_1_1Realtime.html", null ]
       ] ]
     ] ],
+    [ "SC::TlsAsyncHandshakePump", "structSC_1_1TlsAsyncHandshakePump.html", null ],
+    [ "SC::TlsAsyncTransport", "structSC_1_1TlsAsyncTransport.html", null ],
+    [ "SC::TlsAsyncTransportOptions", "structSC_1_1TlsAsyncTransportOptions.html", null ],
+    [ "SC::TlsAsyncTransportQueues", "structSC_1_1TlsAsyncTransportQueues.html", null ],
+    [ "SC::TlsAsyncTransportStorage< ReadableQueueSize, WritableQueueSize >", "structSC_1_1TlsAsyncTransportStorage.html", null ],
+    [ "SC::TlsBackend", "structSC_1_1TlsBackend.html", null ],
+    [ "SC::TlsBackendCapabilities", "structSC_1_1TlsBackendCapabilities.html", null ],
+    [ "SC::TlsBackendInfo", "structSC_1_1TlsBackendInfo.html", null ],
+    [ "SC::TlsBackendOptions", "structSC_1_1TlsBackendOptions.html", null ],
+    [ "SC::TlsCertificateChain", "structSC_1_1TlsCertificateChain.html", null ],
+    [ "SC::TlsClientOptions", "structSC_1_1TlsClientOptions.html", null ],
+    [ "SC::TlsConnection", "structSC_1_1TlsConnection.html", null ],
+    [ "SC::TlsConnectionStorage< EncryptedBufferSize, PlaintextBufferSize >", "structSC_1_1TlsConnectionStorage.html", null ],
+    [ "SC::TlsPkcs12Identity", "structSC_1_1TlsPkcs12Identity.html", null ],
+    [ "SC::TlsSchannelBorrowedIdentity", "structSC_1_1TlsSchannelBorrowedIdentity.html", null ],
+    [ "SC::TlsServerNameCertificate", "structSC_1_1TlsServerNameCertificate.html", null ],
+    [ "SC::TlsServerOptions", "structSC_1_1TlsServerOptions.html", null ],
     [ "UniqueHandle", null, [
       [ "SC::FileDescriptor", "structSC_1_1FileDescriptor.html", [
         [ "SC::SerialDescriptor", "structSC_1_1SerialDescriptor.html", null ]

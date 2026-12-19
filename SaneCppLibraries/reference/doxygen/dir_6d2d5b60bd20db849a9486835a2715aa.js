@@ -15,6 +15,7 @@ var dir_6d2d5b60bd20db849a9486835a2715aa =
     [ "Hashing", "dir_8fd2e7eb8c76bf0eef1ffc533738d302.html", "dir_8fd2e7eb8c76bf0eef1ffc533738d302" ],
     [ "Http", "dir_da5368c9c68571cc2de7013a06a89895.html", "dir_da5368c9c68571cc2de7013a06a89895" ],
     [ "HttpClient", "dir_36d2e7262ace11cd46fd0b9b35e174ba.html", "dir_36d2e7262ace11cd46fd0b9b35e174ba" ],
+    [ "Https", "dir_52ccdcd1e7de0f96d166560760bacaaa.html", "dir_52ccdcd1e7de0f96d166560760bacaaa" ],
     [ "Memory", "dir_5fb681474a9bc5507db275d9cb197352.html", "dir_5fb681474a9bc5507db275d9cb197352" ],
     [ "Plugin", "dir_6d8537b4fae2ba63352c0f9ec6169b10.html", "dir_6d8537b4fae2ba63352c0f9ec6169b10" ],
     [ "Process", "dir_6b774ed7481e92ed26c00a3d405f2285.html", "dir_6b774ed7481e92ed26c00a3d405f2285" ],
@@ -26,5 +27,6 @@ var dir_6d2d5b60bd20db849a9486835a2715aa =
     [ "Strings", "dir_92991ad157d8a166c3eca4cfc9e9e1f7.html", "dir_92991ad157d8a166c3eca4cfc9e9e1f7" ],
     [ "Testing", "dir_0bfb80afd947035ebda163a9bda9dd3d.html", "dir_0bfb80afd947035ebda163a9bda9dd3d" ],
     [ "Threading", "dir_5f8af40d5454b7522986ecd5ed8f5a0d.html", "dir_5f8af40d5454b7522986ecd5ed8f5a0d" ],
-    [ "Time", "dir_18cca39e2aa22ac9d231cabe20bd3646.html", "dir_18cca39e2aa22ac9d231cabe20bd3646" ]
+    [ "Time", "dir_18cca39e2aa22ac9d231cabe20bd3646.html", "dir_18cca39e2aa22ac9d231cabe20bd3646" ],
+    [ "Tls", "dir_8705bc8e42d207fc2af1f66642aae5cf.html", "dir_8705bc8e42d207fc2af1f66642aae5cf" ]
 ];

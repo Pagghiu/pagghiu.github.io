@@ -26,11 +26,13 @@ var searchData=
   ['printerrorline_23',['printErrorLine',['../structSC_1_1Console.html#a9ba1bfe9ff41936cdadc4427fe927d4d',1,'SC::Console']]],
   ['printline_24',['printLine',['../structSC_1_1Console.html#a37b40dc434e757d53b296f25cb0e9a27',1,'SC::Console']]],
   ['process_25',['Process',['../structSC_1_1Process.html#a59b5b8e5d4f0482c6f296133d608616a',1,'SC::Process']]],
-  ['pullrequestbody_26',['pullRequestBody',['../structSC_1_1HttpClientRequestBodyProvider.html#acbebce02291fdf29d2f9fe7ed210008b',1,'SC::HttpClientRequestBodyProvider']]],
-  ['push_27',['push',['../structSC_1_1AsyncReadableStream.html#a25e941273c94711122545b989f92dbf5',1,'SC::AsyncReadableStream::push()'],['../structSC_1_1Globals.html#a03c48dd642a498d57394ab0c756e77da',1,'SC::Globals::push()']]],
-  ['push_5fback_28',['push_back',['../structSC_1_1Segment.html#a10a6d4d037fd132c2094f1ebf2662b30',1,'SC::Segment::push_back(const T &amp;value) noexcept'],['../structSC_1_1Segment.html#ad7e4ec48363fb8026a5a5881ce29a22f',1,'SC::Segment::push_back(T &amp;&amp;value) noexcept']]],
-  ['push_5ffront_29',['push_front',['../structSC_1_1Segment.html#a76024c42224e46786d93503a1cdd5ba7',1,'SC::Segment']]],
-  ['pushbuffer_30',['pushBuffer',['../structSC_1_1AsyncBuffersPool.html#ae68b34eb55d9d8181fadc16a7a324c4e',1,'SC::AsyncBuffersPool']]],
-  ['pushend_31',['pushEnd',['../structSC_1_1AsyncReadableStream.html#a095d9e66f0391d4ccdf9b5ae63837756',1,'SC::AsyncReadableStream']]],
-  ['put_32',['put',['../structSC_1_1HttpAsyncClient.html#ad4b1608c4094f7bfc63d0de77bcb837a',1,'SC::HttpAsyncClient']]]
+  ['produceencrypted_26',['produceEncrypted',['../structSC_1_1TlsConnection.html#ab5497c82d19a8927d3f1ea0cf1005859',1,'SC::TlsConnection']]],
+  ['produceplaintext_27',['producePlaintext',['../structSC_1_1TlsConnection.html#a6be8a42cdee18b2ad20c5d6db6f6a079',1,'SC::TlsConnection']]],
+  ['pullrequestbody_28',['pullRequestBody',['../structSC_1_1HttpClientRequestBodyProvider.html#acbebce02291fdf29d2f9fe7ed210008b',1,'SC::HttpClientRequestBodyProvider']]],
+  ['push_29',['push',['../structSC_1_1AsyncReadableStream.html#a25e941273c94711122545b989f92dbf5',1,'SC::AsyncReadableStream::push()'],['../structSC_1_1Globals.html#a03c48dd642a498d57394ab0c756e77da',1,'SC::Globals::push()']]],
+  ['push_5fback_30',['push_back',['../structSC_1_1Segment.html#a10a6d4d037fd132c2094f1ebf2662b30',1,'SC::Segment::push_back(const T &amp;value) noexcept'],['../structSC_1_1Segment.html#ad7e4ec48363fb8026a5a5881ce29a22f',1,'SC::Segment::push_back(T &amp;&amp;value) noexcept']]],
+  ['push_5ffront_31',['push_front',['../structSC_1_1Segment.html#a76024c42224e46786d93503a1cdd5ba7',1,'SC::Segment']]],
+  ['pushbuffer_32',['pushBuffer',['../structSC_1_1AsyncBuffersPool.html#ae68b34eb55d9d8181fadc16a7a324c4e',1,'SC::AsyncBuffersPool']]],
+  ['pushend_33',['pushEnd',['../structSC_1_1AsyncReadableStream.html#a095d9e66f0391d4ccdf9b5ae63837756',1,'SC::AsyncReadableStream']]],
+  ['put_34',['put',['../structSC_1_1HttpAsyncClient.html#ad4b1608c4094f7bfc63d0de77bcb837a',1,'SC::HttpAsyncClient']]]
 ];

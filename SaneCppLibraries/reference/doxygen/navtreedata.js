@@ -129,31 +129,107 @@ var NAVTREE =
     ] ],
     [ "Single File Amalgamation", "page_single_file_libs.html", null ],
     [ "Tests", "page_tests.html", null ],
+    [ "TLS And HTTPS Draft Policy", "tls_https_draft_policy.html", [
+      [ "Supported scope", "tls_https_draft_policy.html#autotoc_md80", null ],
+      [ "Ownership and deployment", "tls_https_draft_policy.html#autotoc_md81", null ],
+      [ "Updates and maintenance", "tls_https_draft_policy.html#autotoc_md82", null ],
+      [ "Report security problems privately", "tls_https_draft_policy.html#autotoc_md83", null ],
+      [ "Explicitly deferred", "tls_https_draft_policy.html#autotoc_md84", null ]
+    ] ],
     [ "Tools", "page_tools.html", [
-      [ "Why tools are C++ programs", "page_tools.html#autotoc_md80", null ],
-      [ "Invoke a built-in tool", "page_tools.html#autotoc_md81", null ],
-      [ "Write a small custom tool", "page_tools.html#autotoc_md82", null ],
-      [ "SC-build.cpp", "page_tools.html#autotoc_md83", null ],
-      [ "SC-package.cpp", "page_tools.html#autotoc_md84", [
-        [ "Think in recipes, receipts, and exports", "page_tools.html#autotoc_md85", null ],
-        [ "Inspect before changing package state", "page_tools.html#autotoc_md86", null ],
-        [ "Install, import, or repair", "page_tools.html#autotoc_md87", null ],
-        [ "Record the resolved environment", "page_tools.html#autotoc_md88", null ]
+      [ "Why tools are C++ programs", "page_tools.html#autotoc_md85", null ],
+      [ "Invoke a built-in tool", "page_tools.html#autotoc_md86", null ],
+      [ "Write a small custom tool", "page_tools.html#autotoc_md87", null ],
+      [ "SC-build.cpp", "page_tools.html#autotoc_md88", null ],
+      [ "SC-package.cpp", "page_tools.html#autotoc_md89", [
+        [ "Think in recipes, receipts, and exports", "page_tools.html#autotoc_md90", null ],
+        [ "Inspect before changing package state", "page_tools.html#autotoc_md91", null ],
+        [ "Install, import, or repair", "page_tools.html#autotoc_md92", null ],
+        [ "Record the resolved environment", "page_tools.html#autotoc_md93", null ]
       ] ],
-      [ "SC-format.cpp", "page_tools.html#autotoc_md89", [
-        [ "Format a working tree", "page_tools.html#autotoc_md90", null ],
-        [ "Check without modifying files", "page_tools.html#autotoc_md91", null ]
+      [ "SC-format.cpp", "page_tools.html#autotoc_md94", [
+        [ "Format a working tree", "page_tools.html#autotoc_md95", null ],
+        [ "Check without modifying files", "page_tools.html#autotoc_md96", null ]
       ] ],
-      [ "How does it work", "page_tools.html#autotoc_md92", null ],
-      [ "Know the boundary", "page_tools.html#autotoc_md93", null ]
+      [ "How does it work", "page_tools.html#autotoc_md97", null ],
+      [ "Know the boundary", "page_tools.html#autotoc_md98", null ]
+    ] ],
+    [ "Https", "library_https.html", [
+      [ "How it works", "library_https.html#autotoc_md305", null ],
+      [ "Try the basic HTTPS server", "library_https.html#autotoc_md306", null ],
+      [ "Make an HTTPS request", "library_https.html#autotoc_md307", null ],
+      [ "Build your own HTTPS server", "library_https.html#autotoc_md308", [
+        [ "Inspect the connection", "library_https.html#autotoc_md309", null ],
+        [ "macOS TLS 1.3", "library_https.html#autotoc_md310", null ],
+        [ "Windows TLS 1.3", "library_https.html#autotoc_md311", null ],
+        [ "Stop the server", "library_https.html#autotoc_md312", null ]
+      ] ],
+      [ "Choose the right HTTP layer", "library_https.html#autotoc_md313", null ],
+      [ "Platform support and identities", "library_https.html#autotoc_md314", null ],
+      [ "Configure trust and backend selection", "library_https.html#autotoc_md315", null ],
+      [ "Provider-specific options", "library_https.html#autotoc_md316", null ],
+      [ "Errors, memory, and lifetimes", "library_https.html#autotoc_md317", null ],
+      [ "Not implemented", "library_https.html#autotoc_md318", null ],
+      [ "Dependencies", "library_https.html#autotoc_md319", null ],
+      [ "Design and test details", "library_https.html#autotoc_md320", null ],
+      [ "API reference", "library_https.html#autotoc_md321", [
+        [ "HttpsClientOptions", "library_https.html#autotoc_md322", null ],
+        [ "HttpsClientTransport", "library_https.html#autotoc_md323", null ],
+        [ "HttpsServerOptions", "library_https.html#autotoc_md324", null ],
+        [ "HttpsServerConnection", "library_https.html#autotoc_md325", null ],
+        [ "HttpsServerTransport", "library_https.html#autotoc_md326", null ]
+      ] ],
+      [ "Statistics", "library_https.html#autotoc_md327", null ]
+    ] ],
+    [ "Tls", "library_tls.html", [
+      [ "How it works", "library_tls.html#autotoc_md456", null ],
+      [ "Connect a verified client", "library_tls.html#autotoc_md457", null ],
+      [ "Accept a TLS client", "library_tls.html#autotoc_md458", null ],
+      [ "Finish an exchange and close", "library_tls.html#autotoc_md459", null ],
+      [ "Choose the right layer", "library_tls.html#autotoc_md460", null ],
+      [ "Platform support and provider selection", "library_tls.html#autotoc_md461", [
+        [ "Native TLS 1.3 on macOS", "library_tls.html#autotoc_md462", null ],
+        [ "Requiring TLS 1.3 on Windows", "library_tls.html#autotoc_md463", null ]
+      ] ],
+      [ "Certificate trust", "library_tls.html#autotoc_md464", null ],
+      [ "Server identity and storage details", "library_tls.html#autotoc_md465", null ],
+      [ "Provider-specific policy", "library_tls.html#autotoc_md466", null ],
+      [ "Drive the byte pump directly", "library_tls.html#autotoc_md467", null ],
+      [ "Inspect errors", "library_tls.html#autotoc_md468", null ],
+      [ "Not implemented", "library_tls.html#autotoc_md469", null ],
+      [ "Dependencies", "library_tls.html#autotoc_md470", null ],
+      [ "Design and maintenance details", "library_tls.html#autotoc_md471", null ],
+      [ "API reference", "library_tls.html#autotoc_md472", [
+        [ "TlsBackend", "library_tls.html#autotoc_md473", null ],
+        [ "TlsConnection", "library_tls.html#autotoc_md474", null ],
+        [ "TlsConnectionStorage", "library_tls.html#autotoc_md475", null ],
+        [ "TlsAsyncHandshakePump", "library_tls.html#autotoc_md476", null ],
+        [ "TlsAsyncEncryptStream", "library_tls.html#autotoc_md477", null ],
+        [ "TlsAsyncDecryptStream", "library_tls.html#autotoc_md478", null ],
+        [ "TlsAsyncTransport", "library_tls.html#autotoc_md479", null ]
+      ] ],
+      [ "Statistics", "library_tls.html#autotoc_md480", null ]
     ] ],
     [ "HTTP Library Notes", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html", [
-      [ "Architecture Overview", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md430", null ],
-      [ "Core constraints", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md431", null ],
-      [ "Hot paths", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md432", null ],
-      [ "Benchmark workflow", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md433", null ],
-      [ "Client-specific notes", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md434", null ],
-      [ "Validation", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md435", null ]
+      [ "Architecture Overview", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md483", null ],
+      [ "Core constraints", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md484", null ],
+      [ "Hot paths", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md485", null ],
+      [ "Benchmark workflow", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md486", null ],
+      [ "Client-specific notes", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md487", null ],
+      [ "Validation", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md488", null ]
+    ] ],
+    [ "TLS Library Notes", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Tls_2AGENTS.html", [
+      [ "Constraints", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Tls_2AGENTS.html#autotoc_md490", null ],
+      [ "Initial backend strategy", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Tls_2AGENTS.html#autotoc_md491", null ],
+      [ "Architecture", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Tls_2AGENTS.html#autotoc_md492", null ]
+    ] ],
+    [ "Basic HTTPS Server", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html", [
+      [ "Build", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md494", null ],
+      [ "Linux", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md495", null ],
+      [ "macOS", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md496", null ],
+      [ "Windows", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md497", null ],
+      [ "Verify And Stop", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md498", null ],
+      [ "Limits And Maintenance", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md499", null ]
     ] ],
     [ "Topics", "topics.html", "topics" ],
     [ "Namespaces", "namespaces.html", [
@@ -187,18 +263,18 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ArenaMapKey_8h_source.html",
-"group__group__file__system__iterator.html#ga2069a89984fd960d3c83dd03c5c6308a",
-"library_file_system.html#autotoc_md233",
-"page_building_contributor.html#autotoc_md24",
-"structSC_1_1AsyncFiberSocketReceiveFromResult.html",
-"structSC_1_1AsyncRequest.html",
-"structSC_1_1AsyncWritableStream.html#aceb0ab5d702aff1ea086b601534cb337",
-"structSC_1_1FiberJobScheduler.html#a935dd88e67d945cb0370e1861efd69b2",
-"structSC_1_1FileSystemIterator.html#ad48b96d1532d88815ab00f6397028588",
-"structSC_1_1HttpClientRequestBody.html#ab62a48cd0d2ff73366f30872e61cf049a223164ab00e03ba0f505a16351dcb17b",
-"structSC_1_1NamedPipeServerOptions.html",
-"structSC_1_1SocketDescriptor.html#ac2cecb26db1f2f4cfd168e2f4bce397b",
-"structSC_1_1Time_1_1Monotonic.html#a89d4f6f7cd5b0a5989a369a7ac5cfee9"
+"group__group__file.html#ga282bad81409c1402a22205903c66c86b",
+"library_fibers.html#autotoc_md216",
+"library_threading.html#autotoc_md446",
+"structSC_1_1AsyncEventLoop.html#aa945e3210a8849e3af3168aad84e4e39",
+"structSC_1_1AsyncPipeline.html#a1ac20d8702b483f87083b3932ba94291",
+"structSC_1_1AsyncSocketReceive_1_1CompletionData.html#a9a2a8aceac89fc92786cf4fb226a004c",
+"structSC_1_1CryptographyErrorContext_1_1PosixErrno.html",
+"structSC_1_1FileDescriptorStat.html#ac27c58bced009c19ea699676bf95087a",
+"structSC_1_1HttpAsyncFileServer_1_1Stream_1_1MultipartListener.html",
+"structSC_1_1HttpRequest.html#a73de697c5ab97f1f7cc26ca88bd422a8",
+"structSC_1_1Process_1_1StdIn.html#aa6bf539f292290a57e363b3fb9b6d729",
+"structSC_1_1StringView.html#a6c00193fce0fba8603642a3ec7658674"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

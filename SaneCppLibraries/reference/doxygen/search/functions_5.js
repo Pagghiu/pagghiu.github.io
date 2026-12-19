@@ -22,11 +22,12 @@ var searchData=
   ['formatserialporterror_19',['formatSerialPortError',['../group__group__serial__port.html#gaef6cfde2aee620895234ba489da2864d',1,'SC::formatSerialPortError(SerialPortError error, Span&lt; char &gt; output)'],['../group__group__serial__port.html#ga38b45f9ef043bd7de6c585b80bccd205',1,'SC::formatSerialPortError(Result result, Span&lt; char &gt; output)'],['../group__group__serial__port.html#ga012f9e6dd8ae92c3d8365f42eaf53e2c',1,'SC::formatSerialPortError(ResultSerialPort result, Span&lt; char &gt; output)']]],
   ['formatstringserror_20',['formatStringsError',['../group__group__strings.html#ga26db19c01669df85240091d9f0d52b9e',1,'SC::formatStringsError(StringsError error, Span&lt; char &gt; output)'],['../group__group__strings.html#ga1d21b7caf9e31478dd72ef6a9ddbc5f5',1,'SC::formatStringsError(Result result, Span&lt; char &gt; output)']]],
   ['formatthreadingerror_21',['formatThreadingError',['../group__group__threading.html#ga33eb6b4e21c2b36a73953ea70bc57945',1,'SC::formatThreadingError(ThreadingError error, Span&lt; char &gt; output)'],['../group__group__threading.html#ga9fe40fd577a4fdd9b67c3ab32c4929d6',1,'SC::formatThreadingError(Result result, Span&lt; char &gt; output)'],['../group__group__threading.html#ga71c1538c014df9ffca55797f07dbbc04',1,'SC::formatThreadingError(ResultThreading result, Span&lt; char &gt; output)']]],
-  ['fromaddressport_22',['fromAddressPort',['../structSC_1_1SocketIPAddress.html#a3eafdd3576ea9eee42a055d5c85423ab',1,'SC::SocketIPAddress']]],
-  ['fromiteratorfromstart_23',['fromIteratorFromStart',['../structSC_1_1StringView.html#a4e2e072acb8f7b1105453b9acf3739ba',1,'SC::StringView']]],
-  ['fromiterators_24',['fromIterators',['../structSC_1_1StringView.html#af0826be65c9a8e65049c97235b39d518',1,'SC::StringView']]],
-  ['fromiteratoruntilend_25',['fromIteratorUntilEnd',['../structSC_1_1StringView.html#a9076cc4221984da9ac858fcdb6bc29f3',1,'SC::StringView']]],
-  ['fromunixabstractname_26',['fromUnixAbstractName',['../structSC_1_1SocketAddress.html#afd3258814abc11fdf6e57d862e73a15f',1,'SC::SocketAddress']]],
-  ['fromunixpath_27',['fromUnixPath',['../structSC_1_1SocketAddress.html#a1f5f0899886acf1dc1857a969a2d8d23',1,'SC::SocketAddress']]],
-  ['fullyoverlaps_28',['fullyOverlaps',['../structSC_1_1StringView.html#ab062bf9142075614d911d046c7838568',1,'SC::StringView']]]
+  ['forversion_22',['forVersion',['../structSC_1_1HttpsServer.html#a67827a90b4a2f920aac0a3b205b64428',1,'SC::HttpsServer']]],
+  ['fromaddressport_23',['fromAddressPort',['../structSC_1_1SocketIPAddress.html#a3eafdd3576ea9eee42a055d5c85423ab',1,'SC::SocketIPAddress']]],
+  ['fromiteratorfromstart_24',['fromIteratorFromStart',['../structSC_1_1StringView.html#a4e2e072acb8f7b1105453b9acf3739ba',1,'SC::StringView']]],
+  ['fromiterators_25',['fromIterators',['../structSC_1_1StringView.html#af0826be65c9a8e65049c97235b39d518',1,'SC::StringView']]],
+  ['fromiteratoruntilend_26',['fromIteratorUntilEnd',['../structSC_1_1StringView.html#a9076cc4221984da9ac858fcdb6bc29f3',1,'SC::StringView']]],
+  ['fromunixabstractname_27',['fromUnixAbstractName',['../structSC_1_1SocketAddress.html#afd3258814abc11fdf6e57d862e73a15f',1,'SC::SocketAddress']]],
+  ['fromunixpath_28',['fromUnixPath',['../structSC_1_1SocketAddress.html#a1f5f0899886acf1dc1857a969a2d8d23',1,'SC::SocketAddress']]],
+  ['fullyoverlaps_29',['fullyOverlaps',['../structSC_1_1StringView.html#ab062bf9142075614d911d046c7838568',1,'SC::StringView']]]
 ];

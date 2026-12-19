@@ -1,10 +1,6 @@
 var searchData=
 [
-  ['keep_20outputs_20and_20ownership_20explicit_0',['Keep outputs and ownership explicit',['../page_coding_style.html#autotoc_md43',1,'']]],
-  ['keep_20paths_20project_20relative_1',['Keep paths project-relative',['../page_build_external.html#autotoc_md21',1,'']]],
-  ['keepalive_2',['keepAlive',['../structSC_1_1HttpOutgoingMessage.html#a47768cf384f39f3b8b42afe843576dbb',1,'SC::HttpOutgoingMessage']]],
-  ['keepalivewhenidle_3',['keepAliveWhenIdle',['../structSC_1_1FiberJobWorkerPoolOptions.html#a5b497f60891b14b175aca9a7388bb9d1',1,'SC::FiberJobWorkerPoolOptions']]],
-  ['key_4',['key',['../structSC_1_1VectorMapItem.html#a533aefb6782d5bfc51d0d60f15f46005',1,'SC::VectorMapItem']]],
-  ['kind_5',['kind',['../structSC_1_1FileSystemWatcher_1_1Notification.html#a00dcc4776aefcb4f56b11979375e08f2',1,'SC::FileSystemWatcher::Notification']]],
-  ['know_20the_20boundary_6',['Know the boundary',['../page_tools.html#autotoc_md93',1,'']]]
+  ['jobs_0',['Stackless Jobs',['../library_fibers.html#autotoc_md203',1,'']]],
+  ['join_1',['join',['../structSC_1_1FiberJobWorkerPool.html#a7b3bee70584247f80fd82dfc53828689',1,'SC::FiberJobWorkerPool::join()'],['../structSC_1_1Path.html#a264cf5dba5b095ad3acd776193b2d8bc',1,'SC::Path::join()'],['../structSC_1_1Thread.html#a1c052f83691ba940c5b7cc50028858fa',1,'SC::Thread::join()']]],
+  ['joinmulticastgroup_2',['joinMulticastGroup',['../structSC_1_1SocketDescriptor.html#a69e0e61d4075a420d900307063589cb4',1,'SC::SocketDescriptor']]]
 ];
