@@ -22,6 +22,7 @@ var searchData=
   ['tlsconnectionstorage_19',['TlsConnectionStorage',['../structSC_1_1TlsConnectionStorage.html',1,'SC']]],
   ['tlspkcs12identity_20',['TlsPkcs12Identity',['../structSC_1_1TlsPkcs12Identity.html',1,'SC']]],
   ['tlsschannelborrowedidentity_21',['TlsSchannelBorrowedIdentity',['../structSC_1_1TlsSchannelBorrowedIdentity.html',1,'SC']]],
-  ['tlsservernamecertificate_22',['TlsServerNameCertificate',['../structSC_1_1TlsServerNameCertificate.html',1,'SC']]],
-  ['tlsserveroptions_23',['TlsServerOptions',['../structSC_1_1TlsServerOptions.html',1,'SC']]]
+  ['tlsserveridentity_22',['TlsServerIdentity',['../structSC_1_1TlsServerIdentity.html',1,'SC']]],
+  ['tlsservernamecertificate_23',['TlsServerNameCertificate',['../structSC_1_1TlsServerNameCertificate.html',1,'SC']]],
+  ['tlsserveroptions_24',['TlsServerOptions',['../structSC_1_1TlsServerOptions.html',1,'SC']]]
 ];

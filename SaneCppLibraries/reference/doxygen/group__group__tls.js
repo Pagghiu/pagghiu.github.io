@@ -16,7 +16,9 @@ var group__group__tls =
       [ "minimumVersion", "structSC_1_1TlsClientOptions.html#a17870e73a35a52f225aa63037dc47137", null ],
       [ "serverName", "structSC_1_1TlsClientOptions.html#af707e8b1b7021f8f740099be29e656d6", null ]
     ] ],
+    [ "SC::TlsServerIdentity", "structSC_1_1TlsServerIdentity.html", null ],
     [ "SC::TlsServerOptions", "structSC_1_1TlsServerOptions.html", [
+      [ "setIdentity", "structSC_1_1TlsServerOptions.html#a2701bb6e0062559388274d25b2ecdb49", null ],
       [ "minimumVersion", "structSC_1_1TlsServerOptions.html#a13519908e869d26ec62f116c8cab9fe0", null ]
     ] ],
     [ "SC::TlsBackend", "structSC_1_1TlsBackend.html", null ],

@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"library_fibers.html#autotoc_md214":[10,7,15],
+"library_fibers.html#autotoc_md215":[10,7,16],
 "library_fibers.html#autotoc_md216":[10,7,17],
 "library_fibers.html#autotoc_md217":[10,7,18],
 "library_file.html":[10,8],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "library_threading.html#autotoc_md440":[10,26,4],
 "library_threading.html#autotoc_md441":[10,26,5],
 "library_threading.html#autotoc_md442":[10,26,6],
-"library_threading.html#autotoc_md443":[10,26,7],
-"library_threading.html#autotoc_md444":[10,26,8],
-"library_threading.html#autotoc_md445":[10,26,9]
+"library_threading.html#autotoc_md443":[10,26,7]
 };

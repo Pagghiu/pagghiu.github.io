@@ -231,63 +231,56 @@ Try the basic HTTPS server</h1>
 <div class="fragment"><div class="line">./SC.sh build configure BasicHttpsServer</div>
 <div class="line">./SC.sh build compile BasicHttpsServer Debug</div>
 <div class="line">./SC.sh build run BasicHttpsServer Debug -- --help</div>
-</div><!-- fragment --><p>Use <code>SC.bat</code> on Windows. Supply PEM files on Linux, a PKCS#12 file on macOS, or a DER certificate and existing CNG key name on Windows. The server returns <code>Hello over HTTPS</code> and stops naturally after <code>--seconds</code> (30 by default). The <a class="el" href="md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html">example README</a> contains exact platform commands and verified-client instructions. No CA needs to be installed globally for the example.</p>
+</div><!-- fragment --><p>Use <code>SC.bat</code> on Windows. Supply PEM files on Linux or macOS, a PKCS#12 file on macOS, or a DER certificate and existing CNG key name on Windows. The server returns <code>Hello over HTTPS</code> and stops naturally after <code>--seconds</code> (30 by default). The <a class="el" href="md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html">example README</a> contains exact platform commands and verified-client instructions. No CA needs to be installed globally for the example.</p>
 <p>This is the complete runnable starting point, including identity loading, an event loop, error reporting and cleanup. Use its README to supply an identity for your platform, then run the verifying client in a second terminal. A successful request returns <code>Hello over HTTPS</code> followed by a newline. The timer stops the server so that you can observe teardown. The following snippets explain the pieces to use in your own application; they are not standalone programs.</p>
 <h1><a class="anchor" id="autotoc_md307"></a>
 Make an HTTPS request</h1>
-<p>Assume socket networking and an <code>AsyncEventLoop</code> named <code>loop</code> are initialized. This fragment belongs inside a function returning <code>Result</code>, so <code>SC_TRY</code> can propagate setup errors. First initialize the HTTP client with its storage, then attach Https before starting a request:</p>
-<div class="fragment"><div class="line"><a class="code hl_struct" href="structSC_1_1HttpAsyncClientConnection.html">SC::HttpAsyncClientConnection&lt;4, 6, 8 * 1024, 8 * 1024&gt;</a> connectionStorage;</div>
-<div class="line"><a class="code hl_struct" href="structSC_1_1HttpAsyncClient.html">SC::HttpAsyncClient</a> client;</div>
-<div class="line">SC_TRY(client.<a class="code hl_function" href="structSC_1_1HttpAsyncClient.html#a8969d7b32edfe4f28690c18472a68739">init</a>(connectionStorage));</div>
+<p>Initialize socket networking and an <code>AsyncEventLoop</code> named <code>loop</code>. With <code>SaneCppHttps.h</code>, the same client selects the native transport for TLS 1.3, including Network.framework on macOS:</p>
+<div class="fragment"><div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structSC_1_1HttpAsyncClientConnection.html">SC::HttpAsyncClientConnection&lt;4, 6, 8 * 1024, 8 * 1024&gt;</a> storage;</div>
+<div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structSC_1_1HttpsClient.html">SC::HttpsClient</a> client;</div>
+<div class="line"><span class="keyword">auto</span> options = SC::HttpsClient::forVersion(SC::TlsVersion::TLS13);</div>
+<div class="line">SC_TRY(client.init(loop, storage, options));</div>
 <div class="line"> </div>
-<div class="line"><a class="code hl_struct" href="structSC_1_1HttpsClientTransport.html">SC::HttpsClientTransport</a> https;</div>
-<div class="line">SC_TRY(https.<a class="code hl_function" href="structSC_1_1HttpsClientTransport.html#a237a7b3310d054472dade59f0a1873c0">init</a>(client));</div>
-<div class="line"> </div>
-<div class="line">client.<a class="code hl_variable" href="structSC_1_1HttpAsyncClient.html#a21127bcc9127c4c3805782098f2533ba">onResponse</a> = [](<a class="code hl_struct" href="structSC_1_1HttpAsyncClientResponse.html">SC::HttpAsyncClientResponse</a>&amp; response)</div>
+<div class="line">client.<a class="code hl_variable" href="structSC_1_1HttpsClient.html#a21127bcc9127c4c3805782098f2533ba">onResponse</a> = [](<a class="code hl_struct" href="structSC_1_1HttpAsyncClientResponse.html">SC::HttpAsyncClientResponse</a>&amp; response)</div>
 <div class="line">{</div>
-<div class="line">    <span class="comment">// Consume response.getReadableStream() as with an ordinary Http client.</span></div>
+<div class="line">    <span class="comment">// Attach a consumer to response.getReadableStream().</span></div>
 <div class="line">};</div>
-<div class="line"> </div>
-<div class="line">SC_TRY(client.<a class="code hl_function" href="structSC_1_1HttpAsyncClient.html#a708b76ae0e68492fa880ad1b8e92901a">get</a>(loop, <span class="stringliteral">&quot;https://example.com/&quot;</span>));</div>
+<div class="line">SC_TRY(client.get(<span class="stringliteral">&quot;https://example.com/&quot;</span>));</div>
 <div class="line">SC_TRY(loop.run());</div>
-<div class="line"> </div>
-<div class="line">SC_TRY(client.<a class="code hl_function" href="structSC_1_1HttpAsyncClient.html#a6c1c1c2cf1453f8d7f62b29015eb80f8">close</a>());</div>
-<div class="line"><span class="comment">// Drain pending socket cancellation before releasing the transport&#39;s exclusive Http claim.</span></div>
+<div class="line">SC_TRY(client.<a class="code hl_function" href="structSC_1_1HttpsClient.html#a0461d26939bb0c7b64f3d6c12e8a3cd7">stop</a>());</div>
 <div class="line">SC_TRY(loop.run());</div>
-<div class="line">SC_TRY(https.<a class="code hl_function" href="structSC_1_1HttpsClientTransport.html#a4263c06f4aace452d5463f61013e41db">close</a>());</div>
+<div class="line">SC_TRY(client.<a class="code hl_function" href="structSC_1_1HttpsClient.html#a52c96c89385a226ac7c53981a2ef6063">close</a>());</div>
 <div class="ttc" id="astructSC_1_1HttpAsyncClientConnection_html"><div class="ttname"><a href="structSC_1_1HttpAsyncClientConnection.html">SC::HttpAsyncClientConnection</a></div><div class="ttdef"><b>Definition</b> HttpAsyncClient.h:54</div></div>
 <div class="ttc" id="astructSC_1_1HttpAsyncClientResponse_html"><div class="ttname"><a href="structSC_1_1HttpAsyncClientResponse.html">SC::HttpAsyncClientResponse</a></div><div class="ttdoc">Incoming HTTP response received by the client.</div><div class="ttdef"><b>Definition</b> HttpConnection.h:258</div></div>
-<div class="ttc" id="astructSC_1_1HttpAsyncClient_html"><div class="ttname"><a href="structSC_1_1HttpAsyncClient.html">SC::HttpAsyncClient</a></div><div class="ttdoc">Asynchronous HTTP/1.1 client using caller-provided fixed storage.</div><div class="ttdef"><b>Definition</b> HttpAsyncClient.h:85</div></div>
-<div class="ttc" id="astructSC_1_1HttpAsyncClient_html_a21127bcc9127c4c3805782098f2533ba"><div class="ttname"><a href="structSC_1_1HttpAsyncClient.html#a21127bcc9127c4c3805782098f2533ba">SC::HttpAsyncClient::onResponse</a></div><div class="ttdeci">Function&lt; void(HttpAsyncClientResponse &amp;)&gt; onResponse</div><div class="ttdoc">Called after the response headers have been parsed.</div><div class="ttdef"><b>Definition</b> HttpAsyncClient.h:319</div></div>
-<div class="ttc" id="astructSC_1_1HttpAsyncClient_html_a6c1c1c2cf1453f8d7f62b29015eb80f8"><div class="ttname"><a href="structSC_1_1HttpAsyncClient.html#a6c1c1c2cf1453f8d7f62b29015eb80f8">SC::HttpAsyncClient::close</a></div><div class="ttdeci">Result close()</div><div class="ttdoc">Closes any active connection and releases references to the initialized storage.</div></div>
-<div class="ttc" id="astructSC_1_1HttpAsyncClient_html_a708b76ae0e68492fa880ad1b8e92901a"><div class="ttname"><a href="structSC_1_1HttpAsyncClient.html#a708b76ae0e68492fa880ad1b8e92901a">SC::HttpAsyncClient::get</a></div><div class="ttdeci">Result get(AsyncEventLoop &amp;loop, StringSpan url, bool keepAlive=false)</div><div class="ttdoc">Convenience wrapper for a GET request without a request body.</div></div>
-<div class="ttc" id="astructSC_1_1HttpAsyncClient_html_a8969d7b32edfe4f28690c18472a68739"><div class="ttname"><a href="structSC_1_1HttpAsyncClient.html#a8969d7b32edfe4f28690c18472a68739">SC::HttpAsyncClient::init</a></div><div class="ttdeci">Result init(HttpConnectionBase &amp;storage)</div><div class="ttdoc">Initializes the client with caller-provided connection storage The storage must outlive the client an...</div></div>
-<div class="ttc" id="astructSC_1_1HttpsClientTransport_html"><div class="ttname"><a href="structSC_1_1HttpsClientTransport.html">SC::HttpsClientTransport</a></div><div class="ttdoc">HTTPS adapter installed on one HttpAsyncClient.</div><div class="ttdef"><b>Definition</b> Https.h:35</div></div>
-<div class="ttc" id="astructSC_1_1HttpsClientTransport_html_a237a7b3310d054472dade59f0a1873c0"><div class="ttname"><a href="structSC_1_1HttpsClientTransport.html#a237a7b3310d054472dade59f0a1873c0">SC::HttpsClientTransport::init</a></div><div class="ttdeci">Result init(HttpAsyncClient &amp;client)</div><div class="ttdoc">Attaches this transport to an initialized HTTP client.</div></div>
-<div class="ttc" id="astructSC_1_1HttpsClientTransport_html_a4263c06f4aace452d5463f61013e41db"><div class="ttname"><a href="structSC_1_1HttpsClientTransport.html#a4263c06f4aace452d5463f61013e41db">SC::HttpsClientTransport::close</a></div><div class="ttdeci">Result close()</div><div class="ttdoc">Releases TLS state and detaches this adapter after HttpAsyncClient::close().</div></div>
-</div><!-- fragment --><p><code>get()</code> starts the asynchronous request; <code>loop.run()</code> drives connection setup, TLS and HTTP callbacks. The response callback is where you attach a body consumer, using the same stream API as a plain HTTP client. The abbreviated callback above is an insertion point for that consumer, not a complete response-body example. See <a class="el" href="library_http.html">Http</a> for body-stream handling. In a real application also install <code>client.onError</code> to handle asynchronous failures; a successful <code>get()</code> does not mean the request has completed.</p>
+<div class="ttc" id="astructSC_1_1HttpsClient_html"><div class="ttname"><a href="structSC_1_1HttpsClient.html">SC::HttpsClient</a></div><div class="ttdoc">One HTTPS-only HTTP/1.1 client.</div><div class="ttdef"><b>Definition</b> HttpsClient.h:12</div></div>
+<div class="ttc" id="astructSC_1_1HttpsClient_html_a0461d26939bb0c7b64f3d6c12e8a3cd7"><div class="ttname"><a href="structSC_1_1HttpsClient.html#a0461d26939bb0c7b64f3d6c12e8a3cd7">SC::HttpsClient::stop</a></div><div class="ttdeci">Result stop()</div><div class="ttdoc">May be called from callbacks. Drain the loop before releasing storage.</div><div class="ttdef"><b>Definition</b> HttpsClient.h:111</div></div>
+<div class="ttc" id="astructSC_1_1HttpsClient_html_a21127bcc9127c4c3805782098f2533ba"><div class="ttname"><a href="structSC_1_1HttpsClient.html#a21127bcc9127c4c3805782098f2533ba">SC::HttpsClient::onResponse</a></div><div class="ttdeci">Function&lt; void(HttpAsyncClientResponse &amp;)&gt; onResponse</div><div class="ttdoc">Called after the response headers have been parsed.</div><div class="ttdef"><b>Definition</b> HttpAsyncClient.h:319</div></div>
+<div class="ttc" id="astructSC_1_1HttpsClient_html_a52c96c89385a226ac7c53981a2ef6063"><div class="ttname"><a href="structSC_1_1HttpsClient.html#a52c96c89385a226ac7c53981a2ef6063">SC::HttpsClient::close</a></div><div class="ttdeci">Result close()</div><div class="ttdoc">Call outside callbacks. If cancellation is pending drain the loop and retry.</div><div class="ttdef"><b>Definition</b> HttpsClient.h:120</div></div>
+</div><!-- fragment --><p>Use <code>get(url, true)</code> to request keep-alive or <code>sendRequest(request)</code> with <code>HttpsClient::RequestOptions</code> for headers and streaming uploads. Both reject plain HTTP. Keep the storage and any CA buffers alive through close. To mix HTTP and HTTPS on an existing <code>HttpAsyncClient</code>, attach <code>HttpsClientTransport</code> instead.</p>
+<p><code>get()</code> starts the asynchronous request; <code>loop.run()</code> drives connection setup, TLS and HTTP callbacks. The response callback is where you attach a body consumer, using the same stream API as a plain HTTP client. The abbreviated callback above is an insertion point for that consumer, not a complete response-body example. See <a class="el" href="library_http.html">Http</a> for body-stream handling. In a real application also install <code>client.onError</code> to handle asynchronous failures; a successful <code>get()</code> does not mean the request has completed.</p>
 <p>Certificate and hostname verification are enabled by default. Https derives SNI and the verification identity from the URL; callers cannot silently authenticate a different host.</p>
 <p>Sequential requests to the same scheme, host, and port can reuse the established TLS connection. A different origin creates a new connection and fresh TLS state.</p>
 <h1><a class="anchor" id="autotoc_md308"></a>
 Build your own HTTPS server</h1>
-<p>A server needs an identity before it can accept TLS connections. In this fragment, the certificate/key variables refer to data you have already loaded and will retain through shutdown. The platform branches select the matching identity format. The complete example shows how to load them.</p>
+<p>Load one <code><a class="el" href="structSC_1_1TlsServerIdentity.html" title="One borrowed identity from application configuration.">SC::TlsServerIdentity</a> identity</code> from configuration. The application code below is the same on every platform. Keep the referenced buffers alive through shutdown.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Configuration   </th><th class="markdownTableHeadNone">Set these identity fields    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">PEM files (Linux and macOS)   </td><td class="markdownTableBodyNone"><code>certificate</code> (leaf first), <code>privateKey</code> (unencrypted RSA PKCS#8)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">PKCS#12 (macOS)   </td><td class="markdownTableBodyNone"><code>pkcs12</code>, optional <code>password</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Provisioned key (Windows)   </td><td class="markdownTableBodyNone">DER <code>certificate</code>, UTF-16 <code>keyName</code>, optional DER <code>intermediates</code>   </td></tr>
+</table>
+<p>See <a href="../../Examples/BasicHttpsServer/BasicHttpsServer.cpp">BasicHttpsServer</a> for file loading.</p>
 <p>Include <code>SaneCppHttps.h</code>. The server reserves TLS storage for four simultaneous clients. Each HTTP slot can be reused by later clients. Select the exact TLS version once:</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>ServerConnection = <a class="code hl_struct" href="structSC_1_1HttpAsyncConnection.html">SC::HttpAsyncConnection&lt;4, 6, 8 * 1024, 8 * 1024&gt;</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">static</span> ServerConnection serverConnections[4];</div>
 <div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structSC_1_1HttpsServer.html">SC::HttpsServer&lt;4&gt;</a> server;</div>
-<div class="line"><span class="keyword">auto</span> options = <a class="code hl_function" href="structSC_1_1HttpsServer.html#a67827a90b4a2f920aac0a3b205b64428">SC::HttpsServer&lt;4&gt;::forVersion</a>(SC::TlsVersion::TLS13);</div>
-<div class="line"><span class="preprocessor">#if SC_PLATFORM_WINDOWS</span></div>
-<div class="line">options.tls.schannelBorrowedIdentity.leafCertificateDer = leafDer;</div>
-<div class="line">options.tls.schannelBorrowedIdentity.intermediateCertificatesDer = intermediateDerSpans;</div>
-<div class="line">options.tls.schannelBorrowedIdentity.keyName = keyNameUtf16;</div>
-<div class="line"><span class="preprocessor">#elif SC_PLATFORM_APPLE</span></div>
-<div class="line">options.tls.pkcs12Identity.data     = pkcs12Bytes;</div>
-<div class="line">options.tls.pkcs12Identity.password = identityPassword;</div>
-<div class="line"><span class="preprocessor">#else</span></div>
-<div class="line">options.tls.certificate.pemCertificateChain = certificatePem;</div>
-<div class="line">options.tls.certificate.pemPrivateKey       = privateKeyPem;</div>
-<div class="line"><span class="preprocessor">#endif</span></div>
+<div class="line"><span class="keyword">auto</span> options = <a class="code hl_function" href="structSC_1_1HttpsServer.html#a950a1cdac2c293615eaf3c2aaa1e3433">SC::HttpsServer&lt;4&gt;::forVersion</a>(SC::TlsVersion::TLS13);</div>
+<div class="line">SC_TRY(options.tls.setIdentity(identity));</div>
 <div class="line"> </div>
 <div class="line">server.onError = [](SC::Result error)</div>
 <div class="line">{</div>
@@ -300,22 +293,22 @@ Build your own HTTPS server</h1>
 <div class="line">    (void)connection.response.sendText(200, <span class="stringliteral">&quot;Hello over HTTPS&quot;</span>);</div>
 <div class="line">};</div>
 <div class="line"> </div>
-<div class="line">SC_TRY(server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#adf90893cf196e3b52e683197cf26308f">start</a>(loop, serverConnections, <span class="stringliteral">&quot;127.0.0.1&quot;</span>, 8443, options));</div>
+<div class="line">SC_TRY(server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#a30497691fc5e4662648f962303a4eb24">start</a>(loop, serverConnections, <span class="stringliteral">&quot;127.0.0.1&quot;</span>, 8443, options));</div>
 <div class="ttc" id="astructSC_1_1HttpAsyncConnection_html"><div class="ttname"><a href="structSC_1_1HttpAsyncConnection.html">SC::HttpAsyncConnection</a></div><div class="ttdoc">Adds compile-time configurable read and write queues to HttpConnection.</div><div class="ttdef"><b>Definition</b> HttpAsyncServer.h:24</div></div>
 <div class="ttc" id="astructSC_1_1HttpConnection_html"><div class="ttname"><a href="structSC_1_1HttpConnection.html">SC::HttpConnection</a></div><div class="ttdoc">Http connection abstraction holding both the incoming and outgoing messages in an HTTP transaction.</div><div class="ttdef"><b>Definition</b> HttpConnection.h:489</div></div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html"><div class="ttname"><a href="structSC_1_1HttpsServer.html">SC::HttpsServer</a></div><div class="ttdoc">Fixed-capacity HTTP/1.1 listener.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:13</div></div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html_a67827a90b4a2f920aac0a3b205b64428"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a67827a90b4a2f920aac0a3b205b64428">SC::HttpsServer::forVersion</a></div><div class="ttdeci">static HttpsServerOptions forVersion(TlsVersion version)</div><div class="ttdoc">Select one exact version with native Windows/Apple providers. Does not change TlsBackend Auto.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:23</div></div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html_adf90893cf196e3b52e683197cf26308f"><div class="ttname"><a href="structSC_1_1HttpsServer.html#adf90893cf196e3b52e683197cf26308f">SC::HttpsServer::start</a></div><div class="ttdeci">Result start(AsyncEventLoop &amp;loop, Connection(&amp;slots)[Capacity], StringSpan address, uint16_t port, const HttpsServerOptions &amp;options)</div><div class="ttdoc">A successful start requires stop, loop drain, then close.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:47</div></div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html"><div class="ttname"><a href="structSC_1_1HttpsServer.html">SC::HttpsServer</a></div><div class="ttdoc">Fixed-capacity HTTP/1.1 listener.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:15</div></div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_a30497691fc5e4662648f962303a4eb24"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a30497691fc5e4662648f962303a4eb24">SC::HttpsServer::start</a></div><div class="ttdeci">Result start(AsyncEventLoop &amp;loop, Connection(&amp;slots)[Capacity], StringSpan address, uint16_t port, const HttpsServerOptions &amp;options)</div><div class="ttdoc">A successful start requires stop, loop drain, then close.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:47</div></div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_a950a1cdac2c293615eaf3c2aaa1e3433"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a950a1cdac2c293615eaf3c2aaa1e3433">SC::HttpsServer::forVersion</a></div><div class="ttdeci">static HttpsServerOptions forVersion(TlsVersion version)</div><div class="ttdoc">Select one exact version with native Windows/Apple providers. Does not change TlsBackend Auto.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:28</div></div>
 </div><!-- fragment --><p>Set both handlers and use a nonzero port. Install <code>onReady</code> before starting if you need to announce the address. It can run during <code>start()</code> or later on the loop. Use <code>TLS12</code> instead for exact TLS 1.2. After <code>server.start()</code>, drive <code>loop.run()</code> to accept clients and invoke <code>onRequest</code>. Arrange a timer or another application event to call <code>server.stop()</code> when you want to finish, as the runnable example does. Check the <code>sendText()</code> result in your handler and report failures through your application's error path.</p>
 <h2><a class="anchor" id="autotoc_md309"></a>
 Inspect the connection</h2>
 <p>Inside <code>onRequest</code>, use the HTTPS adapter to inspect the negotiated TLS session:</p>
-<div class="fragment"><div class="line"><span class="keyword">const</span> <a class="code hl_struct" href="structSC_1_1TlsBackendInfo.html">SC::TlsBackendInfo</a>* info = server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#ae55b3f4e33f6b9fa557b184c631fabf6">getTlsInfo</a>(connection);</div>
+<div class="fragment"><div class="line"><span class="keyword">const</span> <a class="code hl_struct" href="structSC_1_1TlsBackendInfo.html">SC::TlsBackendInfo</a>* info = server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#a26c363525eac8f04392b75e26147c0f2">getTlsInfo</a>(connection);</div>
 <div class="line"><span class="keywordflow">if</span> (info != <span class="keyword">nullptr</span>)</div>
 <div class="line">{</div>
 <div class="line">    console.print(<span class="stringliteral">&quot;{} / {}\n&quot;</span>, info-&gt;negotiatedProtocol, info-&gt;cipherName);</div>
 <div class="line">}</div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html_ae55b3f4e33f6b9fa557b184c631fabf6"><div class="ttname"><a href="structSC_1_1HttpsServer.html#ae55b3f4e33f6b9fa557b184c631fabf6">SC::HttpsServer::getTlsInfo</a></div><div class="ttdeci">const TlsBackendInfo * getTlsInfo(const HttpConnection &amp;connection) const</div><div class="ttdoc">Borrowed for the current peer only, as in HttpsServerTransport.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:95</div></div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_a26c363525eac8f04392b75e26147c0f2"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a26c363525eac8f04392b75e26147c0f2">SC::HttpsServer::getTlsInfo</a></div><div class="ttdeci">const TlsBackendInfo * getTlsInfo(const HttpConnection &amp;connection) const</div><div class="ttdoc">Borrowed for the current peer only, as in HttpsServerTransport.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:99</div></div>
 <div class="ttc" id="astructSC_1_1TlsBackendInfo_html"><div class="ttname"><a href="structSC_1_1TlsBackendInfo.html">SC::TlsBackendInfo</a></div><div class="ttdoc">Information about the selected backend and negotiated connection.</div><div class="ttdef"><b>Definition</b> Tls.h:143</div></div>
 </div><!-- fragment --><p>The query returns null during negotiation, after TLS failure/close, or for another server's connection. It is a live view, not a snapshot: query on the server loop and copy strings into your own storage if retaining them beyond this connection. A fresh query on a reused slot describes its current peer. Provider-dependent fields can be empty; native Schannel and Secure Transport currently omit the cipher name.</p>
 <p>The basic example defaults to TLS 1.2. On all three platforms, <code>--tls-version 1.3</code> requires TLS 1.3. On macOS this selects Network.framework rather than Secure Transport.</p>
@@ -353,8 +346,8 @@ Stop the server</h2>
 <div class="line">SC_TRY(server.stop());</div>
 <div class="line"> </div>
 <div class="line"><span class="comment">// After loop.run() returns, outside callbacks:</span></div>
-<div class="line">SC_TRY(server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#a6d21a71ea05b4881dac2c852a3cb682c">close</a>());</div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html_a6d21a71ea05b4881dac2c852a3cb682c"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a6d21a71ea05b4881dac2c852a3cb682c">SC::HttpsServer::close</a></div><div class="ttdeci">Result close()</div><div class="ttdoc">Call outside callbacks after draining the loop, before destroying the server.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:118</div></div>
+<div class="line">SC_TRY(server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#ac8c4bdd6ef95822e84d5fcbe1c6b4e3f">close</a>());</div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_ac8c4bdd6ef95822e84d5fcbe1c6b4e3f"><div class="ttname"><a href="structSC_1_1HttpsServer.html#ac8c4bdd6ef95822e84d5fcbe1c6b4e3f">SC::HttpsServer::close</a></div><div class="ttdeci">Result close()</div><div class="ttdoc">Call outside callbacks after draining the loop, before destroying the server.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:122</div></div>
 </div><!-- fragment --><p>After a synchronous start failure, drain and close without calling stop. Keep the server, HTTP slots and borrowed identity alive through this sequence and callback return. Check every close result. A timed server stop cancels remaining connections; it is not an unlimited graceful-drain service policy.</p>
 <h1><a class="anchor" id="autotoc_md313"></a>
 Choose the right HTTP layer</h1>
@@ -380,7 +373,7 @@ Platform support and identities</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Windows   </td><td class="markdownTableBodyNone">Yes; system trust   </td><td class="markdownTableBodyNone">Yes; caller-provisioned CurrentUser key   </td><td class="markdownTableBodyNone">OS Schannel, TLS 1.2 by default, explicit 1.3    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">macOS   </td><td class="markdownTableBodyNone">Yes; system or custom trust   </td><td class="markdownTableBodyNone">Yes; memory-only PKCS#12 identity   </td><td class="markdownTableBodyNone">Secure Transport 1.2 or explicit Network.framework 1.3    </td></tr>
+<td class="markdownTableBodyNone">macOS   </td><td class="markdownTableBodyNone">Yes; system or custom trust   </td><td class="markdownTableBodyNone">Yes; memory-only RSA PEM or PKCS#12   </td><td class="markdownTableBodyNone">Secure Transport 1.2 or explicit Network.framework 1.3    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Linux   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">GnuTLS or OpenSSL 3, TLS 1.2/1.3   </td></tr>
 </table>
@@ -391,12 +384,12 @@ Platform support and identities</h1>
 <ul>
 <li>You can make verified HTTP/1.1 HTTPS requests on all three desktop platforms.</li>
 <li>You can create a basic HTTP/1.1 HTTPS server on Windows, macOS, and Linux.</li>
-<li>Windows servers borrow one caller-provisioned CNG key; macOS servers load one PKCS#12 identity. Both default to TLS 1.2.</li>
+<li>Windows servers borrow one caller-provisioned CNG key; macOS servers load one RSA PEM or PKCS#12 identity. Both default to TLS 1.2.</li>
 <li>Linux servers use PEM identities and can also enable ALPN, mutual TLS, and TLS 1.3.</li>
 <li>Linux needs an accepted GnuTLS or OpenSSL 3 shared library at runtime; setup returns an error when neither is present.</li>
 </ul>
 <p><code>https.init()</code> requires a stopped, currently unattached HTTP server. It loads the selected provider and validates the server identity, protocol bounds, ALPN policy, client-auth policy, and SNI configuration before attaching to Http or accepting a connection. Unsupported policy and malformed or mismatched identities therefore fail before the listener starts. Calling <code>setOptions()</code> while attached stages policy for the next <code>init()</code>; active connections continue using the validated snapshot.</p>
-<p>The Windows branch requires an already provisioned RSA signing key of at least 2048 bits, accessible without UI in the current user's loaded profile. <code>keyNameUtf16</code> is a null-terminated UTF-16 span; <code>intermediateDerSpans</code> is a read-only span of DER certificate spans. Do not combine this identity with PEM or PKCS#12 fields on Schannel. The other branches supply only the identity format used by that native/runtime provider.</p>
+<p>The Windows branch requires an already provisioned RSA signing key of at least 2048 bits, accessible without UI in the current user's loaded profile. <code>identity.keyName</code> is a null-terminated UTF-16 span; <code>identity.intermediates</code> is a read-only span of DER certificate spans. Do not combine this identity with PEM or PKCS#12 fields on Schannel. The other branches supply only the identity format used by that native/runtime provider.</p>
 <p>Native Windows and macOS servers support TLS 1.2, one default identity, and HTTP/1.1 fallback without ALPN. Explicit Secure Transport selection requires memory-only PKCS#12 import and does not silently substitute an external provider. Older-macOS OpenSSL compatibility is outside this native Draft scope.</p>
 <p>Schannel does not create, import, replace or delete the persisted key. The application owns its provisioning, permissions and rotation; keep the key accessible until all borrowing server/connection state has drained. Use a new key name for rotation rather than replacing a live borrowed key. Setup checks the certificate/key match and returns an error rather than changing permissions or selecting a different key scope.</p>
 <p>Every accepted connection on this listener uses TLS. A server does not mix plain HTTP and HTTPS on one port. Certificates, private keys, passwords, CA data, ALPN strings, and SNI mappings in the validated options are borrowed; keep them valid and unchanged until <code>HttpsServerTransport::close()</code>, including periods with no active connection.</p>
@@ -410,7 +403,7 @@ Configure trust and backend selection</h1>
 <div class="line">options.handshakeTimeout   = SC::TimeMs{10000};</div>
 <div class="line"> </div>
 <div class="line">https.setOptions(options);</div>
-<div class="ttc" id="astructSC_1_1HttpsClientOptions_html"><div class="ttname"><a href="structSC_1_1HttpsClientOptions.html">SC::HttpsClientOptions</a></div><div class="ttdoc">TLS policy and backend selection for an HTTPS client transport.</div><div class="ttdef"><b>Definition</b> Https.h:21</div></div>
+<div class="ttc" id="astructSC_1_1HttpsClientOptions_html"><div class="ttname"><a href="structSC_1_1HttpsClientOptions.html">SC::HttpsClientOptions</a></div><div class="ttdoc">TLS policy and backend selection for an HTTPS client transport.</div><div class="ttdef"><b>Definition</b> Https.h:35</div></div>
 </div><!-- fragment --><p>A custom CA PEM buffer works with Secure Transport, GnuTLS, and OpenSSL 3 and replaces system roots for that connection. Schannel currently supports system trust only. Windows may retrieve a missing intermediate through AIA, but still rejects self-signed and untrusted-root chains. Unsupported options produce a <code>Result</code> error instead of being ignored.</p>
 <p><code>https.getTlsInfo()</code> exposes available negotiated backend, TLS version, cipher, and ALPN information while the HTTPS connection is active.</p>
 <p>Changing options while a TLS connection is active marks its policy stale. Close the client before making another HTTPS request under the new policy; the old authenticated session is never silently reused.</p>
@@ -439,7 +432,11 @@ Errors, memory, and lifetimes</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Linux (GnuTLS or OpenSSL 3)   </td><td class="markdownTableBodyRight">23,920   </td><td class="markdownTableBodyRight">39,256   </td><td class="markdownTableBodyRight">158,032   </td></tr>
 </table>
-<p>On macOS the portable server reserves the larger of the two transports, not both. For a Network.framework-only service, the lower-level API uses 7,432 bytes per TLS slot including scratch storage and mapping, plus shared listener state. The OS and provider can allocate additional memory per connection.</p>
+<p>If you only serve TLS 1.3, fix the protocol in the server type:</p>
+<div class="fragment"><div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structSC_1_1HttpsServer.html">SC::HttpsServer&lt;4, SC::TlsVersion::TLS13&gt;</a> server;</div>
+<div class="line"><span class="keyword">auto</span> options = server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#a950a1cdac2c293615eaf3c2aaa1e3433">forVersion</a>(SC::TlsVersion::TLS13);</div>
+<div class="line">SC_TRY(options.tls.setIdentity(identity));</div>
+</div><!-- fragment --><p>On macOS this uses Network.framework exclusively: 7,432 bytes per TLS slot plus shared state, or 36,136 bytes for four slots instead of 157,912. On Windows and Linux this enforces TLS 1.3 with the usual socket storage. Use the original <code>HttpsServer&lt;4&gt;</code> if you select TLS 1.2 or 1.3 at runtime, or need an explicit OpenSSL backend on macOS. The OS and provider can allocate additional memory per connection.</p>
 <p>Keep these objects alive in this order:</p>
 <ul>
 <li>Keep <code>HttpsClientTransport</code> alive until its <code>HttpAsyncClient</code> has closed.</li>

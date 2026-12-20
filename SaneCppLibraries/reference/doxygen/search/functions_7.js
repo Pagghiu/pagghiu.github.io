@@ -20,7 +20,8 @@ var searchData=
   ['httpparsebasiccredentials_17',['HttpParseBasicCredentials',['../group__group__http.html#gab875589b81c7dd82a368d1ba09ac6c8b',1,'SC']]],
   ['httpparsebearertoken_18',['HttpParseBearerToken',['../group__group__http.html#gadb7f8a8bde5b683fdc1278db245aa94e',1,'SC']]],
   ['httppercentdecode_19',['HttpPercentDecode',['../group__group__http.html#ga59ca1878f49e8132d00832a65accc720',1,'SC']]],
-  ['httpwritebasicauthorization_20',['HttpWriteBasicAuthorization',['../group__group__http.html#gac5587f6903c7d162823a5d2b3d21ee5f',1,'SC']]],
-  ['httpwritebasicauthorizationcredentials_21',['HttpWriteBasicAuthorizationCredentials',['../group__group__http.html#ga8737657a97132d2dd1fb5628b7704329',1,'SC']]],
-  ['httpwritebearerauthorization_22',['HttpWriteBearerAuthorization',['../group__group__http.html#gaf47517b2caf1f3f85160bf8f22eceafc',1,'SC']]]
+  ['httpsbackendforversion_20',['httpsBackendForVersion',['../group__group__https.html#gab7bd6671bc3e451ace0a5f6eae2aed80',1,'SC']]],
+  ['httpwritebasicauthorization_21',['HttpWriteBasicAuthorization',['../group__group__http.html#gac5587f6903c7d162823a5d2b3d21ee5f',1,'SC']]],
+  ['httpwritebasicauthorizationcredentials_22',['HttpWriteBasicAuthorizationCredentials',['../group__group__http.html#ga8737657a97132d2dd1fb5628b7704329',1,'SC']]],
+  ['httpwritebearerauthorization_23',['HttpWriteBearerAuthorization',['../group__group__http.html#gaf47517b2caf1f3f85160bf8f22eceafc',1,'SC']]]
 ];

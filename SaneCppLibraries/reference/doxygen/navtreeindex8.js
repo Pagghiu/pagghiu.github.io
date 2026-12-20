@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"structSC_1_1FileDescriptorStat.html#a9eb51a3ceb3dd8e1a5e16cea261aeec6":[22,8,0,13],
+"structSC_1_1FileDescriptorStat.html#aacd86dbf102c73f7076fb1d7d52d5bff":[22,8,0,2],
 "structSC_1_1FileDescriptorStat.html#ac27c58bced009c19ea699676bf95087a":[22,8,0,8],
 "structSC_1_1FileDescriptorStat.html#ad17f04920853170200402d6a2b653a82":[22,8,0,17],
 "structSC_1_1FileDescriptorStat.html#ae2d0c7e297d3fb33ea12de2ed00e6bc1":[22,8,0,9],
@@ -247,7 +249,5 @@ var NAVTREEINDEX8 =
 "structSC_1_1HttpAsyncFileServerOptions.html#aff3ce203e3bc3f7191781eabde0386b9":[23,0,0,220,4],
 "structSC_1_1HttpAsyncFileServerOptions.html#aff3ce203e3bc3f7191781eabde0386b9":[24,0,0,220,4],
 "structSC_1_1HttpAsyncFileServer_1_1Stream.html":[23,0,0,219,0],
-"structSC_1_1HttpAsyncFileServer_1_1Stream.html":[24,0,0,219,0],
-"structSC_1_1HttpAsyncFileServer_1_1StreamQueue.html":[23,0,0,219,1],
-"structSC_1_1HttpAsyncFileServer_1_1StreamQueue.html":[24,0,0,219,1]
+"structSC_1_1HttpAsyncFileServer_1_1Stream.html":[24,0,0,219,0]
 };

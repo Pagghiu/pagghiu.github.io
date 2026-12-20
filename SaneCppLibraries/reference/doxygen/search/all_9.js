@@ -72,7 +72,7 @@ var searchData=
   ['getsourcesocketaddress_69',['getSourceSocketAddress',['../structSC_1_1AsyncSocketReceive_1_1Result.html#ad0656ac0f06cf0f77fc6755406753b2c',1,'SC::AsyncSocketReceive::Result']]],
   ['gettcpnodelay_70',['getTcpNoDelay',['../structSC_1_1SocketDescriptor.html#a0c00d61f14c3661f77e29000b1fb548a',1,'SC::SocketDescriptor']]],
   ['gettestreturncode_71',['getTestReturnCode',['../structSC_1_1TestReport.html#a50c4cd350169ca78d685eb693937c7c5',1,'SC::TestReport']]],
-  ['gettlsinfo_72',['getTlsInfo',['../structSC_1_1HttpsClientTransport.html#a197befd20cc6baf8686daf2de4adec65',1,'SC::HttpsClientTransport::getTlsInfo()'],['../structSC_1_1HttpsServerTransport.html#a3ed6d9f9bb1320f22abb8d3aab6458c3',1,'SC::HttpsServerTransport::getTlsInfo()'],['../structSC_1_1HttpsServer.html#ae55b3f4e33f6b9fa557b184c631fabf6',1,'SC::HttpsServer::getTlsInfo()']]],
+  ['gettlsinfo_72',['getTlsInfo',['../structSC_1_1HttpsClientTransport.html#a197befd20cc6baf8686daf2de4adec65',1,'SC::HttpsClientTransport::getTlsInfo()'],['../structSC_1_1HttpsServerTransport.html#a3ed6d9f9bb1320f22abb8d3aab6458c3',1,'SC::HttpsServerTransport::getTlsInfo()'],['../structSC_1_1HttpsServer.html#a26c363525eac8f04392b75e26147c0f2',1,'SC::HttpsServer::getTlsInfo()']]],
   ['gettype_73',['getType',['../structSC_1_1AsyncRequest.html#adeb07b4584311a4b54436fcee4344a1d',1,'SC::AsyncRequest']]],
   ['getunixname_74',['getUnixName',['../structSC_1_1SocketAddress.html#acb1c7f94ad8798564f724c181a0420ab',1,'SC::SocketAddress']]],
   ['geturl_75',['getURL',['../structSC_1_1HttpRequest.html#a1ae86c00a6278263a4ecb4a2eab3bfd3',1,'SC::HttpRequest']]],

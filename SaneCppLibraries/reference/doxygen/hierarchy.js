@@ -300,7 +300,9 @@ var hierarchy =
     [ "SC::Time::HighResolutionCounter", "structSC_1_1Time_1_1HighResolutionCounter.html", null ],
     [ "SC::Cryptography::Hkdf", "structSC_1_1Cryptography_1_1Hkdf.html", null ],
     [ "SC::Cryptography::Hmac", "structSC_1_1Cryptography_1_1Hmac.html", null ],
-    [ "SC::HttpAsyncClient", "structSC_1_1HttpAsyncClient.html", null ],
+    [ "SC::HttpAsyncClient", "structSC_1_1HttpAsyncClient.html", [
+      [ "SC::HttpsClient", "structSC_1_1HttpsClient.html", null ]
+    ] ],
     [ "SC::HttpAsyncClientExternalConnection", "structSC_1_1HttpAsyncClientExternalConnection.html", null ],
     [ "SC::HttpAsyncClientTransportSetup", "structSC_1_1HttpAsyncClientTransportSetup.html", null ],
     [ "SC::HttpAsyncFileServer", "structSC_1_1HttpAsyncFileServer.html", null ],
@@ -386,7 +388,7 @@ var hierarchy =
     [ "SC::HttpSetCookieAttributeIterator", "structSC_1_1HttpSetCookieAttributeIterator.html", null ],
     [ "SC::HttpSetCookieBuilder", "structSC_1_1HttpSetCookieBuilder.html", null ],
     [ "SC::HttpSetCookieView", "structSC_1_1HttpSetCookieView.html", null ],
-    [ "SC::HttpsServer< Capacity >", "structSC_1_1HttpsServer.html", null ],
+    [ "SC::HttpsServer< Capacity, FixedVersion >", "structSC_1_1HttpsServer.html", null ],
     [ "SC::HttpsServerConnection", "structSC_1_1HttpsServerConnection.html", null ],
     [ "SC::HttpsServerOptions", "structSC_1_1HttpsServerOptions.html", null ],
     [ "SC::HttpsServerTransport", "structSC_1_1HttpsServerTransport.html", null ],
@@ -461,6 +463,7 @@ var hierarchy =
     [ "SC::FileSystem::Operations", "structSC_1_1FileSystem_1_1Operations.html", null ],
     [ "SC::AsyncEventLoop::Options", "structSC_1_1AsyncEventLoop_1_1Options.html", null ],
     [ "SC::FileSystemIterator::Options", "structSC_1_1FileSystemIterator_1_1Options.html", null ],
+    [ "SC::HttpsClient::Options", "structSC_1_1HttpsClient_1_1Options.html", null ],
     [ "SC::Process::Options", "structSC_1_1Process_1_1Options.html", null ],
     [ "SC::SerializationJson::Options", "structSC_1_1SerializationJson_1_1Options.html", null ],
     [ "SC::Path::ParsedView", "structSC_1_1Path_1_1ParsedView.html", null ],
@@ -619,6 +622,7 @@ var hierarchy =
     [ "SC::TlsConnectionStorage< EncryptedBufferSize, PlaintextBufferSize >", "structSC_1_1TlsConnectionStorage.html", null ],
     [ "SC::TlsPkcs12Identity", "structSC_1_1TlsPkcs12Identity.html", null ],
     [ "SC::TlsSchannelBorrowedIdentity", "structSC_1_1TlsSchannelBorrowedIdentity.html", null ],
+    [ "SC::TlsServerIdentity", "structSC_1_1TlsServerIdentity.html", null ],
     [ "SC::TlsServerNameCertificate", "structSC_1_1TlsServerNameCertificate.html", null ],
     [ "SC::TlsServerOptions", "structSC_1_1TlsServerOptions.html", null ],
     [ "UniqueHandle", null, [

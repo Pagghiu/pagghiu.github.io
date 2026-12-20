@@ -63,11 +63,12 @@ var NAVTREEINDEX0 =
 "HttpRouter_8h_source.html":[25,0,0,13,10],
 "HttpURLParser_8h_source.html":[25,0,0,13,11],
 "HttpWebSocket_8h_source.html":[25,0,0,13,12],
-"HttpsErrorFormatter_8h_source.html":[25,0,0,15,2],
-"HttpsError_8h_source.html":[25,0,0,15,1],
-"HttpsExport_8h_source.html":[25,0,0,15,3],
-"HttpsNetwork_8h_source.html":[25,0,0,15,4],
-"HttpsServer_8h_source.html":[25,0,0,15,5],
+"HttpsClient_8h_source.html":[25,0,0,15,1],
+"HttpsErrorFormatter_8h_source.html":[25,0,0,15,3],
+"HttpsError_8h_source.html":[25,0,0,15,2],
+"HttpsExport_8h_source.html":[25,0,0,15,4],
+"HttpsNetwork_8h_source.html":[25,0,0,15,5],
+"HttpsServer_8h_source.html":[25,0,0,15,6],
 "Https_8h_source.html":[25,0,0,15,0],
 "Limits_8h_source.html":[25,0,0,25,0],
 "Memory_8h_source.html":[25,0,0,16,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "group__group__cryptography.html#ga43716ccf80842d226f3e0e69bbd2dc17":[22,6,4],
 "group__group__cryptography.html#ga4d3d544e0eb898bef97b7417448669a2":[22,6,3],
 "group__group__fibers.html":[22,7],
-"group__group__fibers.html#ga6f4157f2fa4a86f64309e6b72ee03611":[22,7,0],
-"group__group__file.html":[22,8]
+"group__group__fibers.html#ga6f4157f2fa4a86f64309e6b72ee03611":[22,7,0]
 };

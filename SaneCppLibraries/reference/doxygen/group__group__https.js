@@ -13,5 +13,6 @@ var group__group__https =
       [ "getTlsInfo", "structSC_1_1HttpsServerTransport.html#a3ed6d9f9bb1320f22abb8d3aab6458c3", null ],
       [ "init", "structSC_1_1HttpsServerTransport.html#a9f25b55d609e09cc6525cdc548051962", null ],
       [ "setOptions", "structSC_1_1HttpsServerTransport.html#af61c84214a9f2a2bf1733588cea727af", null ]
-    ] ]
+    ] ],
+    [ "SC::httpsBackendForVersion", "group__group__https.html#gab7bd6671bc3e451ace0a5f6eae2aed80", null ]
 ];

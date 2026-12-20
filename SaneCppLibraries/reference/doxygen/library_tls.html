@@ -240,7 +240,7 @@ Connect a verified client</h1>
 <div class="line"><a class="code hl_struct" href="structSC_1_1TlsBackend.html">SC::TlsBackend</a> backend;</div>
 <div class="line">SC_TRY(backend.init(backendOptions));</div>
 <div class="ttc" id="astructSC_1_1TlsBackendOptions_html"><div class="ttname"><a href="structSC_1_1TlsBackendOptions.html">SC::TlsBackendOptions</a></div><div class="ttdoc">Options used when selecting a backend.</div><div class="ttdef"><b>Definition</b> Tls.h:119</div></div>
-<div class="ttc" id="astructSC_1_1TlsBackend_html"><div class="ttname"><a href="structSC_1_1TlsBackend.html">SC::TlsBackend</a></div><div class="ttdoc">Runtime TLS backend owner.</div><div class="ttdef"><b>Definition</b> Tls.h:204</div></div>
+<div class="ttc" id="astructSC_1_1TlsBackend_html"><div class="ttname"><a href="structSC_1_1TlsBackend.html">SC::TlsBackend</a></div><div class="ttdoc">Runtime TLS backend owner.</div><div class="ttdef"><b>Definition</b> Tls.h:224</div></div>
 </div><!-- fragment --><p>The following fragment assumes a connected TCP socket with initialized <code>socketReadable</code> and <code>socketWritable</code> streams, a shared <code>buffersPool</code>, and an event loop owned by your application. The pool needs at least three reusable writable buffers. Socket connection and stream setup are covered by <a class="el" href="library_async.html">Async</a> and <a class="el" href="library_async_streams.html">AsyncStreams</a>.</p>
 <p>Place this code in a function returning <code>Result</code>. The objects must remain alive while asynchronous work runs:</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structSC_1_1TlsAsyncTransportStorage.html">SC::TlsAsyncTransportStorage&lt;4, 4&gt;</a> storage;</div>
@@ -280,36 +280,26 @@ Accept a TLS client</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Schannel   </td><td class="markdownTableBodyNone">DER leaf/intermediates and the name of an existing CurrentUser software-KSP RSA signing key    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Secure Transport   </td><td class="markdownTableBodyNone">PKCS#12 bytes and password    </td></tr>
+<td class="markdownTableBodyNone">Secure Transport / Network.framework   </td><td class="markdownTableBodyNone">RSA PEM pair or PKCS#12 bytes and password    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">GnuTLS / OpenSSL 3   </td><td class="markdownTableBodyNone">PEM certificate chain and unencrypted private key   </td></tr>
 </table>
-<p>PEM private keys must be unencrypted, for both servers and client identities. Password-protected PEM keys return a setup error without prompting. PKCS#12 passwords are supplied explicitly through <code>pkcs12Identity.password</code>.</p>
+<p>PEM private keys must be unencrypted, for both servers and client identities. Password-protected PEM keys return a setup error without prompting. Load one <code>TlsServerIdentity</code> from configuration. For example, with PEM files:</p>
+<div class="fragment"><div class="line"><a class="code hl_struct" href="structSC_1_1TlsServerIdentity.html">SC::TlsServerIdentity</a> identity;</div>
+<div class="line">identity.certificate = certificatePem;</div>
+<div class="line">identity.privateKey  = privateKeyPem;</div>
+<div class="ttc" id="astructSC_1_1TlsServerIdentity_html"><div class="ttname"><a href="structSC_1_1TlsServerIdentity.html">SC::TlsServerIdentity</a></div><div class="ttdoc">One borrowed identity from application configuration.</div><div class="ttdef"><b>Definition</b> Tls.h:178</div></div>
+</div><!-- fragment --><p>For the same files on macOS and Linux, use a leaf-first PEM certificate chain and an unencrypted RSA PKCS#8 key (<code>BEGIN PRIVATE KEY</code>). The Apple path accepts the version-zero RSA wrapper without optional attributes, up to 8 KiB decoded. It does not import the key into a Keychain.</p>
+<p>For PKCS#12 set <code>pkcs12</code> and optionally <code>password</code> instead. For a provisioned key set <code>certificate</code> (DER leaf), <code>keyName</code> (null-terminated UTF-16), and optionally <code>intermediates</code> (DER spans). The same TLS 1.2 setup then works for all three configurations:</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structSC_1_1TlsBackendOptions.html">SC::TlsBackendOptions</a> backendOptions;</div>
 <div class="line">backendOptions.requireClient = <span class="keyword">false</span>;</div>
 <div class="line">backendOptions.requireServer = <span class="keyword">true</span>;</div>
-<div class="line"><span class="preprocessor">#if SC_PLATFORM_WINDOWS</span></div>
-<div class="line">backendOptions.backend = SC::TlsBackendKind::Schannel;</div>
-<div class="line"><span class="preprocessor">#elif SC_PLATFORM_APPLE</span></div>
-<div class="line">backendOptions.backend = SC::TlsBackendKind::SecureTransport;</div>
-<div class="line"><span class="preprocessor">#endif</span></div>
-<div class="line"> </div>
 <div class="line"><a class="code hl_struct" href="structSC_1_1TlsBackend.html">SC::TlsBackend</a> backend;</div>
 <div class="line">SC_TRY(backend.init(backendOptions));</div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_struct" href="structSC_1_1TlsServerOptions.html">SC::TlsServerOptions</a> options;</div>
 <div class="line">options.maximumVersion = SC::TlsVersion::TLS12;</div>
-<div class="line"><span class="preprocessor">#if SC_PLATFORM_WINDOWS</span></div>
-<div class="line">options.schannelBorrowedIdentity.leafCertificateDer = leafDer;</div>
-<div class="line">options.schannelBorrowedIdentity.intermediateCertificatesDer = intermediateDerSpans;</div>
-<div class="line">options.schannelBorrowedIdentity.keyName = keyNameUtf16;</div>
-<div class="line"><span class="preprocessor">#elif SC_PLATFORM_APPLE</span></div>
-<div class="line">options.pkcs12Identity.data     = pkcs12Bytes;</div>
-<div class="line">options.pkcs12Identity.password = identityPassword;</div>
-<div class="line"><span class="preprocessor">#else</span></div>
-<div class="line">options.certificate.pemCertificateChain = certificatePem;</div>
-<div class="line">options.certificate.pemPrivateKey       = privateKeyPem;</div>
-<div class="line"><span class="preprocessor">#endif</span></div>
+<div class="line">SC_TRY(options.setIdentity(identity));</div>
 <div class="line"> </div>
 <div class="line"><a class="code hl_struct" href="structSC_1_1TlsAsyncTransportStorage.html">SC::TlsAsyncTransportStorage&lt;4, 4&gt;</a> storage;</div>
 <div class="line"><a class="code hl_struct" href="structSC_1_1TlsAsyncTransport.html">SC::TlsAsyncTransport</a> transport;</div>
@@ -317,7 +307,7 @@ Accept a TLS client</h1>
 <div class="line">transportOptions.<a class="code hl_variable" href="structSC_1_1TlsAsyncTransportOptions.html#abe9e79896c83a282c2573433f5cf65f9">sendCloseNotifyOnWritableEnd</a> = <span class="keyword">false</span>;</div>
 <div class="line">SC_TRY(transport.init(backend, socketReadable, socketWritable, buffersPool, storage.queues(), transportOptions));</div>
 <div class="line">SC_TRY(transport.startServer(options));</div>
-<div class="ttc" id="astructSC_1_1TlsServerOptions_html"><div class="ttname"><a href="structSC_1_1TlsServerOptions.html">SC::TlsServerOptions</a></div><div class="ttdoc">Server handshake options.</div><div class="ttdef"><b>Definition</b> Tls.h:180</div></div>
+<div class="ttc" id="astructSC_1_1TlsServerOptions_html"><div class="ttname"><a href="structSC_1_1TlsServerOptions.html">SC::TlsServerOptions</a></div><div class="ttdoc">Server handshake options.</div><div class="ttdef"><b>Definition</b> Tls.h:196</div></div>
 </div><!-- fragment --><p>A server uses the same stream adapter, but calls <code>startServer()</code> on an accepted socket's streams. Install <code>transport.onConnected</code> and <code>transport.onError</code> before starting it, just as for the client. Start application reads and writes only after the handshake callback. Tls does not listen for or accept sockets itself.</p>
 <p>The identity variables above stand for caller-owned data loaded before setup. Keep that data and the adapter's backend, queues and streams alive through cleanup. For a complete application showing identity loading and an accept loop, see the <code>BasicHttpsServer</code> example linked from <a class="el" href="library_https.html">Https</a>.</p>
 <h1><a class="anchor" id="autotoc_md459"></a>
@@ -375,7 +365,7 @@ Platform support and provider selection</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Windows   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">Yes; caller-provisioned CurrentUser key   </td><td class="markdownTableBodyNone">OS Schannel   </td><td class="markdownTableBodyNone">TLS 1.2 by default, explicit 1.3    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">macOS   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">Yes; memory-only PKCS#12 import   </td><td class="markdownTableBodyNone">OS Secure Transport   </td><td class="markdownTableBodyNone">TLS 1.2; separate Network.framework transport for 1.3    </td></tr>
+<td class="markdownTableBodyNone">macOS   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">Yes; memory-only RSA PEM or PKCS#12   </td><td class="markdownTableBodyNone">OS Secure Transport   </td><td class="markdownTableBodyNone">TLS 1.2; separate Network.framework transport for 1.3    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Linux   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">GnuTLS, then OpenSSL 3   </td><td class="markdownTableBodyNone">TLS 1.2 and 1.3   </td></tr>
 </table>
@@ -422,12 +412,12 @@ Native TLS 1.3 on macOS</h2>
 <div class="line">SC::TlsNetworkEvent events[16];</div>
 <div class="line">SC::TlsNetworkConnection* slots[] = {&amp;first, &amp;second};</div>
 <div class="line">SC::TlsNetworkListener listener;</div>
-<div class="line">SC_TRY(identity.init(runtime, pkcs12));</div>
+<div class="line">SC_TRY(identity.initPem(runtime, {certificatePem, privateKeyPem}));</div>
 <div class="line">SC_TRY(listener.init(runtime, loop, slots, events));</div>
 <div class="line"><a class="code hl_struct" href="structSC_1_1TlsServerOptions.html">SC::TlsServerOptions</a> policy;</div>
 <div class="line">policy.<a class="code hl_variable" href="structSC_1_1TlsServerOptions.html#a13519908e869d26ec62f116c8cab9fe0">minimumVersion</a> = SC::TlsVersion::TLS13;</div>
 <div class="line">SC_TRY(listener.start(8443, identity, policy));</div>
-<div class="ttc" id="astructSC_1_1TlsServerOptions_html_a13519908e869d26ec62f116c8cab9fe0"><div class="ttname"><a href="structSC_1_1TlsServerOptions.html#a13519908e869d26ec62f116c8cab9fe0">SC::TlsServerOptions::minimumVersion</a></div><div class="ttdeci">TlsVersion minimumVersion</div><div class="ttdoc">Inclusive range. Unknown maximum uses the minimum on Schannel, otherwise the provider ceiling.</div><div class="ttdef"><b>Definition</b> Tls.h:182</div></div>
+<div class="ttc" id="astructSC_1_1TlsServerOptions_html_a13519908e869d26ec62f116c8cab9fe0"><div class="ttname"><a href="structSC_1_1TlsServerOptions.html#a13519908e869d26ec62f116c8cab9fe0">SC::TlsServerOptions::minimumVersion</a></div><div class="ttdeci">TlsVersion minimumVersion</div><div class="ttdoc">Inclusive range. Unknown maximum uses the minimum on Schannel, otherwise the provider ceiling.</div><div class="ttdef"><b>Definition</b> Tls.h:198</div></div>
 </div><!-- fragment --><p>Set <code>onAccepted</code> before start to install per-channel callbacks before TLS readiness. Binding defaults to IPv4 loopback; pass a numeric address as the fourth argument to change it. Excess peers are closed when all slots are busy. For HTTP/1.1 use <a class="el" href="library_https.html">Https</a> instead of installing callbacks yourself.</p>
 <p><b>Lifetime:</b> use one event-loop thread. Cancel the listener and active channels, drive the loop until callbacks return and <code>canClose()</code> is true, then <code>close()</code> each channel and the listener. Closing a channel makes its slot reusable. For final teardown call <code>shutdown()</code> on the listener before the channels, then close the identity and runtime. Cancellation is not a write-half-close. Do not destroy or relocate storage inside callbacks.</p>
 <h2><a class="anchor" id="autotoc_md463"></a>
@@ -455,7 +445,7 @@ Requiring TLS 1.3 on Windows</h2>
 <p>This first implementation accepts AES-128-GCM/SHA-256 and AES-256-GCM/SHA-384. A single incoming handshake message must fit in 16 KiB, including its envelope. The 32 KiB output queue must hold the outgoing handshake flight and its framing. A protected record can carry up to 16 KiB of content. Padding reduces that allowance. SC discards session tickets. Each traffic key is limited to 2^24 records. Reconnect on a limit error. After a fatal record error, the manual pump can drain any pending alert with <code>produceEncrypted()</code> before closing the transport. Discard the connection even if there is no alert to send. The async transport attempts to send a queued alert before reporting failure. Allow one free encrypted buffer of at least 24 bytes and a writable queue slot. Keep your transport deadline active during this write.</p>
 <p>Secure Transport remains limited to TLS 1.2.</p>
 <p>The macOS Draft covers Apple Silicon on macOS 27.2.1 only. Linux validation includes Ubuntu 24 ARM64 with GnuTLS 3.8.3 and OpenSSL 3.0.13. See <a class="el" href="tls_https_draft_policy.html">the Draft policy</a> for tested scope and explicitly deferred work.</p>
-<p>Schannel accepts one borrowed CNG identity; Secure Transport accepts one PKCS#12 identity. Neither native adapter implements server ALPN. Explicit Secure Transport server initialization fails when the memory-only import API is missing; it never falls back to a persistent keychain import. The implementation also has an explicit OpenSSL 3 compatibility path on macOS, but requiring those dylibs is outside the native-only Draft support claim.</p>
+<p>Schannel accepts one borrowed CNG identity; Secure Transport accepts one RSA PEM or PKCS#12 identity. Neither native adapter implements server ALPN. Explicit Secure Transport server initialization fails when the memory-only import API is missing; it never falls back to a persistent keychain import. The implementation also has an explicit OpenSSL 3 compatibility path on macOS, but requiring those dylibs is outside the native-only Draft support claim.</p>
 <p><code>Auto</code> tries providers in platform preference order. If every eligible runtime provider fails to load, <code>init()</code> returns the preferred provider's concrete loading or capability error. It returns the generic <code>no usable TLS backend</code> error only when no compiled provider can satisfy the requested role and minimum protocol version.</p>
 <p>For a server, set <code>requireClient = false</code> and <code>requireServer = true</code>. <code>Auto</code> selects Schannel on Windows, Secure Transport on macOS, and GnuTLS with an OpenSSL 3 fallback on Linux. An explicit <code>TlsBackendKind</code> is useful for tests or deployments that require a specific provider.</p>
 <p><code>backend.getCapabilities()</code> reports what the selected SC adapter implements. It does not merely repeat theoretical provider features.</p>

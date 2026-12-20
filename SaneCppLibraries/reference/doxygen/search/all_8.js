@@ -187,7 +187,7 @@ var searchData=
   ['formatstringserror_184',['formatStringsError',['../group__group__strings.html#ga26db19c01669df85240091d9f0d52b9e',1,'SC::formatStringsError(StringsError error, Span&lt; char &gt; output)'],['../group__group__strings.html#ga1d21b7caf9e31478dd72ef6a9ddbc5f5',1,'SC::formatStringsError(Result result, Span&lt; char &gt; output)']]],
   ['formatter_20establish_20the_20baseline_185',['Let the formatter establish the baseline',['../page_coding_style.html#autotoc_md40',1,'']]],
   ['formatthreadingerror_186',['formatThreadingError',['../group__group__threading.html#ga33eb6b4e21c2b36a73953ea70bc57945',1,'SC::formatThreadingError(ThreadingError error, Span&lt; char &gt; output)'],['../group__group__threading.html#ga9fe40fd577a4fdd9b67c3ab32c4929d6',1,'SC::formatThreadingError(Result result, Span&lt; char &gt; output)'],['../group__group__threading.html#ga71c1538c014df9ffca55797f07dbbc04',1,'SC::formatThreadingError(ResultThreading result, Span&lt; char &gt; output)']]],
-  ['forversion_187',['forVersion',['../structSC_1_1HttpsServer.html#a67827a90b4a2f920aac0a3b205b64428',1,'SC::HttpsServer']]],
+  ['forversion_187',['forVersion',['../structSC_1_1HttpsServer.html#a950a1cdac2c293615eaf3c2aaa1e3433',1,'SC::HttpsServer']]],
   ['forwardslashes_188',['forwardSlashes',['../structSC_1_1FileSystemIterator_1_1Options.html#a20c696fe67bca871d4ab63ba1560cd94',1,'SC::FileSystemIterator::Options']]],
   ['foundation_189',['Foundation',['../group__group__foundation.html',1,'Foundation'],['../library_foundation.html',1,'Foundation']]],
   ['foundation_20stops_190',['Where Foundation stops',['../library_foundation.html#autotoc_md264',1,'']]],

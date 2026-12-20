@@ -1,5 +1,7 @@
 var NAVTREEINDEX7 =
 {
+"structSC_1_1CryptographyErrorContext_1_1ExpectedBytes.html":[22,6,1,2],
+"structSC_1_1CryptographyErrorContext_1_1MaximumBytes.html":[22,6,1,3],
 "structSC_1_1CryptographyErrorContext_1_1PosixErrno.html":[22,6,1,4],
 "structSC_1_1CryptographyErrorContext_1_1RequiredBytes.html":[22,6,1,5],
 "structSC_1_1Cryptography_1_1Aead.html":[22,6,0,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX7 =
 "structSC_1_1FileDescriptorStat.html#a7a2f7c7dc17928ad95603922c52e2ae1":[22,8,0,0],
 "structSC_1_1FileDescriptorStat.html#a7a8ae9af7f7b37f6d26738ad3f5aa5ee":[22,8,0,10],
 "structSC_1_1FileDescriptorStat.html#a81f75a1fa382c69614e327257b818df9":[22,8,0,5],
-"structSC_1_1FileDescriptorStat.html#a82ec78c7a853d8898355661a14da5b6d":[22,8,0,15],
-"structSC_1_1FileDescriptorStat.html#a9eb51a3ceb3dd8e1a5e16cea261aeec6":[22,8,0,13],
-"structSC_1_1FileDescriptorStat.html#aacd86dbf102c73f7076fb1d7d52d5bff":[22,8,0,2]
+"structSC_1_1FileDescriptorStat.html#a82ec78c7a853d8898355661a14da5b6d":[22,8,0,15]
 };

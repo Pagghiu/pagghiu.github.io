@@ -1,5 +1,7 @@
 var NAVTREEINDEX6 =
 {
+"structSC_1_1AsyncSocketReceive_1_1CompletionData.html":[24,0,0,52,0],
+"structSC_1_1AsyncSocketReceive_1_1CompletionData.html#a9a2a8aceac89fc92786cf4fb226a004c":[23,0,0,52,0,0],
 "structSC_1_1AsyncSocketReceive_1_1CompletionData.html#a9a2a8aceac89fc92786cf4fb226a004c":[24,0,0,52,0,0],
 "structSC_1_1AsyncSocketReceive_1_1Result.html":[23,0,0,52,1],
 "structSC_1_1AsyncSocketReceive_1_1Result.html":[24,0,0,52,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX6 =
 "structSC_1_1Cryptography.html#a3451af8473a1f41a9be619f32c19f65ca925641e0b76c28cc940e8f3ca178d826":[22,6,0,7,0],
 "structSC_1_1Cryptography.html#a3451af8473a1f41a9be619f32c19f65caee302fd5fd2a7a5a3c19fc5be21f979c":[22,6,0,7,1],
 "structSC_1_1CryptographyErrorContext_1_1ActualBytes.html":[22,6,1,0],
-"structSC_1_1CryptographyErrorContext_1_1AppleCommonCryptoStatus.html":[22,6,1,1],
-"structSC_1_1CryptographyErrorContext_1_1ExpectedBytes.html":[22,6,1,2],
-"structSC_1_1CryptographyErrorContext_1_1MaximumBytes.html":[22,6,1,3]
+"structSC_1_1CryptographyErrorContext_1_1AppleCommonCryptoStatus.html":[22,6,1,1]
 };

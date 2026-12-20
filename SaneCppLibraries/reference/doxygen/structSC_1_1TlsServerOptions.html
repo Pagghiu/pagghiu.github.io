@@ -124,6 +124,7 @@ $(function(){initNavTree('structSC_1_1TlsServerOptions.html',''); initResizable(
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structSC_1_1TlsServerOptions-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">SC::TlsServerOptions Struct Reference<div class="ingroups"><a class="el" href="group__group__tls.html">Group_tls</a></div></div></div>
@@ -135,6 +136,12 @@ $(function(){initNavTree('structSC_1_1TlsServerOptions.html',''); initResizable(
 
 <p><code>#include &lt;<a class="el" href="Tls_8h_source.html">Tls.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a2701bb6e0062559388274d25b2ecdb49" id="r_a2701bb6e0062559388274d25b2ecdb49"><td class="memItemLeft" align="right" valign="top">Result&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2701bb6e0062559388274d25b2ecdb49">setIdentity</a> (const <a class="el" href="structSC_1_1TlsServerIdentity.html">TlsServerIdentity</a> &amp;identity)</td></tr>
+<tr class="memdesc:a2701bb6e0062559388274d25b2ecdb49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the default identity atomically.  <br /></td></tr>
+<tr class="separator:a2701bb6e0062559388274d25b2ecdb49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a13519908e869d26ec62f116c8cab9fe0" id="r_a13519908e869d26ec62f116c8cab9fe0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group__tls.html#ga4fae413d2aee728e4ad171888a574e14">TlsVersion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13519908e869d26ec62f116c8cab9fe0">minimumVersion</a> = TlsVersion::TLS12</td></tr>
@@ -171,7 +178,36 @@ Span&lt; <a class="el" href="structSC_1_1TlsServerNameCertificate.html">TlsServe
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Server handshake options. </p>
 <p>Every string and span, including the <code>serverNameCertificates</code> array and its nested buffers, points to caller-owned memory. Keep that memory valid until the <code><a class="el" href="structSC_1_1TlsConnection.html" title="Stateful TLS engine with backend-neutral encrypted/plaintext pump methods.">TlsConnection</a></code> is closed. The options object itself need not outlive the <code>startServer()</code> call. </p>
-</div><h2 class="groupheader">Member Data Documentation</h2>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a2701bb6e0062559388274d25b2ecdb49" name="a2701bb6e0062559388274d25b2ecdb49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2701bb6e0062559388274d25b2ecdb49">&#9670;&#160;</a></span>setIdentity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Result SC::TlsServerOptions::setIdentity </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structSC_1_1TlsServerIdentity.html">TlsServerIdentity</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>identity</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace the default identity atomically. </p>
+<p>The backend checks format and key compatibility at startup. No input is copied, converted or persisted. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
 <a id="a13519908e869d26ec62f116c8cab9fe0" name="a13519908e869d26ec62f116c8cab9fe0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a13519908e869d26ec62f116c8cab9fe0">&#9670;&#160;</a></span>minimumVersion</h2>
 
