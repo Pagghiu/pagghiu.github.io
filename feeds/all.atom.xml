@@ -4,7 +4,14 @@
   <link href="https://pagghiu.github.io/feeds/all.atom.xml" rel="self"/>
   <link href="https://pagghiu.github.io/"/>
   <id>https://pagghiu.github.io/</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
+<entry>
+  <title>3️⃣ Years of Sane C++ Libraries</title>
+  <link href="https://pagghiu.github.io/site/blog/2026-12-23-SaneCpp3Year.html"/>
+  <id>https://pagghiu.github.io/site/blog/2026-12-23-SaneCpp3Year.html</id>
+  <updated>2026-12-23T00:00:00Z</updated>
+  <summary>In January I wondered if I was writing the last monthly update. Ten monthly updates later, here we are. 😃</summary>
+</entry>
 <entry>
   <title>🌫️ Sane C++ November 26</title>
   <link href="https://pagghiu.github.io/site/blog/2026-11-30-SaneCppLibrariesUpdate.html"/>
