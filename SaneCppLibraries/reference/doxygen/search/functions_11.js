@@ -33,7 +33,7 @@ var searchData=
   ['setdefaultkeepalive_30',['setDefaultKeepAlive',['../structSC_1_1HttpAsyncServer.html#a4e4fedd0e2f6eaaf3aa226c0817855e0',1,'SC::HttpAsyncServer']]],
   ['setenvironment_31',['setEnvironment',['../structSC_1_1Process.html#ad3766e3bbb1f1d29fc1be5e5393d2a66',1,'SC::Process']]],
   ['setexternalconnector_32',['setExternalConnector',['../structSC_1_1HttpAsyncClient.html#a4ac0d0c4de1d39accc4e7cbb05b5718f',1,'SC::HttpAsyncClient']]],
-  ['setidentity_33',['setIdentity',['../structSC_1_1TlsServerOptions.html#a2701bb6e0062559388274d25b2ecdb49',1,'SC::TlsServerOptions']]],
+  ['setidentity_33',['setIdentity',['../structSC_1_1TlsServerOptions.html#a2701bb6e0062559388274d25b2ecdb49',1,'SC::TlsServerOptions::setIdentity(const TlsServerIdentity &amp;identity)'],['../structSC_1_1TlsServerOptions.html#aa46eaa4ed9484fb74e35cfdc5e649871',1,'SC::TlsServerOptions::setIdentity(TlsServerCredentials &amp;credentials)']]],
   ['setinheritable_34',['setInheritable',['../structSC_1_1SocketDescriptor.html#a6cefddac753d46a2ff3ce2fcf552542b',1,'SC::SocketDescriptor']]],
   ['setkeepalive_35',['setKeepAlive',['../structSC_1_1HttpOutgoingMessage.html#ac8969159d6392915e4f13fe49c352dd5',1,'SC::HttpOutgoingMessage']]],
   ['setkey_36',['setKey',['../structSC_1_1Cryptography_1_1Hmac.html#aee0383c1559d8626eef601f6e1104781',1,'SC::Cryptography::Hmac']]],

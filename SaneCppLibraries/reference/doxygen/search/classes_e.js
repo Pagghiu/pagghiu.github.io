@@ -21,8 +21,12 @@ var searchData=
   ['tlsconnection_18',['TlsConnection',['../structSC_1_1TlsConnection.html',1,'SC']]],
   ['tlsconnectionstorage_19',['TlsConnectionStorage',['../structSC_1_1TlsConnectionStorage.html',1,'SC']]],
   ['tlspkcs12identity_20',['TlsPkcs12Identity',['../structSC_1_1TlsPkcs12Identity.html',1,'SC']]],
-  ['tlsschannelborrowedidentity_21',['TlsSchannelBorrowedIdentity',['../structSC_1_1TlsSchannelBorrowedIdentity.html',1,'SC']]],
-  ['tlsserveridentity_22',['TlsServerIdentity',['../structSC_1_1TlsServerIdentity.html',1,'SC']]],
-  ['tlsservernamecertificate_23',['TlsServerNameCertificate',['../structSC_1_1TlsServerNameCertificate.html',1,'SC']]],
-  ['tlsserveroptions_24',['TlsServerOptions',['../structSC_1_1TlsServerOptions.html',1,'SC']]]
+  ['tlsprovisionbinding_21',['TlsProvisionBinding',['../structSC_1_1TlsProvisionBinding.html',1,'SC']]],
+  ['tlsprovisionoptions_22',['TlsProvisionOptions',['../structSC_1_1TlsProvisionOptions.html',1,'SC']]],
+  ['tlsprovisionreport_23',['TlsProvisionReport',['../structSC_1_1TlsProvisionReport.html',1,'SC']]],
+  ['tlsschannelborrowedidentity_24',['TlsSchannelBorrowedIdentity',['../structSC_1_1TlsSchannelBorrowedIdentity.html',1,'SC']]],
+  ['tlsservercredentials_25',['TlsServerCredentials',['../structSC_1_1TlsServerCredentials.html',1,'SC']]],
+  ['tlsserveridentity_26',['TlsServerIdentity',['../structSC_1_1TlsServerIdentity.html',1,'SC']]],
+  ['tlsservernamecertificate_27',['TlsServerNameCertificate',['../structSC_1_1TlsServerNameCertificate.html',1,'SC']]],
+  ['tlsserveroptions_28',['TlsServerOptions',['../structSC_1_1TlsServerOptions.html',1,'SC']]]
 ];

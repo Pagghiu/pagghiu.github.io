@@ -427,7 +427,11 @@ var namespaces_dup =
       [ "TlsConnection", "structSC_1_1TlsConnection.html", "structSC_1_1TlsConnection" ],
       [ "TlsConnectionStorage", "structSC_1_1TlsConnectionStorage.html", null ],
       [ "TlsPkcs12Identity", "structSC_1_1TlsPkcs12Identity.html", "structSC_1_1TlsPkcs12Identity" ],
+      [ "TlsProvisionBinding", "structSC_1_1TlsProvisionBinding.html", "structSC_1_1TlsProvisionBinding" ],
+      [ "TlsProvisionOptions", "structSC_1_1TlsProvisionOptions.html", "structSC_1_1TlsProvisionOptions" ],
+      [ "TlsProvisionReport", "structSC_1_1TlsProvisionReport.html", "structSC_1_1TlsProvisionReport" ],
       [ "TlsSchannelBorrowedIdentity", "structSC_1_1TlsSchannelBorrowedIdentity.html", null ],
+      [ "TlsServerCredentials", "structSC_1_1TlsServerCredentials.html", "structSC_1_1TlsServerCredentials" ],
       [ "TlsServerIdentity", "structSC_1_1TlsServerIdentity.html", null ],
       [ "TlsServerNameCertificate", "structSC_1_1TlsServerNameCertificate.html", null ],
       [ "TlsServerOptions", "structSC_1_1TlsServerOptions.html", "structSC_1_1TlsServerOptions" ],
@@ -1712,6 +1716,18 @@ var namespaces_dup =
         [ "Error", "group__group__tls.html#gga7e888f309f2e8124d524a0aea22d7768a902b0d55fddef6f8d651fe1035b7d4bd", null ],
         [ "ClosingSession", "group__group__tls.html#gga7e888f309f2e8124d524a0aea22d7768aa8b467936e595ae918bdf742b5d9b5d8", null ],
         [ "SessionClosed", "group__group__tls.html#gga7e888f309f2e8124d524a0aea22d7768a3a22f7e4622b1244bab4aacde5350514", null ]
+      ] ],
+      [ "TlsPersistence", "group__group__tls.html#ga6d7a87d46f27983f087f4d97cd9fa713", [
+        [ "MemoryOnly", "group__group__tls.html#gga6d7a87d46f27983f087f4d97cd9fa713a93728e1071f9f67e95b93b3fc4454498", null ],
+        [ "ExistingOnly", "group__group__tls.html#gga6d7a87d46f27983f087f4d97cd9fa713ada4ceaca9f92168cccfefca21ae0c8f2", null ],
+        [ "AllowIfRequired", "group__group__tls.html#gga6d7a87d46f27983f087f4d97cd9fa713a1cf50fa7e4394a9554f3ed0e8a484f01", null ]
+      ] ],
+      [ "TlsProvisionDisposition", "group__group__tls.html#gae5d9527d59c1a55949ee6ddd1e091a25", [
+        [ "NoWrite", "group__group__tls.html#ggae5d9527d59c1a55949ee6ddd1e091a25a748b1a572bdb1411af3a2c601befc883", null ],
+        [ "VerifiedReuse", "group__group__tls.html#ggae5d9527d59c1a55949ee6ddd1e091a25a7e9448510f4ee446fa64a59dc90ad313", null ],
+        [ "PossiblePersistence", "group__group__tls.html#ggae5d9527d59c1a55949ee6ddd1e091a25a079e0e7f1ea83d3768e612608f2de8ba", null ],
+        [ "CreatedUnverified", "group__group__tls.html#ggae5d9527d59c1a55949ee6ddd1e091a25a32e4766dd11e5cadef0a35dcc02b39a2", null ],
+        [ "VerifiedCreation", "group__group__tls.html#ggae5d9527d59c1a55949ee6ddd1e091a25ac563a29a532688a52080296803c05f34", null ]
       ] ],
       [ "TlsSchannelKeyScope", "group__group__tls.html#ga3223f45bfe520ac28ecaf2a955a2e3a9", [
         [ "CurrentUser", "group__group__tls.html#gga3223f45bfe520ac28ecaf2a955a2e3a9ae974876d5723b4af11b2f7ffeaebe8ad", null ],

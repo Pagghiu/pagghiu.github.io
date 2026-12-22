@@ -141,6 +141,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2701bb6e0062559388274d25b2ecdb49" id="r_a2701bb6e0062559388274d25b2ecdb49"><td class="memItemLeft" align="right" valign="top">Result&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2701bb6e0062559388274d25b2ecdb49">setIdentity</a> (const <a class="el" href="structSC_1_1TlsServerIdentity.html">TlsServerIdentity</a> &amp;identity)</td></tr>
 <tr class="memdesc:a2701bb6e0062559388274d25b2ecdb49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the default identity atomically.  <br /></td></tr>
 <tr class="separator:a2701bb6e0062559388274d25b2ecdb49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa46eaa4ed9484fb74e35cfdc5e649871" id="r_aa46eaa4ed9484fb74e35cfdc5e649871"><td class="memItemLeft" align="right" valign="top">Result&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa46eaa4ed9484fb74e35cfdc5e649871">setIdentity</a> (<a class="el" href="structSC_1_1TlsServerCredentials.html">TlsServerCredentials</a> &amp;credentials)</td></tr>
+<tr class="memdesc:aa46eaa4ed9484fb74e35cfdc5e649871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow prepared credentials without carrying provisioning authority.  <br /></td></tr>
+<tr class="separator:aa46eaa4ed9484fb74e35cfdc5e649871"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -180,7 +183,7 @@ Span&lt; <a class="el" href="structSC_1_1TlsServerNameCertificate.html">TlsServe
 <p>Every string and span, including the <code>serverNameCertificates</code> array and its nested buffers, points to caller-owned memory. Keep that memory valid until the <code><a class="el" href="structSC_1_1TlsConnection.html" title="Stateful TLS engine with backend-neutral encrypted/plaintext pump methods.">TlsConnection</a></code> is closed. The options object itself need not outlive the <code>startServer()</code> call. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a2701bb6e0062559388274d25b2ecdb49" name="a2701bb6e0062559388274d25b2ecdb49"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2701bb6e0062559388274d25b2ecdb49">&#9670;&#160;</a></span>setIdentity()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2701bb6e0062559388274d25b2ecdb49">&#9670;&#160;</a></span>setIdentity() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -204,6 +207,33 @@ Span&lt; <a class="el" href="structSC_1_1TlsServerNameCertificate.html">TlsServe
 
 <p>Replace the default identity atomically. </p>
 <p>The backend checks format and key compatibility at startup. No input is copied, converted or persisted. </p>
+
+</div>
+</div>
+<a id="aa46eaa4ed9484fb74e35cfdc5e649871" name="aa46eaa4ed9484fb74e35cfdc5e649871"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa46eaa4ed9484fb74e35cfdc5e649871">&#9670;&#160;</a></span>setIdentity() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Result SC::TlsServerOptions::setIdentity </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structSC_1_1TlsServerCredentials.html">TlsServerCredentials</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>credentials</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow prepared credentials without carrying provisioning authority. </p>
 
 </div>
 </div>

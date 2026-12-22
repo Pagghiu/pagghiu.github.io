@@ -126,9 +126,9 @@ $(function(){initNavTree('md__2home_2runner_2work_2pagghiu_8github_8io-source_2p
   <div class="headertitle"><div class="title">TLS Library Notes</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md489"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md494"></a></p>
 <p>This directory is for TLS transport primitives and runtime TLS backend loading.</p>
-<h1><a class="anchor" id="autotoc_md490"></a>
+<h1><a class="anchor" id="autotoc_md495"></a>
 Constraints</h1>
 <ul>
 <li>Keep public headers free of system TLS headers.</li>
@@ -137,7 +137,7 @@ Constraints</h1>
 <li>Backend libraries and OS TLS APIs may allocate internally.</li>
 <li>Prefer runtime capability probing over build/link requirements.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md491"></a>
+<h1><a class="anchor" id="autotoc_md496"></a>
 Initial backend strategy</h1>
 <ul>
 <li>Windows: Schannel.</li>
@@ -145,7 +145,7 @@ Initial backend strategy</h1>
 <li>Linux: GnuTLS first, then OpenSSL 3 fallback.</li>
 <li>Network.framework is an explicit macOS transport (TLS-0032), never a byte pump or Auto selection. Keep the independent peer suite opt-in. s2n-tls and kTLS are not supported Draft backends.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md492"></a>
+<h1><a class="anchor" id="autotoc_md497"></a>
 Architecture</h1>
 <ul>
 <li><code>TlsBackend</code> owns runtime backend discovery and dynamic library handles.</li>

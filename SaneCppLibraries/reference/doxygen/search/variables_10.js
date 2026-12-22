@@ -11,7 +11,7 @@ var searchData=
   ['removeendpointbeforecreate_8',['removeEndpointBeforeCreate',['../structSC_1_1NamedPipeServerOptions_1_1Posix.html#a4d94e743fb2795d3ce339d600017506b',1,'SC::NamedPipeServerOptions::Posix']]],
   ['removeendpointonclose_9',['removeEndpointOnClose',['../structSC_1_1NamedPipeServerOptions_1_1Posix.html#a8f40191d58d5947afc2b8d62c801824a',1,'SC::NamedPipeServerOptions::Posix']]],
   ['reparsetag_10',['reparseTag',['../structSC_1_1FileDescriptorStat.html#a1171dd2f54acc97a82e081baeb4a24b1',1,'SC::FileDescriptorStat::reparseTag'],['../structSC_1_1FileSystemStat.html#a03a6c51c1dfed06a1b37fb5e03c2073f',1,'SC::FileSystemStat::reparseTag']]],
-  ['report_11',['report',['../structSC_1_1TestCase.html#a6f53482f7e87d865194968e21e53a05e',1,'SC::TestCase']]],
+  ['report_11',['report',['../structSC_1_1TestCase.html#a6f53482f7e87d865194968e21e53a05e',1,'SC::TestCase::report'],['../structSC_1_1TlsProvisionOptions.html#a22363a2cc5d3048479b86ba1430c64f6',1,'SC::TlsProvisionOptions::report']]],
   ['requestcount_12',['requestCount',['../structSC_1_1HttpConnection.html#a9c4058fdc2478077be966564bf1c6325',1,'SC::HttpConnection']]],
   ['requestheaders_13',['requestHeaders',['../structSC_1_1HttpClientSessionMemory.html#a53f41471ade0ad1fa3842ac3adb0978f',1,'SC::HttpClientSessionMemory']]],
   ['requesttimeoutms_14',['requestTimeoutMs',['../structSC_1_1HttpClientRequestTimeoutOptions.html#ae6d54eb0974a298ea04b8904e788fc3a',1,'SC::HttpClientRequestTimeoutOptions']]],

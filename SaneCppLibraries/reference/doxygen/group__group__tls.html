@@ -159,6 +159,17 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSC_1_1TlsServerIdentity.html">SC::TlsServerIdentity</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One borrowed identity from application configuration.  <a href="structSC_1_1TlsServerIdentity.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSC_1_1TlsProvisionReport.html">SC::TlsProvisionReport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Caller-owned outcome, independent of credentials and their lifetime.  <a href="structSC_1_1TlsProvisionReport.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSC_1_1TlsProvisionBinding.html">SC::TlsProvisionBinding</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Windows reuse authorization from a locked, completed application journal.  <a href="structSC_1_1TlsProvisionBinding.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSC_1_1TlsProvisionOptions.html">SC::TlsProvisionOptions</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSC_1_1TlsServerCredentials.html">SC::TlsServerCredentials</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address-stable borrowed server configuration.  <a href="structSC_1_1TlsServerCredentials.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structSC_1_1TlsServerOptions.html">SC::TlsServerOptions</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server handshake options.  <a href="structSC_1_1TlsServerOptions.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -269,6 +280,58 @@ Enumerations</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:ga3223f45bfe520ac28ecaf2a955a2e3a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Windows persisted-key scope. The initial borrowed-identity path supports CurrentUser only.  <a href="#ga3223f45bfe520ac28ecaf2a955a2e3a9">More...</a><br /></td></tr>
 <tr class="separator:ga3223f45bfe520ac28ecaf2a955a2e3a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6d7a87d46f27983f087f4d97cd9fa713" id="r_ga6d7a87d46f27983f087f4d97cd9fa713"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga6d7a87d46f27983f087f4d97cd9fa713">SC::TlsPersistence</a> : uint8_t { <br />
+&#160;&#160;<b>MemoryOnly</b>
+, <br />
+&#160;&#160;<b>ExistingOnly</b>
+, <br />
+&#160;&#160;<b>AllowIfRequired</b>
+<br />
+ }</td></tr>
+<tr class="memdesc:ga6d7a87d46f27983f087f4d97cd9fa713"><td class="mdescLeft">&#160;</td><td class="mdescRight">Only named policies permit Windows key lookup. No policy authorizes deletion.  <a href="#ga6d7a87d46f27983f087f4d97cd9fa713">More...</a><br /></td></tr>
+<tr class="separator:ga6d7a87d46f27983f087f4d97cd9fa713"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga0ef9a870ae5a13695e40ddedc9edc509" id="r_ga0ef9a870ae5a13695e40ddedc9edc509"><td class="memItemLeft" align="right" valign="top"><a id="ga0ef9a870ae5a13695e40ddedc9edc509" name="ga0ef9a870ae5a13695e40ddedc9edc509"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><b>TlsProvisionPhase</b> : uint8_t { <br />
+&#160;&#160;<b>Input</b>
+, <br />
+&#160;&#160;<b>ValidatePair</b>
+, <br />
+&#160;&#160;<b>Lookup</b>
+, <br />
+&#160;&#160;<b>VerifyExisting</b>
+, <br />
+&#160;&#160;<b>Ready</b>
+, <br />
+&#160;&#160;<b>Reconcile</b>
+, <br />
+&#160;&#160;<b>RecordIntent</b>
+, <br />
+&#160;&#160;<b>Create</b>
+, <br />
+&#160;&#160;<b>Restrict</b>
+, <br />
+&#160;&#160;<b>Import</b>
+, <br />
+&#160;&#160;<b>Finalize</b>
+, <br />
+&#160;&#160;<b>VerifyCreated</b>
+, <br />
+&#160;&#160;<b>RecordCompletion</b>
+<br />
+ }</td></tr>
+<tr class="separator:ga0ef9a870ae5a13695e40ddedc9edc509"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae5d9527d59c1a55949ee6ddd1e091a25" id="r_gae5d9527d59c1a55949ee6ddd1e091a25"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gae5d9527d59c1a55949ee6ddd1e091a25">SC::TlsProvisionDisposition</a> : uint8_t { <br />
+&#160;&#160;<b>NoWrite</b>
+, <br />
+&#160;&#160;<b>VerifiedReuse</b>
+, <br />
+&#160;&#160;<a class="el" href="#ggae5d9527d59c1a55949ee6ddd1e091a25a079e0e7f1ea83d3768e612608f2de8ba">TlsProvisionDisposition::PossiblePersistence</a>
+, <br />
+&#160;&#160;<b>CreatedUnverified</b>
+, <br />
+&#160;&#160;<b>VerifiedCreation</b>
+<br />
+ }</td></tr>
+<tr class="separator:gae5d9527d59c1a55949ee6ddd1e091a25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
@@ -351,6 +414,60 @@ Enumerations</h2></td></tr>
 <p><code>#include &lt;Tls.h&gt;</code></p>
 
 <p>TLS connection state visible to callers. </p>
+
+</div>
+</div>
+<a id="ga6d7a87d46f27983f087f4d97cd9fa713" name="ga6d7a87d46f27983f087f4d97cd9fa713"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6d7a87d46f27983f087f4d97cd9fa713">&#9670;&#160;</a></span>TlsPersistence</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga6d7a87d46f27983f087f4d97cd9fa713">SC::TlsPersistence</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;Tls.h&gt;</code></p>
+
+<p>Only named policies permit Windows key lookup. No policy authorizes deletion. </p>
+
+</div>
+</div>
+<a id="gae5d9527d59c1a55949ee6ddd1e091a25" name="gae5d9527d59c1a55949ee6ddd1e091a25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae5d9527d59c1a55949ee6ddd1e091a25">&#9670;&#160;</a></span>TlsProvisionDisposition</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gae5d9527d59c1a55949ee6ddd1e091a25">SC::TlsProvisionDisposition</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code>#include &lt;Tls.h&gt;</code></p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggae5d9527d59c1a55949ee6ddd1e091a25a079e0e7f1ea83d3768e612608f2de8ba" name="ggae5d9527d59c1a55949ee6ddd1e091a25a079e0e7f1ea83d3768e612608f2de8ba"></a>PossiblePersistence&#160;</td><td class="fielddoc"><p>Creation outcomes are reserved for providers supporting explicit import. </p>
+</td></tr>
+</table>
 
 </div>
 </div>
