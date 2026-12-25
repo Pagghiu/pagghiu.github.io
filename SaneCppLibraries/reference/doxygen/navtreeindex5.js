@@ -1,5 +1,17 @@
 var NAVTREEINDEX5 =
 {
+"structSC_1_1AsyncLoopWakeUp.html#a8c5574bae42f75cd0be00ab2b12e7e1e":[24,0,0,34,4],
+"structSC_1_1AsyncLoopWakeUp.html#a8c5574bae42f75cd0be00ab2b12e7e1e":[25,0,0,34,4],
+"structSC_1_1AsyncLoopWakeUp.html#a9aa7597d6dbce5c62b52bf1388c9e842":[24,0,0,34,3],
+"structSC_1_1AsyncLoopWakeUp.html#a9aa7597d6dbce5c62b52bf1388c9e842":[25,0,0,34,3],
+"structSC_1_1AsyncLoopWakeUp.html#ad1bf155ef75dda2b6aaac8eb99d94f07":[24,0,0,34,5],
+"structSC_1_1AsyncLoopWakeUp.html#ad1bf155ef75dda2b6aaac8eb99d94f07":[25,0,0,34,5],
+"structSC_1_1AsyncLoopWakeUp.html#ad429cc83ecfb1b9aca8cbbf686511fa6":[24,0,0,34,1],
+"structSC_1_1AsyncLoopWakeUp.html#ad429cc83ecfb1b9aca8cbbf686511fa6":[25,0,0,34,1],
+"structSC_1_1AsyncLoopWakeUpOptions.html":[24,0,0,35],
+"structSC_1_1AsyncLoopWakeUpOptions.html":[25,0,0,35],
+"structSC_1_1AsyncLoopWakeUpOptions.html#aa06c0afdcd21289075190f02086da7aa":[24,0,0,35,0],
+"structSC_1_1AsyncLoopWakeUpOptions.html#aa06c0afdcd21289075190f02086da7aa":[25,0,0,35,0],
 "structSC_1_1AsyncLoopWakeUp_1_1CompletionData.html":[24,0,0,34,0],
 "structSC_1_1AsyncLoopWakeUp_1_1CompletionData.html":[25,0,0,34,0],
 "structSC_1_1AsyncLoopWakeUp_1_1CompletionData.html#aec87fe8eaa7579eaf892e8eeb4e2d78c":[24,0,0,34,0,0],
@@ -237,17 +249,5 @@ var NAVTREEINDEX5 =
 "structSC_1_1AsyncSocketAccept.html":[24,0,0,50],
 "structSC_1_1AsyncSocketAccept.html":[25,0,0,50],
 "structSC_1_1AsyncSocketAccept.html#a1f62e593a1a20cf094396f9d307fcdb2":[24,0,0,50,0],
-"structSC_1_1AsyncSocketAccept.html#a1f62e593a1a20cf094396f9d307fcdb2":[25,0,0,50,0],
-"structSC_1_1AsyncSocketConnect.html":[24,0,0,51],
-"structSC_1_1AsyncSocketConnect.html":[25,0,0,51],
-"structSC_1_1AsyncSocketConnect.html#a2d427d0658bdfe2739cff3abff6c457e":[24,0,0,51,0],
-"structSC_1_1AsyncSocketConnect.html#a2d427d0658bdfe2739cff3abff6c457e":[25,0,0,51,0],
-"structSC_1_1AsyncSocketConnect.html#a6db77d1b4ee50004b61bde88f18ba702":[24,0,0,51,2],
-"structSC_1_1AsyncSocketConnect.html#a6db77d1b4ee50004b61bde88f18ba702":[25,0,0,51,2],
-"structSC_1_1AsyncSocketConnect.html#a73b5087bde4a469be819989df6ec09f1":[24,0,0,51,1],
-"structSC_1_1AsyncSocketConnect.html#a73b5087bde4a469be819989df6ec09f1":[25,0,0,51,1],
-"structSC_1_1AsyncSocketReceive.html":[24,0,0,52],
-"structSC_1_1AsyncSocketReceive.html":[25,0,0,52],
-"structSC_1_1AsyncSocketReceive.html#a2d427d0658bdfe2739cff3abff6c457e":[24,0,0,52,3],
-"structSC_1_1AsyncSocketReceive.html#a2d427d0658bdfe2739cff3abff6c457e":[25,0,0,52,3]
+"structSC_1_1AsyncSocketAccept.html#a1f62e593a1a20cf094396f9d307fcdb2":[25,0,0,50,0]
 };

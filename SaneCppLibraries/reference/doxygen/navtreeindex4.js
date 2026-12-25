@@ -1,5 +1,17 @@
 var NAVTREEINDEX4 =
 {
+"structSC_1_1AsyncEventLoop.html#a140955a0922bc27bcdee15e4d4fdf03a":[24,0,0,10,32],
+"structSC_1_1AsyncEventLoop.html#a140955a0922bc27bcdee15e4d4fdf03a":[25,0,0,10,32],
+"structSC_1_1AsyncEventLoop.html#a1bc6365abc9c05fdbeec9c7f4519c319":[24,0,0,10,26],
+"structSC_1_1AsyncEventLoop.html#a1bc6365abc9c05fdbeec9c7f4519c319":[25,0,0,10,26],
+"structSC_1_1AsyncEventLoop.html#a23d0873dcce2d64682cce1a19a7fb1d0":[24,0,0,10,31],
+"structSC_1_1AsyncEventLoop.html#a23d0873dcce2d64682cce1a19a7fb1d0":[25,0,0,10,31],
+"structSC_1_1AsyncEventLoop.html#a5f4991e61033062316d3dfd1911f3761":[24,0,0,10,4],
+"structSC_1_1AsyncEventLoop.html#a5f4991e61033062316d3dfd1911f3761":[25,0,0,10,4],
+"structSC_1_1AsyncEventLoop.html#a651913f70f2404f6e93bcb980cf67256":[24,0,0,10,3],
+"structSC_1_1AsyncEventLoop.html#a651913f70f2404f6e93bcb980cf67256":[25,0,0,10,3],
+"structSC_1_1AsyncEventLoop.html#a6549a068bb5305b1e44216c20b97f509":[24,0,0,10,6],
+"structSC_1_1AsyncEventLoop.html#a6549a068bb5305b1e44216c20b97f509":[25,0,0,10,6],
 "structSC_1_1AsyncEventLoop.html#a69cbec781d3133478a28cda8df403bd5":[24,0,0,10,7],
 "structSC_1_1AsyncEventLoop.html#a69cbec781d3133478a28cda8df403bd5":[25,0,0,10,7],
 "structSC_1_1AsyncEventLoop.html#a733a7cf59c63c681ee21fc32e8e4625d":[24,0,0,10,19],
@@ -237,17 +249,5 @@ var NAVTREEINDEX4 =
 "structSC_1_1AsyncLoopWakeUp.html":[24,0,0,34],
 "structSC_1_1AsyncLoopWakeUp.html":[25,0,0,34],
 "structSC_1_1AsyncLoopWakeUp.html#a39e92a08c9a6feff8250691c33bc421d":[24,0,0,34,2],
-"structSC_1_1AsyncLoopWakeUp.html#a39e92a08c9a6feff8250691c33bc421d":[25,0,0,34,2],
-"structSC_1_1AsyncLoopWakeUp.html#a8c5574bae42f75cd0be00ab2b12e7e1e":[24,0,0,34,4],
-"structSC_1_1AsyncLoopWakeUp.html#a8c5574bae42f75cd0be00ab2b12e7e1e":[25,0,0,34,4],
-"structSC_1_1AsyncLoopWakeUp.html#a9aa7597d6dbce5c62b52bf1388c9e842":[24,0,0,34,3],
-"structSC_1_1AsyncLoopWakeUp.html#a9aa7597d6dbce5c62b52bf1388c9e842":[25,0,0,34,3],
-"structSC_1_1AsyncLoopWakeUp.html#ad1bf155ef75dda2b6aaac8eb99d94f07":[24,0,0,34,5],
-"structSC_1_1AsyncLoopWakeUp.html#ad1bf155ef75dda2b6aaac8eb99d94f07":[25,0,0,34,5],
-"structSC_1_1AsyncLoopWakeUp.html#ad429cc83ecfb1b9aca8cbbf686511fa6":[24,0,0,34,1],
-"structSC_1_1AsyncLoopWakeUp.html#ad429cc83ecfb1b9aca8cbbf686511fa6":[25,0,0,34,1],
-"structSC_1_1AsyncLoopWakeUpOptions.html":[24,0,0,35],
-"structSC_1_1AsyncLoopWakeUpOptions.html":[25,0,0,35],
-"structSC_1_1AsyncLoopWakeUpOptions.html#aa06c0afdcd21289075190f02086da7aa":[24,0,0,35,0],
-"structSC_1_1AsyncLoopWakeUpOptions.html#aa06c0afdcd21289075190f02086da7aa":[25,0,0,35,0]
+"structSC_1_1AsyncLoopWakeUp.html#a39e92a08c9a6feff8250691c33bc421d":[25,0,0,34,2]
 };

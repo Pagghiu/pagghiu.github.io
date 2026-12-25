@@ -129,100 +129,100 @@ $(function(){initNavTree('library_tls.html',''); initResizable(true); });
 <div class="toc"><h3>Table of Contents</h3>
 <ul>
   <li class="level1">
-    <a href="#autotoc_md456">How it works</a>
+    <a href="#autotoc_md467">How it works</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md457">Connect a verified client</a>
+    <a href="#autotoc_md468">Connect a verified client</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md458">Accept a TLS client</a>
+    <a href="#autotoc_md469">Accept a TLS client</a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md459">Prepare the same PEM files</a>
+        <a href="#autotoc_md470">Prepare the same PEM files</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md460">Optional application startup enrollment</a>
+        <a href="#autotoc_md471">Optional application startup enrollment</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md461">Check a Windows enrollment record</a>
+        <a href="#autotoc_md472">Check a Windows enrollment record</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md462">Use a backend-specific identity</a>
+        <a href="#autotoc_md473">Use a backend-specific identity</a>
       </li>
     </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md463">Finish an exchange and close</a>
+    <a href="#autotoc_md474">Finish an exchange and close</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md464">Choose the right layer</a>
+    <a href="#autotoc_md475">Choose the right layer</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md465">Platform support and provider selection</a>
+    <a href="#autotoc_md476">Platform support and provider selection</a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md466">Native TLS 1.3 on macOS</a>
+        <a href="#autotoc_md477">Native TLS 1.3 on macOS</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md467">Requiring TLS 1.3 on Windows</a>
+        <a href="#autotoc_md478">Requiring TLS 1.3 on Windows</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md468">Windows with OpenSSL 3</a>
+        <a href="#autotoc_md479">Windows with OpenSSL 3</a>
       </li>
     </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md469">Certificate trust</a>
+    <a href="#autotoc_md480">Certificate trust</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md470">Server identity and storage details</a>
+    <a href="#autotoc_md481">Server identity and storage details</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md471">Provider-specific policy</a>
+    <a href="#autotoc_md482">Provider-specific policy</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md472">Drive the byte pump directly</a>
+    <a href="#autotoc_md483">Drive the byte pump directly</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md473">Inspect errors</a>
+    <a href="#autotoc_md484">Inspect errors</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md474">Not implemented</a>
+    <a href="#autotoc_md485">Not implemented</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md475">Dependencies</a>
+    <a href="#autotoc_md486">Dependencies</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md476">Design and maintenance details</a>
+    <a href="#autotoc_md487">Design and maintenance details</a>
   </li>
   <li class="level1">
-    <a href="#autotoc_md477">API reference</a>
+    <a href="#autotoc_md488">API reference</a>
     <ul>
       <li class="level2">
-        <a href="#autotoc_md478">TlsBackend</a>
+        <a href="#autotoc_md489">TlsBackend</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md479">TlsConnection</a>
+        <a href="#autotoc_md490">TlsConnection</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md480">TlsConnectionStorage</a>
+        <a href="#autotoc_md491">TlsConnectionStorage</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md481">TlsAsyncHandshakePump</a>
+        <a href="#autotoc_md492">TlsAsyncHandshakePump</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md482">TlsAsyncEncryptStream</a>
+        <a href="#autotoc_md493">TlsAsyncEncryptStream</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md483">TlsAsyncDecryptStream</a>
+        <a href="#autotoc_md494">TlsAsyncDecryptStream</a>
       </li>
       <li class="level2">
-        <a href="#autotoc_md484">TlsAsyncTransport</a>
+        <a href="#autotoc_md495">TlsAsyncTransport</a>
       </li>
     </ul>
   </li>
   <li class="level1">
-    <a href="#autotoc_md485">Statistics</a>
+    <a href="#autotoc_md496">Statistics</a>
   </li>
 </ul>
 </div>
@@ -230,7 +230,7 @@ $(function(){initNavTree('library_tls.html',''); initResizable(true); });
 <p><code>Tls</code> adds encryption and peer authentication to a byte-stream connection. Use it when you are building a protocol on top of TCP or already have SC asynchronous streams and want to exchange protected application data. For HTTP/1.1 clients and servers, start with <a class="el" href="library_https.html">Https</a>, which connects Tls to the HTTP message API.</p>
 <p>For example, a custom client can connect a socket, wrap its streams in TLS, verify the server's certificate, and then read and write its own protocol bytes. Your application still decides how messages are framed and when the connection should finish. Tls handles the handshake and TLS records.</p>
 <p>The API is 🟥 <b>Draft</b>. Windows and macOS use OS TLS APIs; Linux uses an installed runtime provider. No provider headers or TLS link flags are required by consumers. Platform capabilities and limits appear later.</p>
-<h1><a class="anchor" id="autotoc_md456"></a>
+<h1><a class="anchor" id="autotoc_md467"></a>
 How it works</h1>
 <p>TLS sits between your application protocol and the network:</p>
 <div class="fragment"><div class="line">Application writes plaintext -&gt; Tls encrypts -&gt; socket sends ciphertext</div>
@@ -248,7 +248,7 @@ How it works</h1>
 <td class="markdownTableBodyNone"><code>TlsConnection</code>   </td><td class="markdownTableBodyNone">The lower-level TLS engine, for applications that want to feed and drain bytes themselves   </td></tr>
 </table>
 <p>Start with <code>TlsAsyncTransport</code> when using SC AsyncStreams. It contains its own <code>TlsConnection</code>; you do not create a second connection for that path. You retain the backend, socket streams, buffer pool and request-queue storage. TLS providers may allocate internally, but SC does not secretly allocate connection or queue capacity for you.</p>
-<h1><a class="anchor" id="autotoc_md457"></a>
+<h1><a class="anchor" id="autotoc_md468"></a>
 Connect a verified client</h1>
 <p>First select a provider for the client role. These fragments belong in a function returning <code>Result</code>; <code>SC_TRY</code> propagates setup errors. <code>Auto</code> selects a usable provider for the current platform:</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structSC_1_1TlsBackendOptions.html">SC::TlsBackendOptions</a> backendOptions;</div>
@@ -288,9 +288,9 @@ Connect a verified client</h1>
 <p>The <code>serverName</code> is the identity you intend to authenticate, not merely the address used to reach the socket. The default client policy verifies it using system trust. Disabling automatic alerts on writable end allows your protocol to choose explicitly when the whole TLS session ends, including on native providers.</p>
 <p>After <code>onConnected</code>, <code>transport.readable()</code> supplies decrypted bytes and <code>transport.writable()</code> accepts plaintext. The encrypted streams and their socket remain owned by the caller.</p>
 <p>Queue exhaustion, missing providers and verification failures are errors. Setup methods return a <code>Result</code>; failures during asynchronous work reach <code>onError</code>. Tls does not grow hidden storage or weaken policy to continue.</p>
-<h1><a class="anchor" id="autotoc_md458"></a>
+<h1><a class="anchor" id="autotoc_md469"></a>
 Accept a TLS client</h1>
-<h2><a class="anchor" id="autotoc_md459"></a>
+<h2><a class="anchor" id="autotoc_md470"></a>
 Prepare the same PEM files</h2>
 <p>For a leaf-first certificate chain and an unencrypted RSA PKCS#8 private key, use the same configuration on every host:</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structSC_1_1TlsServerCredentials.html">SC::TlsServerCredentials</a> credentials;</div>
@@ -322,7 +322,7 @@ Prepare the same PEM files</h2>
 </table>
 <p>For a Windows OpenSSL 3 listener, set <code>provision.backend = SC::TlsBackendKind::OpenSSL3</code> and omit the name and persistence fields. No key store is involved.</p>
 <p>For Schannel the application must already own the matching non-exportable, signing-only RSA key (at least 2048 bits) in the CurrentUser Microsoft Software Key Storage Provider. <code>ExistingOnly</code> was tested with Schannel on Windows 11 ARM64, including reuse after a process restart and after server shutdown. The application controls enrollment, rotation and retirement. SC never creates or deletes the named key during TLS provisioning. For a separate, explicit import step see <a class="el" href="md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html">WindowsPemProvision</a>.</p>
-<h2><a class="anchor" id="autotoc_md460"></a>
+<h2><a class="anchor" id="autotoc_md471"></a>
 Optional application startup enrollment</h2>
 <p>Prefer the separate utility when the serving process should be read-only. To automate enrollment during application startup, build the TLS implementation and callers with <code>SC_TLS_ENABLE_MANAGED_PEM=1</code>. This does not change ordinary <code>provision()</code>. Use a dedicated account and the same <a class="el" href="md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html">profile, RSA-2048 and</a>journal requirements" as the utility.
 
@@ -364,7 +364,7 @@ macOS, provisioning borrows the buffers; the backend checks the pair at startup.
 Keep the buffers and credentials alive and unchanged through shutdown. Discard
 all option copies, including staged HTTPS options, before closing credentials.
 
-@subsection autotoc_md461 Check a Windows enrollment record
+@subsection autotoc_md472 Check a Windows enrollment record
 
 If your application journals enrollment, hold its cross-process lock and
 check the account, provider, policy and attempt ID against trusted configuration.
@@ -387,7 +387,7 @@ mismatched binding stops both named policies before lookup. A null pointer
 means direct reuse without this check, &lt;strong&gt;not&lt;/strong&gt; a missing record. Linux and
 macOS do not look up named keys. SC does not store or lock the journal.
 
-@subsection autotoc_md462 Use a backend-specific identity
+@subsection autotoc_md473 Use a backend-specific identity
 
 Alternatively, choose a raw identity for the selected backend:
 
@@ -425,7 +425,7 @@ Alternatively, choose a raw identity for the selected backend:
 <div class="line">SC_TRY(transport.startServer(options));</div>
 </div><!-- fragment --><p>A server uses the same stream adapter, but calls <code>startServer()</code> on an accepted socket's streams. Install <code>transport.onConnected</code> and <code>transport.onError</code> before starting it, just as for the client. Start application reads and writes only after the handshake callback. Tls does not listen for or accept sockets itself.</p>
 <p>The identity variables above stand for caller-owned data loaded before setup. Keep that data and the adapter's backend, queues and streams alive through cleanup. For a complete application showing identity loading and an accept loop, see the <code>BasicHttpsServer</code> example linked from <a class="el" href="library_https.html">Https</a>.</p>
-<h1><a class="anchor" id="autotoc_md463"></a>
+<h1><a class="anchor" id="autotoc_md474"></a>
 Finish an exchange and close</h1>
 <p>Choose whether the protocol needs to keep reading after its final write:</p>
 <table class="markdownTable">
@@ -457,7 +457,7 @@ Finish an exchange and close</h1>
 <li>Provider APIs may allocate internally; SC-owned connection and queue state remains fixed or caller-provided.</li>
 </ul>
 <p>With ordinary writable-end alerts disabled, <code>restartWritable()</code> reopens an application message boundary without closing TLS. <code>shutdownWritable()</code> instead ends only writes on a capable provider; unsupported half-close is rejected without closing either direction. Both shutdown operations finish accepted writes and complete once encrypted output drains. Neither reopens application writes after shutdown begins; repeated shutdown is rejected. HTTPS uses session close only when the HTTP connection will not be reused. See <code>Architecture/Tls/tls-0016-distinguish-session-close-from-write-half-close.md</code> for the shutdown decision.</p>
-<h1><a class="anchor" id="autotoc_md464"></a>
+<h1><a class="anchor" id="autotoc_md475"></a>
 Choose the right layer</h1>
 <p>Use <code>Tls</code> when you already have encrypted <code>AsyncReadableStream</code> and <code>AsyncWritableStream</code> instances and need plaintext streams. It owns the handshake, certificate policy, records, and <code>close_notify</code>; it does not create sockets, resolve DNS, or understand HTTP.</p>
 <table class="markdownTable">
@@ -472,7 +472,7 @@ Choose the right layer</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Native high-level HTTP, proxies, redirects, or HTTP/2   </td><td class="markdownTableBodyNone"><a class="el" href="library_http_client.html">HttpClient</a>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md465"></a>
+<h1><a class="anchor" id="autotoc_md476"></a>
 Platform support and provider selection</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -506,7 +506,7 @@ Platform support and provider selection</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">TLS 1.3   </td><td class="markdownTableBodyNone">Explicit minimum   </td><td class="markdownTableBodyNone">No   </td><td class="markdownTableBodyNone">Yes   </td><td class="markdownTableBodyNone">Yes   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md466"></a>
+<h2><a class="anchor" id="autotoc_md477"></a>
 Native TLS 1.3 on macOS</h2>
 <p>Use <code>SaneCppTls.h</code> with Apple Clang blocks enabled (<code>-fblocks</code>). No Objective-C++ file is needed. Network.framework opens its own TCP connection. If you already own the socket, keep using the byte pump; choosing NetworkFramework in <code>TlsBackend</code> does not convert it into a socket adapter.</p>
 <p>With an initialized event loop and buffer pool, keep this state in your session:</p>
@@ -535,7 +535,7 @@ Native TLS 1.3 on macOS</h2>
 <div class="ttc" id="astructSC_1_1TlsServerOptions_html_a13519908e869d26ec62f116c8cab9fe0"><div class="ttname"><a href="structSC_1_1TlsServerOptions.html#a13519908e869d26ec62f116c8cab9fe0">SC::TlsServerOptions::minimumVersion</a></div><div class="ttdeci">TlsVersion minimumVersion</div><div class="ttdoc">Inclusive range. Unknown maximum uses the minimum on Schannel, otherwise the provider ceiling.</div><div class="ttdef"><b>Definition</b> Tls.h:339</div></div>
 </div><!-- fragment --><p>Set <code>onAccepted</code> before start to install per-channel callbacks before TLS readiness. Binding defaults to IPv4 loopback; pass a numeric address as the fourth argument to change it. Excess peers are closed when all slots are busy. For HTTP/1.1 use <a class="el" href="library_https.html">Https</a> instead of installing callbacks yourself.</p>
 <p><b>Lifetime:</b> use one event-loop thread. Cancel the listener and active channels, drive the loop until callbacks return and <code>canClose()</code> is true, then <code>close()</code> each channel and the listener. Closing a channel makes its slot reusable. For final teardown call <code>shutdown()</code> on the listener before the channels, then close the identity and runtime. Cancellation is not a write-half-close. Do not destroy or relocate storage inside callbacks.</p>
-<h2><a class="anchor" id="autotoc_md467"></a>
+<h2><a class="anchor" id="autotoc_md478"></a>
 Requiring TLS 1.3 on Windows</h2>
 <p>Windows defaults to TLS 1.2. To require TLS 1.3, set the connection minimum. Set the same minimum during backend selection if you want initialization to fail early on unsupported systems.</p>
 <div class="fragment"><div class="line"><a class="code hl_struct" href="structSC_1_1TlsBackendOptions.html">SC::TlsBackendOptions</a> selection;</div>
@@ -564,7 +564,7 @@ Requiring TLS 1.3 on Windows</h2>
 <p><code>Auto</code> tries providers in platform preference order. If every eligible runtime provider fails to load, <code>init()</code> returns the preferred provider's concrete loading or capability error. It returns the generic <code>no usable TLS backend</code> error only when no compiled provider can satisfy the requested role and minimum protocol version.</p>
 <p>For a server, set <code>requireClient = false</code> and <code>requireServer = true</code>. <code>Auto</code> selects Schannel on Windows, Secure Transport on macOS, and GnuTLS with an OpenSSL 3 fallback on Linux. An explicit <code>TlsBackendKind</code> is useful for tests or deployments that require a specific provider.</p>
 <p><code>backend.getCapabilities()</code> reports what the selected SC adapter implements. It does not merely repeat theoretical provider features.</p>
-<h2><a class="anchor" id="autotoc_md468"></a>
+<h2><a class="anchor" id="autotoc_md479"></a>
 Windows with OpenSSL 3</h2>
 <p>Set <code>selection.backend = SC::TlsBackendKind::OpenSSL3</code> for a memory-only PEM server or an OpenSSL client. Deploy a matching pair beside the <b>executable</b>:</p>
 <table class="markdownTable">
@@ -576,21 +576,21 @@ Windows with OpenSSL 3</h2>
 <td class="markdownTableBodyNone">x64   </td><td class="markdownTableBodyNone"><code>libssl-3-x64.dll</code>   </td><td class="markdownTableBodyNone"><code>libcrypto-3-x64.dll</code>   </td></tr>
 </table>
 <p>Use a trusted application directory and keep both DLLs updated together. Do not rename them or mix distributions in the process. SC does not search PATH for the pair. Missing DLLs fail initialization; <code>Auto</code> never switches to OpenSSL on Windows.</p>
-<h1><a class="anchor" id="autotoc_md469"></a>
+<h1><a class="anchor" id="autotoc_md480"></a>
 Certificate trust</h1>
 <p>With no custom CA configured, native backends use system trust. OpenSSL uses its own default verification paths; supply <code>caCertificates</code> instead of assuming Windows roots are available. Verification is enabled by <code>Default</code> and <code>VerifyPeer</code>. <code>InsecureNoVerify</code> must be selected explicitly and should be limited to controlled testing.</p>
 <p>To replace system roots with a caller-provided PEM bundle:</p>
 <div class="fragment"><div class="line">options.verifyMode     = SC::TlsVerifyMode::VerifyPeer;</div>
 <div class="line">options.caCertificates = caCertificatePem;</div>
 </div><!-- fragment --><p>Custom PEM roots work with Secure Transport, GnuTLS, and OpenSSL 3. GnuTLS and OpenSSL also accept a CA file path. Secure Transport accepts certificate-only PEM bundles and retains native hostname, expiry, and certificate-policy checks even for custom roots. Supplying a root does not waive those checks. Schannel currently supports system trust only. Its Windows chain engine can retrieve a missing intermediate through AIA, so an incomplete server-supplied chain may still verify when the issuer is trusted and network policy permits retrieval. Self-signed and untrusted-root chains are rejected.</p>
-<h1><a class="anchor" id="autotoc_md470"></a>
+<h1><a class="anchor" id="autotoc_md481"></a>
 Server identity and storage details</h1>
 <p>This basic path works on Windows, macOS, and Linux. Schannel and Secure Transport default to TLS 1.2 with one identity. GnuTLS and OpenSSL 3 additionally support ALPN and mutual TLS. OpenSSL supports selecting different certificates by SNI; the current GnuTLS adapter accepts only the default server identity.</p>
 <p>For Windows, provision the certificate and matching RSA signing key before starting the application. The key must be accessible without UI in the current user's loaded profile and have at least 2048 bits. Supply a null-terminated UTF-16 key name of at most 255 code units, a DER leaf of at most 16 KiB and up to four DER intermediates of at most 16 KiB each. Do not also supply PEM or PKCS#12 identity fields to Schannel.</p>
 <p>SC checks the public-key match, opens credentials silently and keeps native references through teardown. The caller owns key persistence and permissions, keeps the key available while servers/connections use it, and rotates to a new key name before retiring the old one. SC does not change ACLs, install certificates globally or delete borrowed keys. See <code>Architecture/Tls/tls-0015-borrow-caller-provisioned-schannel-keys.md</code> for the ownership decision.</p>
 <p>The certificate, key, CA, ALPN, and SNI buffers are borrowed and must remain valid until all connections using them have closed.</p>
 <p><code>TlsConnection</code> reserves fixed provider storage inside the object: approximately 81 KiB on Windows and 33 KiB on macOS and Linux. This is deliberate caller-owned capacity, not a hidden allocation. Account for one connection object per concurrent TLS session, plus any queue and data buffers selected by the application.</p>
-<h1><a class="anchor" id="autotoc_md471"></a>
+<h1><a class="anchor" id="autotoc_md482"></a>
 Provider-specific policy</h1>
 <p>GnuTLS and OpenSSL 3 accept TLS 1.2/1.3 bounds, ALPN, custom roots, and client identities. For example:</p>
 <div class="fragment"><div class="line">SC::StringSpan protocols[] = {<span class="stringliteral">&quot;my-protocol&quot;</span>};</div>
@@ -603,12 +603,12 @@ Provider-specific policy</h1>
 <div class="line">options.certificate.pemCertificateChain = clientCertificatePem;</div>
 <div class="line">options.certificate.pemPrivateKey       = clientPrivateKeyPem;</div>
 </div><!-- fragment --><p>Unsupported options fail during setup. They are never silently ignored. <code>TlsBackendInfo</code> reports available negotiated metadata such as backend, protocol version, cipher, and ALPN result. Provider-dependent string fields may be empty; the native Schannel and Secure Transport adapters currently omit the cipher name.</p>
-<h1><a class="anchor" id="autotoc_md472"></a>
+<h1><a class="anchor" id="autotoc_md483"></a>
 Drive the byte pump directly</h1>
 <p>Use <code>TlsConnection</code> directly only when your transport does not use the AsyncStreams adapter. Initialize it with a backend, then call <code>startClient()</code> or <code>startServer()</code> with the relevant options. These start a state machine, not a blocking network exchange.</p>
 <p>Feed network bytes to <code>consumeEncrypted()</code> and send bytes obtained from <code>produceEncrypted()</code>. Once the connection is established, feed application bytes to <code>consumePlaintext()</code> and deliver bytes from <code>producePlaintext()</code> to your protocol. Honor every consumed/produced count and retain unconsumed input; a call need not process the entire buffer. Keep pumping generated output during the handshake and shutdown as well as during application traffic.</p>
 <p>This API performs no socket I/O. Your transport supplies scheduling, backpressure and storage. Most SC applications can leave that work to <code>TlsAsyncTransport</code>.</p>
-<h1><a class="anchor" id="autotoc_md473"></a>
+<h1><a class="anchor" id="autotoc_md484"></a>
 Inspect errors</h1>
 <p>Failures use the structured <code>Result</code> API. Test a TLS-owned error by identity, not by diagnostic text:</p>
 <div class="fragment"><div class="line">SC::Result result = connection.<a class="code hl_function" href="structSC_1_1TlsConnection.html#adfd58d29155e5cebbb863f94e0de62ac">init</a>(backend);</div>
@@ -624,7 +624,7 @@ Inspect errors</h1>
 <div class="line">    <span class="comment">// diagnostic contains the complete null-terminated message.</span></div>
 <div class="line">}</div>
 </div><!-- fragment --><p>Async, stream, and transport failures keep their original category. <code>formatTlsError</code> reports <code>ForeignCategory</code> for those errors; use the originating library's formatter. Formatting requires caller-provided storage and does not allocate.</p>
-<h1><a class="anchor" id="autotoc_md474"></a>
+<h1><a class="anchor" id="autotoc_md485"></a>
 Not implemented</h1>
 <ul>
 <li>Native TLS 1.3 on an existing macOS socket</li>
@@ -636,14 +636,14 @@ Not implemented</h1>
 <li>Uniform revocation controls, portable mTLS parity, DTLS, QUIC, or TLS early data</li>
 </ul>
 <p>For a public internet service, a mature TLS terminator remains appropriate when uniform hardening, certificate operations, rate limiting, or broader interoperability matters more than owning this bounded stream pipeline.</p>
-<h1><a class="anchor" id="autotoc_md475"></a>
+<h1><a class="anchor" id="autotoc_md486"></a>
 Dependencies</h1>
 <ul>
 <li>Dependencies: <a class="el" href="library_async.html">Async</a>, <a class="el" href="library_async_streams.html">AsyncStreams</a></li>
 <li>All dependencies: <a class="el" href="library_async.html">Async</a>, <a class="el" href="library_async_streams.html">AsyncStreams</a>, <a class="el" href="library_file.html">File</a>, <a class="el" href="library_file_system.html">FileSystem</a>, <a class="el" href="library_socket.html">Socket</a>, <a class="el" href="library_threading.html">Threading</a></li>
 </ul>
 <p><img src="Tls.svg" alt="Dependency Graph" style="pointer-events: none;" class="inline"/></p>
-<h1><a class="anchor" id="autotoc_md476"></a>
+<h1><a class="anchor" id="autotoc_md487"></a>
 Design and maintenance details</h1>
 <p>The following material is intentionally outside this getting-started guide:</p>
 <ul>
@@ -660,36 +660,36 @@ Design and maintenance details</h1>
 <li><code>Support/Scripts/CheckTlsHttpsRelease.sh</code> and <code>CheckTlsHttpsRelease.ps1</code> for named provider release gates</li>
 <li><code>Support/Scripts/CheckTlsProviderABI.sh</code> and related scripts for provider maintenance</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md477"></a>
+<h1><a class="anchor" id="autotoc_md488"></a>
 API reference</h1>
-<h2><a class="anchor" id="autotoc_md478"></a>
+<h2><a class="anchor" id="autotoc_md489"></a>
 TlsBackend</h2>
 <p>Runtime TLS backend owner.   </p>
 <p>A backend must outlive every <code>TlsConnection</code> initialized from it. <code>close()</code> rejects the operation while any such connection remains initialized; close or destroy all borrowing connections first.   </p>
-<h2><a class="anchor" id="autotoc_md479"></a>
+<h2><a class="anchor" id="autotoc_md490"></a>
 TlsConnection</h2>
 <p>Stateful TLS engine with backend-neutral encrypted/plaintext pump methods.   </p>
 <p>This object contains fixed provider storage: approximately 81 KiB on Windows and 33 KiB on macOS and Linux.   </p>
-<h2><a class="anchor" id="autotoc_md480"></a>
+<h2><a class="anchor" id="autotoc_md491"></a>
 TlsConnectionStorage</h2>
 <p>Fixed storage helper for driving a TlsConnection pump without dynamic allocation.   </p>
-<h2><a class="anchor" id="autotoc_md481"></a>
+<h2><a class="anchor" id="autotoc_md492"></a>
 TlsAsyncHandshakePump</h2>
 <p>Drives a TLS client or server handshake between encrypted async streams.   </p>
 <p>The pump attaches to an encrypted readable stream and writable stream. Incoming encrypted bytes are consumed by the wrapped <code>TlsConnection</code>; generated encrypted handshake bytes are written to the encrypted writable stream. Once the connection reaches <code>TlsConnectionState::Connected</code>, <code>onConnected</code> is invoked.   </p>
-<h2><a class="anchor" id="autotoc_md482"></a>
+<h2><a class="anchor" id="autotoc_md493"></a>
 TlsAsyncEncryptStream</h2>
 <p>AsyncStreams adapter that turns plaintext writes into encrypted TLS records.   </p>
 <p>The wrapped <code>TlsConnection</code> must already be initialized and handshaken. Callers can use this transform between an application plaintext producer and an encrypted transport writable stream.   </p>
-<h2><a class="anchor" id="autotoc_md483"></a>
+<h2><a class="anchor" id="autotoc_md494"></a>
 TlsAsyncDecryptStream</h2>
 <p>AsyncStreams adapter that turns encrypted TLS records into plaintext bytes.   </p>
 <p>The wrapped <code>TlsConnection</code> must already be initialized. Feeding encrypted handshake or record bytes through this stream advances the TLS pump and emits any available plaintext.   </p>
-<h2><a class="anchor" id="autotoc_md484"></a>
+<h2><a class="anchor" id="autotoc_md495"></a>
 TlsAsyncTransport</h2>
 <p>Async TLS transport exposing plaintext streams over encrypted async streams.   </p>
 <p>The transport drives the TLS handshake on the encrypted streams, then exposes <code>readable()</code> for decrypted incoming plaintext and <code>writable()</code> for outgoing plaintext that will be encrypted and written to the encrypted transport.   </p>
-<h1><a class="anchor" id="autotoc_md485"></a>
+<h1><a class="anchor" id="autotoc_md496"></a>
 Statistics</h1>
 <p>LOC counts exclude comments. Library counts files physically under <code>Libraries/Tls</code>. Single File counts <code>SaneCppTls.h</code>. Standalone counts <code>SaneCppTlsStandalone.h</code> and includes dependency payloads.</p>
 <table class="markdownTable">

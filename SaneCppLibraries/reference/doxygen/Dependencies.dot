@@ -21,6 +21,7 @@ digraph LibraryDependencies {
   Http;
   HttpClient;
   Https;
+  Json;
   Memory;
   Plugin;
   Process;
@@ -47,6 +48,7 @@ digraph LibraryDependencies {
     Foundation;
     Hashing;
     HttpClient;
+    Json;
     Memory;
     Reflection;
     Socket;

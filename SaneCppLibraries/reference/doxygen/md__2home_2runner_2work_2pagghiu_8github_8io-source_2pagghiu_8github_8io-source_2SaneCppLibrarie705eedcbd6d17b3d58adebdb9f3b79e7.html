@@ -126,7 +126,7 @@ $(function(){initNavTree('md__2home_2runner_2work_2pagghiu_8github_8io-source_2p
   <div class="headertitle"><div class="title">Basic HTTPS Server</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md498"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md509"></a></p>
 <p>A fixed-storage HTTP/1.1 server using OS TLS on Windows/macOS and a runtime-loaded provider on Linux. It returns exactly <code>Hello over HTTPS\n</code>, has four connection slots, and stops naturally after 30 seconds. <code>--seconds</code> accepts 1 through 3600. At that deadline it stops accepting work and cancels remaining connections before draining local teardown. It is not a production graceful-drain or certificate management service.</p>
 <p>The example uses <code>HttpsServer&lt;4&gt;::forVersion()</code> to select the exact TLS policy. The PEM command accepts the same inputs on all three platforms. The same request handler, readiness callback and stop/drain/close sequence run on all three systems. The server and four HTTP slots live in static storage.</p>
 <table class="markdownTable">
@@ -140,14 +140,14 @@ $(function(){initNavTree('md__2home_2runner_2work_2pagghiu_8github_8io-source_2p
 <td class="markdownTableBodyNone">Linux   </td><td class="markdownTableBodyNone">GnuTLS or OpenSSL 3, TLS 1.2 default or explicit TLS 1.3-only   </td><td class="markdownTableBodyNone">PEM certificate chain and unencrypted PEM private key   </td></tr>
 </table>
 <p>The example defaults to TLS 1.2 for a common native-platform baseline. Select <code>--tls-version 1.3</code> for an exact TLS 1.3-only policy on a supported provider. The explicit policy rejects TLS 1.2 clients. Windows uses Schannel message mode when the platform supports it. macOS uses the Network.framework listener for 1.3. The native Windows/macOS paths need no external TLS library, provider headers, <code>.mm</code> source or TLS link flags.</p>
-<h1><a class="anchor" id="autotoc_md499"></a>
+<h1><a class="anchor" id="autotoc_md510"></a>
 Build</h1>
 <p>Run from the repository root:</p>
 <div class="fragment"><div class="line">./SC.sh build configure BasicHttpsServer</div>
 <div class="line">./SC.sh build compile BasicHttpsServer Debug</div>
 <div class="line">./SC.sh build run BasicHttpsServer Debug -- --help</div>
 </div><!-- fragment --><p>Use <code>SC.bat</code> instead of <code>./SC.sh</code> on Windows. Replace <code>Debug</code> with <code>Release</code> to build and run that configuration. <code>build run</code> is not a replacement for compiling.</p>
-<h1><a class="anchor" id="autotoc_md500"></a>
+<h1><a class="anchor" id="autotoc_md511"></a>
 Same PEM files, same arguments</h1>
 <p>Use a leaf-first PEM chain and an unencrypted RSA PKCS#8 <code>PRIVATE KEY</code>. On Windows replace <code>./SC.sh</code> with <code>.\SC.bat</code>.</p>
 <div class="fragment"><div class="line">./SC.sh build run BasicHttpsServer Debug -- --certificate=certificate.pem --private-key=private-key.pem --identity-name=MyApplication.Server.v1 --existing-only</div>
@@ -163,7 +163,7 @@ Same PEM files, same arguments</h1>
 </table>
 <p>Neither flag creates a key. For first-time Windows setup, see the separate <a class="el" href="md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html">WindowsPemProvision</a> utility. It must run under the server account before startup. Windows needs a matching, non-exportable, signing-only CurrentUser Microsoft Software KSP RSA key of at least 2048 bits. The example checks the supplied private key against the leaf in memory, then checks the named key. A missing key or mismatched pair stops startup before the server listens. On Windows 11 ARM64, the same PEM files and <code>--existing-only</code> served six verified requests per run with four slots under both TLS 1.2 and TLS 1.3 in Debug and Release.</p>
 <p>Use a trusted name of 1-255 ASCII letters, digits, dots, underscores or hyphens, starting with a letter or digit. Do not combine these flags with <code>--key-name</code>. If you don't have the private key file on Windows, use the DER instructions below.</p>
-<h1><a class="anchor" id="autotoc_md501"></a>
+<h1><a class="anchor" id="autotoc_md512"></a>
 Linux</h1>
 <p>Provide your server's PEM chain and private key. At runtime the library tries <code>libgnutls.so.30</code>, then OpenSSL 3 (<code>libssl.so.3</code> and <code>libcrypto.so.3</code>). A minimal distribution may not install either: setup then reports an error. No provider is downloaded or built by this example.</p>
 <div class="fragment"><div class="line">./SC.sh build run BasicHttpsServer Debug -- \</div>
@@ -187,7 +187,7 @@ Linux</h1>
 <div class="line">  --certificate _Build/BasicHttpsServerDemo/certificate.pem \</div>
 <div class="line">  --private-key _Build/BasicHttpsServerDemo/key.pem --seconds 30</div>
 </div><!-- fragment --><p>Do not deploy this short-lived, self-signed test identity as a public service.</p>
-<h1><a class="anchor" id="autotoc_md502"></a>
+<h1><a class="anchor" id="autotoc_md513"></a>
 macOS</h1>
 <p>Use the same two files as Linux: a leaf-first certificate chain and an unencrypted RSA PKCS#8 key (<code>BEGIN PRIVATE KEY</code>, not <code>BEGIN RSA PRIVATE KEY</code>).</p>
 <div class="fragment"><div class="line">./SC.sh build run BasicHttpsServer Debug -- --tls-version=1.3 \</div>
@@ -209,7 +209,7 @@ macOS</h1>
 </div><!-- fragment --><p>The OpenSSL command is optional certificate packaging tooling, not a dependency of the running macOS server. To use Network.framework instead of Secure Transport, run this with the password environment variable set:</p>
 <div class="fragment"><div class="line">./SC.sh build run BasicHttpsServer Debug -- --identity identity.p12 --tls-version 1.3 --seconds 30</div>
 </div><!-- fragment --><p>The listener defaults to 127.0.0.1 with four concurrent slots. Supply a numeric address via <code>--interface</code> to change the binding. If native TLS is unavailable, it does not fall back to external TLS dylibs. It requires the memory-only import API and must not add the identity to a persistent keychain or request signing UI. Treat an unexpected prompt as a failure to investigate, not a request to grant blanket key access. Older native macOS configurations are outside this Draft.</p>
-<h1><a class="anchor" id="autotoc_md503"></a>
+<h1><a class="anchor" id="autotoc_md514"></a>
 Windows</h1>
 <p>Your operator/provisioner supplies <code>leaf.der</code>, optional <code>intermediate.der</code>, and the persisted CNG key's <b>KeyName</b>, not its UniqueName. The matching RSA signing key must already exist in the current user's loaded profile, use Microsoft Software Key Storage Provider, have at least 2048 bits, and be accessible without UI. SC does not provision, import, delete or change permissions on this key.</p>
 <div class="fragment"><div class="line">.\SC.bat build configure BasicHttpsServer</div>
@@ -239,18 +239,18 @@ Windows</h1>
 <div class="line">}</div>
 <div class="line">.\SC.bat build run BasicHttpsServer Debug -- --certificate &quot;$PWD\leaf.der&quot; --key-name $keyName --seconds 30</div>
 </div><!-- fragment --><p>The recipe uses the documented <a href="https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.x509certificates.rsacertificateextensions.getrsaprivatekey?view=netframework-4.8.1">RSA certificate accessor</a> and <a href="https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cngkey?view=netframework-4.8.1">CNG key properties</a>. Keep the certificate/key available until all borrowing servers have stopped. This is not permission to create, delete or replace an unrelated credential.</p>
-<h1><a class="anchor" id="autotoc_md504"></a>
+<h1><a class="anchor" id="autotoc_md515"></a>
 Verify And Stop</h1>
 <p>In a second terminal, an independent curl client with PEM CA support can verify a localhost test identity without installing a global root:</p>
 <div class="fragment"><div class="line">curl --noproxy &#39;*&#39; --cacert _Build/BasicHttpsServerDemo/certificate.pem https://localhost:8443/</div>
 </div><!-- fragment --><p>For an issued identity use its trusted root bundle instead. The URL hostname must match the certificate. Do not use <code>-k</code>/<code>--insecure</code> or disable revocation checks to hide a trust failure. Native clients may apply additional platform trust policies.</p>
 <p>To test from another machine, choose a specific reachable listening address with <code>--interface</code> and use curl's <code>--resolve localhost:8443:SERVER_ADDRESS</code> for the localhost fixture. This does not change DNS or trust stores. Choose a free <code>--port</code> when running multiple instances.</p>
 <p>The server exits naturally after <code>--seconds</code> and prints request/peer-error counts. Plain HTTP on the TLS port and rejected TLS peers may increment peer errors; a subsequent valid request should still work. No stdin or signal handler is needed. Keep test files private, retain them until the server exits, then remove only your own temporary files. The Windows persisted key remains the operator's property.</p>
-<h1><a class="anchor" id="autotoc_md505"></a>
+<h1><a class="anchor" id="autotoc_md516"></a>
 Verify the portable PEM pair</h1>
 <p>On Linux or macOS, run <code>python3 Support/Scripts/CheckPortablePem.py Debug</code>. On Linux, append <code>--backend gnutls</code> or <code>--backend openssl</code> to select a provider. On macOS the independent client requires Node.js. Repeat with <code>Release</code> for the optimized build. Add <code>--policy existing-only</code> or <code>--policy allow-persistence</code> to check the named CLI modes. The runner refuses named tests on Windows.</p>
 <p>For each TLS version the script first checks that the server rejects an unrelated private key before listening. It then replaces the key and starts the server again on the same port. Both platforms use the same public RSA test key and leaf-first chain. Only the server receives the intermediate. The independent client trusts just the fixture root and verifies <code>localhost</code>, the exact leaf, and six responses each for TLS 1.2 and 1.3. Three successive pairs of live connections force slot reuse. Nothing is installed globally. The test chain expires on 2036-01-01. Never deploy this public test key.</p>
-<h1><a class="anchor" id="autotoc_md506"></a>
+<h1><a class="anchor" id="autotoc_md517"></a>
 Limits And Maintenance</h1>
 <p>Identity file storage is bounded: Windows 16 KiB per DER certificate, macOS 64 KiB PKCS#12, 32 KiB PEM chain and 16 KiB PEM key (8 KiB decoded on macOS and Windows). Oversized files fail instead of being truncated. The library's own per-certificate limits still apply. There are no uploads, routing, certificate issuance/reload, HTTP/2 or proxy features.</p>
 <p>Further reading in the repository: <code>Documentation/Libraries/Tls.md</code>, <code>Documentation/Libraries/Https.md</code>, and <code>Documentation/Pages/TlsHttpsDraftPolicy.md</code>. </p>
