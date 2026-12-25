@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title description">
   <title id="title">Sane C++ Libraries dependencies</title>
-  <desc id="description">All 30 libraries, grouped by library dependencies. Arrows point from each library to its minimal dependencies. Dashed borders identify allocation policies.</desc>
+  <desc id="description">All 31 libraries, grouped by library dependencies. Arrows point from each library to its minimal dependencies. Dashed borders identify allocation policies.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
       <path d="M0 0L7 3.5 0 7Z" fill="#141414"/>
@@ -145,9 +145,10 @@
     <g id="FileSystemWatcher"><rect x="986" y="190" width="195" height="36"/><text x="1083.5" y="208">FileSystemWatcher</text></g>
     <g id="Hashing"><rect x="986" y="239" width="105" height="36"/><text x="1038.5" y="257">Hashing</text></g>
     <g id="HttpClient"><rect x="986" y="288" width="130" height="36"/><text x="1051" y="306">HttpClient</text></g>
-    <g id="Strings"><rect x="986" y="337" width="100" height="36"/><text x="1036" y="355">Strings</text></g>
-    <g id="Testing"><rect x="986" y="386" width="100" height="36"/><text x="1036" y="404">Testing</text></g>
-    <g id="Time"><rect x="986" y="435" width="75" height="36"/><text x="1023.5" y="453">Time</text></g>
+    <g id="Json"><rect x="986" y="337" width="75" height="36"/><text x="1023.5" y="355">Json</text></g>
+    <g id="Strings"><rect x="986" y="386" width="100" height="36"/><text x="1036" y="404">Strings</text></g>
+    <g id="Testing"><rect x="986" y="435" width="100" height="36"/><text x="1036" y="453">Testing</text></g>
+    <g id="Time"><rect x="986" y="484" width="75" height="36"/><text x="1023.5" y="502">Time</text></g>
   </g>
 
   <g class="legend">
