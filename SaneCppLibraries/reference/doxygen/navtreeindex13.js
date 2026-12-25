@@ -1,5 +1,13 @@
 var NAVTREEINDEX13 =
 {
+"structSC_1_1VirtualArray.html#a835c00e0cd90c96e24d72916518237f2":[23,5,8,2],
+"structSC_1_1VirtualArray.html#ad0b906250fefca82e62d91937460b8ff":[23,5,8,6],
+"structSC_1_1VirtualArray.html#ae0c7e0a09f4a935355b1de1ea3291ffc":[23,5,8,3],
+"structSC_1_1VirtualArray.html#ae3bf5e713ae5fc32a63231e306c8629b":[23,5,8,1],
+"structSC_1_1VirtualMemory.html":[23,17,12],
+"structSC_1_1VirtualMemory.html#a5c16ede5a54006df73d517d024e1a21d":[23,17,12,7],
+"structSC_1_1VirtualMemory.html#a7cf779c714ab86e3a90897ea309906da":[23,17,12,2],
+"structSC_1_1VirtualMemory.html#a7ec77cbe01e67610da61702073a246b1":[23,17,12,0],
 "structSC_1_1VirtualMemory.html#a87e4bfebfaa3a5eb362f55450f2c8b58":[23,17,12,3],
 "structSC_1_1VirtualMemory.html#a8d80748c26e31035cb6c842f5a21f93c":[23,17,12,6],
 "structSC_1_1VirtualMemory.html#aa5fbbb705cf4351ed2ec3e58e71818ff":[23,17,12,1],

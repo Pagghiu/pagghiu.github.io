@@ -148,9 +148,9 @@ const char *&#160;</td><td class="memItemRight" valign="bottom"><b>getDay</b> ()
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a14f629a5f32c22e377b2b55ff5a18685" id="r_a14f629a5f32c22e377b2b55ff5a18685"><td class="memItemLeft" align="right" valign="top"><a id="a14f629a5f32c22e377b2b55ff5a18685" name="a14f629a5f32c22e377b2b55ff5a18685"></a>
-uint16_t&#160;</td><td class="memItemRight" valign="bottom"><b>year</b> = 0</td></tr>
-<tr class="separator:a14f629a5f32c22e377b2b55ff5a18685"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac680cab2df16026b276601e2e24cdcb9" id="r_ac680cab2df16026b276601e2e24cdcb9"><td class="memItemLeft" align="right" valign="top"><a id="ac680cab2df16026b276601e2e24cdcb9" name="ac680cab2df16026b276601e2e24cdcb9"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>year</b> = 0</td></tr>
+<tr class="separator:ac680cab2df16026b276601e2e24cdcb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9720f538c864ef36f82f4d6e6d071b73" id="r_a9720f538c864ef36f82f4d6e6d071b73"><td class="memItemLeft" align="right" valign="top"><a id="a9720f538c864ef36f82f4d6e6d071b73" name="a9720f538c864ef36f82f4d6e6d071b73"></a>
 uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>month</b> = 0</td></tr>
 <tr class="separator:a9720f538c864ef36f82f4d6e6d071b73"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -160,9 +160,9 @@ uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>dayOfMonth</b> = 0
 <tr class="memitem:a3c92791915ad4c31a0e0fd9f256d71fd" id="r_a3c92791915ad4c31a0e0fd9f256d71fd"><td class="memItemLeft" align="right" valign="top"><a id="a3c92791915ad4c31a0e0fd9f256d71fd" name="a3c92791915ad4c31a0e0fd9f256d71fd"></a>
 uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>dayOfWeek</b> = 0</td></tr>
 <tr class="separator:a3c92791915ad4c31a0e0fd9f256d71fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7122b71bc7d6549203e9dc9094a0beaf" id="r_a7122b71bc7d6549203e9dc9094a0beaf"><td class="memItemLeft" align="right" valign="top"><a id="a7122b71bc7d6549203e9dc9094a0beaf" name="a7122b71bc7d6549203e9dc9094a0beaf"></a>
-uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>dayOfYear</b> = 0</td></tr>
-<tr class="separator:a7122b71bc7d6549203e9dc9094a0beaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acafe87bee448bce477c95214636f21cc" id="r_acafe87bee448bce477c95214636f21cc"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acafe87bee448bce477c95214636f21cc">dayOfYear</a> = 0</td></tr>
+<tr class="memdesc:acafe87bee448bce477c95214636f21cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zero-based day within the year (0 to 365)  <br /></td></tr>
+<tr class="separator:acafe87bee448bce477c95214636f21cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0ac64ee249a07957e8bff6eefeed7256" id="r_a0ac64ee249a07957e8bff6eefeed7256"><td class="memItemLeft" align="right" valign="top"><a id="a0ac64ee249a07957e8bff6eefeed7256" name="a0ac64ee249a07957e8bff6eefeed7256"></a>
 uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>hour</b> = 0</td></tr>
 <tr class="separator:a0ac64ee249a07957e8bff6eefeed7256"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -184,7 +184,24 @@ struct&#160;</td><td class="memItemRight" valign="bottom"><b>Internal</b></td></
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Holds information on a parsed absolute time from <a class="el" href="structSC_1_1Time_1_1Absolute.html#ae92828f1da7878a64ba484908a3927aa" title="Parses local time to a Parsed structure.">Absolute::parseLocal</a>. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="acafe87bee448bce477c95214636f21cc" name="acafe87bee448bce477c95214636f21cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acafe87bee448bce477c95214636f21cc">&#9670;&#160;</a></span>dayOfYear</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t SC::Time::Absolute::ParseResult::dayOfYear = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zero-based day within the year (0 to 365) </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li><a class="el" href="Time_8h_source.html">Time.h</a></li>
 </ul>
 </div><!-- contents -->

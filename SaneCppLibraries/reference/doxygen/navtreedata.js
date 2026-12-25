@@ -289,7 +289,7 @@ var NAVTREEINDEX =
 "structSC_1_1HttpParser.html#a84befaaf1146b8dfdabb9184b4966752ab88cdc9a5ddcf94515bc5a0d24414c93",
 "structSC_1_1ProcessChain.html#afa498d75518afcc4b2319b6b25586f90",
 "structSC_1_1StringIterator.html#a95e3ad3c70ca8048a811a8bae1e29c41",
-"structSC_1_1VirtualMemory.html#a87e4bfebfaa3a5eb362f55450f2c8b58"
+"structSC_1_1VirtualArray.html#a835c00e0cd90c96e24d72916518237f2"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
