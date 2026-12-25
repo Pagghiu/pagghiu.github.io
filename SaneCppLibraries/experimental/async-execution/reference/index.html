@@ -1,0 +1,635 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-37fxchfa> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AsyncExecution experimental reference (experimental) | Sane C++ Libraries</title><meta name="description" content><meta property="og:title" content="AsyncExecution experimental reference (experimental) | Sane C++ Libraries"><meta property="og:description" content><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/SaneCppLibraries/experimental/async-execution/reference/"><link rel="canonical" href="https://pagghiu.github.io/SaneCppLibraries/experimental/async-execution/reference/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"><script>
+      (() => {
+        const savedTheme = localStorage.getItem("sc-theme");
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.Bgq02xfL.css">
+<link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<style>.experiment-content[data-astro-cid-nuqweipx]{min-width:0}.experimental-notice[data-astro-cid-nuqweipx]{padding:1.5rem;margin-bottom:1.5rem;border-left:4px solid var(--accent-cool)}article[data-astro-cid-nuqweipx]{padding:clamp(1rem,3vw,2rem);min-width:0;overflow-wrap:anywhere}article[data-astro-cid-nuqweipx] pre{overflow-x:auto}article[data-astro-cid-nuqweipx] h2,article[data-astro-cid-nuqweipx] h3{scroll-margin-top:6rem}
+</style></head> <body data-astro-cid-37fxchfa> <header class="site-header" data-site-header data-astro-cid-37fxchfa> <div class="shell header-row" data-astro-cid-37fxchfa> <a class="brand" href="/SaneCppLibraries/" data-astro-cid-37fxchfa> <img class="logo-mark" src="/SaneCppLibraries/brand/sc-logo.svg" alt="Sane C++ Libraries logo" width="46" height="46" loading="eager" data-astro-cid-yykneotp>  <span data-astro-cid-37fxchfa> <strong data-astro-cid-37fxchfa>Sane C++ Libraries</strong> <small data-astro-cid-37fxchfa> <span data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</span> </small> </span> </a> <div class="nav-cluster" data-nav-cluster data-astro-cid-37fxchfa> <nav class="desktop-nav" aria-label="Primary" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a><a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a><a href="/SaneCppLibraries/skills/" data-astro-cid-37fxchfa>Skills</a><a href="https://pagghiu.github.io" target="_blank" rel="noreferrer" data-astro-cid-37fxchfa>Blog</a><a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a><a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a><a href="/SaneCppLibraries/community/" data-astro-cid-37fxchfa>Community</a> </nav> <div class="header-actions" data-astro-cid-37fxchfa> <button class="search-trigger" type="button" data-search-open data-astro-cid-otpdt6jm> <span data-astro-cid-otpdt6jm>Search the site</span> <kbd data-astro-cid-otpdt6jm>/</kbd> </button> <dialog class="search-dialog panel" data-search-dialog data-pagefind-base="/" data-astro-cid-otpdt6jm> <form method="dialog" class="search-shell" data-astro-cid-otpdt6jm> <div class="search-header" data-astro-cid-otpdt6jm> <input type="search" name="q" placeholder="Search libraries, guides, blog, reference..." autocomplete="off" data-search-input data-astro-cid-otpdt6jm> <button type="submit" class="button" data-astro-cid-otpdt6jm>Close</button> </div> <div class="search-results" data-search-results data-astro-cid-otpdt6jm></div> </form> </dialog> <script>
+  const dialog = document.querySelector("[data-search-dialog]");
+  const openButton = document.querySelector("[data-search-open]");
+  const input = document.querySelector("[data-search-input]");
+  const results = document.querySelector("[data-search-results]");
+  const searchBase = dialog?.dataset.pagefindBase || "/";
+  let pagefind;
+
+  async function loadPagefind() {
+    if (!pagefind) {
+      pagefind = await import(`${searchBase}pagefind/pagefind.js`);
+    }
+    return pagefind;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  async function runSearch(query) {
+    if (!results) return;
+    if (!query.trim()) {
+      results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+      return;
+    }
+    try {
+      const pagefindApi = await loadPagefind();
+      const search = await pagefindApi.search(query);
+      const items = await Promise.all(search.results.slice(0, 8).map((item) => item.data()));
+      results.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+                <a class="search-result" href="${escapeHtml(item.url)}">
+                  <strong>${escapeHtml(item.meta.title ?? item.url)}</strong>
+                  <span>${item.excerpt ?? ""}</span>
+                </a>`
+            )
+            .join("")
+        : '<p class="copy-muted">No results yet. Try a library name, guide, or feature.</p>';
+    } catch (error) {
+      console.warn("Pagefind search failed", error);
+      results.innerHTML = '<p class="copy-muted">Search index is not available. Run a production build before testing search locally.</p>';
+    }
+  }
+
+  function openSearch() {
+    dialog?.showModal();
+    results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+    setTimeout(() => input?.focus(), 20);
+  }
+
+  openButton?.addEventListener("click", openSearch);
+  input?.addEventListener("input", (event) => runSearch(event.currentTarget.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.metaKey && !event.ctrlKey) {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape" && dialog?.open) {
+      dialog.close();
+    }
+  });
+</script>  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  <a class="button primary" href="https://github.com/Pagghiu/SaneCppLibraries" data-astro-cid-37fxchfa>View GitHub</a> </div> </div> <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation" data-astro-cid-37fxchfa> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-37fxchfa>menu</span> </button> </div> </header> <main class="site-main" data-astro-cid-37fxchfa> <div class="site-main-shell" data-astro-cid-37fxchfa> <aside class="docs-sidebar" aria-label="Sane C++ documentation" data-astro-cid-qrwn6rcr> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Libraries</span> <span class="count" data-astro-cid-qrwn6rcr>31</span> </summary> <nav aria-label="Libraries" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/" data-astro-cid-qrwn6rcr>Library index</a> <a href="/SaneCppLibraries/libraries/async/" data-astro-cid-qrwn6rcr> Async </a><a href="/SaneCppLibraries/libraries/async-fibers/" data-astro-cid-qrwn6rcr> AsyncFibers </a><a href="/SaneCppLibraries/libraries/async-streams/" data-astro-cid-qrwn6rcr> Async Streams </a><a href="/SaneCppLibraries/libraries/await/" data-astro-cid-qrwn6rcr> Await </a><a href="/SaneCppLibraries/libraries/containers/" data-astro-cid-qrwn6rcr> Containers </a><a href="/SaneCppLibraries/libraries/containers-reflection/" data-astro-cid-qrwn6rcr> Containers Reflection </a><a href="/SaneCppLibraries/libraries/cryptography/" data-astro-cid-qrwn6rcr> Cryptography </a><a href="/SaneCppLibraries/libraries/fibers/" data-astro-cid-qrwn6rcr> Fibers </a><a href="/SaneCppLibraries/libraries/file/" data-astro-cid-qrwn6rcr> File </a><a href="/SaneCppLibraries/libraries/file-system/" data-astro-cid-qrwn6rcr> File System </a><a href="/SaneCppLibraries/libraries/file-system-iterator/" data-astro-cid-qrwn6rcr> File System Iterator </a><a href="/SaneCppLibraries/libraries/file-system-watcher/" data-astro-cid-qrwn6rcr> File System Watcher </a><a href="/SaneCppLibraries/libraries/foundation/" data-astro-cid-qrwn6rcr> Foundation </a><a href="/SaneCppLibraries/libraries/hashing/" data-astro-cid-qrwn6rcr> Hashing </a><a href="/SaneCppLibraries/libraries/http/" data-astro-cid-qrwn6rcr> Http </a><a href="/SaneCppLibraries/libraries/http-client/" data-astro-cid-qrwn6rcr> Http Client </a><a href="/SaneCppLibraries/libraries/https/" data-astro-cid-qrwn6rcr> Https </a><a href="/SaneCppLibraries/libraries/json/" data-astro-cid-qrwn6rcr> Json </a><a href="/SaneCppLibraries/libraries/memory/" data-astro-cid-qrwn6rcr> Memory </a><a href="/SaneCppLibraries/libraries/plugin/" data-astro-cid-qrwn6rcr> Plugin </a><a href="/SaneCppLibraries/libraries/process/" data-astro-cid-qrwn6rcr> Process </a><a href="/SaneCppLibraries/libraries/reflection/" data-astro-cid-qrwn6rcr> Reflection </a><a href="/SaneCppLibraries/libraries/serialization-binary/" data-astro-cid-qrwn6rcr> Serialization Binary </a><a href="/SaneCppLibraries/libraries/serialization-text/" data-astro-cid-qrwn6rcr> Serialization Text </a><a href="/SaneCppLibraries/libraries/serial-port/" data-astro-cid-qrwn6rcr> SerialPort </a><a href="/SaneCppLibraries/libraries/socket/" data-astro-cid-qrwn6rcr> Socket </a><a href="/SaneCppLibraries/libraries/strings/" data-astro-cid-qrwn6rcr> Strings </a><a href="/SaneCppLibraries/libraries/testing/" data-astro-cid-qrwn6rcr> Testing </a><a href="/SaneCppLibraries/libraries/threading/" data-astro-cid-qrwn6rcr> Threading </a><a href="/SaneCppLibraries/libraries/time/" data-astro-cid-qrwn6rcr> Time </a><a href="/SaneCppLibraries/libraries/tls/" data-astro-cid-qrwn6rcr> Tls </a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Experimental</span><span class="count" data-astro-cid-qrwn6rcr>3</span></summary> <nav aria-label="Experimental" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#experimental" data-astro-cid-qrwn6rcr>Experimental policy and index</a> <a href="/SaneCppLibraries/experimental/async-execution/" data-astro-cid-qrwn6rcr>AsyncExecution</a><a href="/SaneCppLibraries/experimental/json-tree/" data-astro-cid-qrwn6rcr>JsonTree</a><a href="/SaneCppLibraries/experimental/tls-network-framework/" data-astro-cid-qrwn6rcr>Network.framework TLS and HTTPS validation</a> </nav> </details> <details data-default-open="false" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Deprecated</span><span class="count" data-astro-cid-qrwn6rcr>3</span></summary> <nav aria-label="Deprecated" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#deprecated" data-astro-cid-qrwn6rcr>Deprecated library index</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/FoundationExtra.md" data-astro-cid-qrwn6rcr>Foundation Extra ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/ReflectionAuto.md" data-astro-cid-qrwn6rcr>Reflection Auto ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/SerializationBinaryTypeErased.md" data-astro-cid-qrwn6rcr>Serialization Binary Type Erased ↗</a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Guides</span> <span class="count" data-astro-cid-qrwn6rcr>14</span> </summary> <nav aria-label="Guides" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/guides/" data-astro-cid-qrwn6rcr>Guide index</a> <a href="/SaneCppLibraries/guides/building-user/" data-astro-cid-qrwn6rcr> Building (User) </a><a href="/SaneCppLibraries/guides/examples/" data-astro-cid-qrwn6rcr> Examples </a><a href="/SaneCppLibraries/guides/build/" data-astro-cid-qrwn6rcr> SC::Build </a><a href="/SaneCppLibraries/guides/build-external/" data-astro-cid-qrwn6rcr> SC::Build (External use) </a><a href="/SaneCppLibraries/guides/package/" data-astro-cid-qrwn6rcr> SC::Package </a><a href="/SaneCppLibraries/guides/format/" data-astro-cid-qrwn6rcr> SC::Format </a><a href="/SaneCppLibraries/guides/tools/" data-astro-cid-qrwn6rcr> Tools </a><a href="/SaneCppLibraries/guides/platforms/" data-astro-cid-qrwn6rcr> Platforms </a><a href="/SaneCppLibraries/guides/tests/" data-astro-cid-qrwn6rcr> Tests </a><a href="/SaneCppLibraries/guides/faq/" data-astro-cid-qrwn6rcr> FAQ </a><a href="/SaneCppLibraries/guides/principles/" data-astro-cid-qrwn6rcr> Principles </a><a href="/SaneCppLibraries/guides/building-contributor/" data-astro-cid-qrwn6rcr> Building (Contributor) </a><a href="/SaneCppLibraries/guides/coding-style/" data-astro-cid-qrwn6rcr> Coding Style </a><a href="/SaneCppLibraries/guides/tls-https-draft-policy/" data-astro-cid-qrwn6rcr> TLS And HTTPS Draft Policy </a> </nav> </details> </aside> <script type="module">const t=window.matchMedia("(max-width: 1100px)"),s=document.querySelectorAll(".docs-sidebar details"),a=()=>{s.forEach(e=>{e.open=t.matches?!1:e.dataset.defaultOpen==="true"})};a();t.addEventListener("change",a);</script>  <div class="site-content" data-astro-cid-37fxchfa>  <section class="shell page-hero" data-astro-cid-nuqweipx> <div class="eyebrow" data-astro-cid-nuqweipx>Experimental</div> <h1 data-astro-cid-nuqweipx>AsyncExecution experimental reference</h1>  <p data-astro-cid-nuqweipx> <a class="text-link" href="/SaneCppLibraries/experimental/async-execution/" data-astro-cid-nuqweipx>Back to AsyncExecution</a>  · <a class="text-link" href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Experimental/AsyncExecution/Documentation/Reference.md" data-astro-cid-nuqweipx>Guide on GitHub</a> </p> </section> <div class="shell experiment-content" data-astro-cid-nuqweipx> <aside class="panel experimental-notice" aria-label="Experimental status" data-astro-cid-nuqweipx> <strong data-astro-cid-nuqweipx>Outside the supported library set</strong> <p data-astro-cid-nuqweipx>Maintained for evaluation. APIs, layout, and availability may change or be removed without compatibility guarantees.</p> <a class="text-link" href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Experimental/README.md" data-astro-cid-nuqweipx>Read the experimental policy</a> </aside>  <article class="panel prose" data-astro-cid-nuqweipx><p>APIs are unstable and unsupported; see the <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Experimental/README.md">experimental policy</a>.</p>
+<p>Operation contracts, lifetime rules and build settings.</p>
+<p>Start with the <a href="/SaneCppLibraries/experimental/async-execution/">tutorial</a> for examples. This page covers the details needed when selecting
+operations, handling cancellation or integrating with an existing loop.</p>
+<h2 id="completion-and-consumption">Completion and consumption</h2>
+<table>
+<thead>
+<tr>
+<th>Completion</th>
+<th>Meaning</th>
+<th>SC consumer behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>set_value(values...)</code></td>
+<td>Successful operation</td>
+<td><code>runInto</code> assigns values to its outputs; <code>run</code> discards them</td>
+</tr>
+<tr>
+<td><code>set_error(Result)</code></td>
+<td>Operation failure</td>
+<td>Returns the original category and error value</td>
+</tr>
+<tr>
+<td><code>set_stopped()</code></td>
+<td>Cooperative cancellation</td>
+<td>Returns <code>AsyncExecutionError::Stopped</code></td>
+</tr>
+</tbody></table>
+<p><code>runInto(sender, outputs...)</code> supports multiple and move-only values; output assignments must be nonthrowing.
+Outputs are assigned only on success. An explicitly supplied progress object can change before completion;
+keep it separate from root outputs when their preservation matters.</p>
+<p><code>runIntoWithStop(sender, token, outputs...)</code> and <code>run(sender, token)</code> supply a stop token. Convert foreign error
+types into a failing <code>SC::Result</code> upstream, for example with <code>let_error</code>. A <code>Result</code> whose identity is Stopped
+still belongs to the error channel when delivered through <code>set_error</code>.</p>
+<p>Call consumers on the loop owner outside callbacks. Reentrant/concurrent consumption is rejected. They keep
+connected storage alive through terminal completion, including unrelated loop interruptions.</p>
+<h2 id="scheduling-and-transformations">Scheduling and transformations</h2>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Body/continuation</th>
+<th>Successful completion</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>schedule(context.getScheduler())</code></td>
+<td>Loop owner</td>
+<td>Loop owner</td>
+</tr>
+<tr>
+<td><code>schedule(app.getPoolScheduler())</code></td>
+<td>Worker</td>
+<td>Worker</td>
+</tr>
+<tr>
+<td><code>on(poolScheduler, sender)</code></td>
+<td>Sender starts on pool</td>
+<td>Restores caller&#39;s scheduler</td>
+</tr>
+<tr>
+<td><code>continues_on(sender, scheduler)</code></td>
+<td>Downstream continues on selected scheduler</td>
+<td>Selected scheduler</td>
+</tr>
+<tr>
+<td><code>app.onPool(procedure)</code></td>
+<td>Owned worker pool</td>
+<td>This runtime&#39;s owner loop</td>
+</tr>
+<tr>
+<td><code>context.work(pool, procedure)</code></td>
+<td>Borrowed worker pool</td>
+<td>Context&#39;s owner loop</td>
+</tr>
+</tbody></table>
+<p><code>starts_on</code> selects where a sender starts. SC I/O still submits/completes on its own context&#39;s owner loop when
+started from a worker. Pool callbacks must not block waiting for that owner thread.</p>
+<p>Schedulers advertise conservative <code>weakly_parallel</code> progress and a success completion scheduler. Error/stopped
+affinity is not promised; submission failure may be delivered on the submitting thread.</p>
+<p>Use ordinary <code>then</code> for synchronous values and <code>let_value</code> for dependent senders. <code>SC::tryThen</code> is the fallible
+synchronous bridge: a callable returning <code>Result</code> produces no success values; a callable returning
+<code>AsyncExecutionValueResult&lt;T&gt;</code> produces one T by value (a span still borrows its pointee). Callables must be <code>noexcept</code>, and T must support nonthrowing
+move construction. Reference payloads are rejected. The bridge does not schedule work itself.</p>
+<p><code>tryThen</code> checks stop before invoking work. A running procedure cannot be preempted; failure wins over a
+concurrent stop, and successful work observes stop after returning.</p>
+<p>Payloads are caller-owned spans; AsyncExecutionBuffer and buffer-specific onPool are removed.
+<code>app.readFile(path, destination)</code> reads through observed EOF or fails with FileTooLarge; exact capacity uses
+one extra byte of internal scratch to probe EOF. Empty capacity only accepts empty files. Positive short reads
+repeat. Earlier I/O errors take precedence over close errors; files close before delivery. Failure/stop may modify
+a prefix, while runInto outputs remain unchanged. Concurrent file changes are not a snapshot. <code>writeFile</code> retries
+short writes and rejects zero progress; sendTCP retains complete-send behavior. Both borrow immutable spans.
+No payload heap fallback exists. Codec input/output must be disjoint; capacity/arithmetic checks precede writes.
+Use <code>tryThen</code> to route a checked codec Result into the error channel before dependent I/O.</p>
+<h2 id="tcp-operations">TCP operations</h2>
+<table>
+<thead>
+<tr>
+<th>Factory</th>
+<th>Successful value / contract</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>accept(listener)</code></td>
+<td>Owned <code>AsyncExecutionConnection</code> with associated nonblocking socket</td>
+</tr>
+<tr>
+<td><code>connect(socket, address)</code></td>
+<td>No value; borrows an existing associated socket; IP/general address overloads</td>
+</tr>
+<tr>
+<td><code>send(socket, data)</code></td>
+<td>Byte count from one scalar/vector transfer; may be short</td>
+</tr>
+<tr>
+<td><code>sendAll(socket, data[, progress])</code></td>
+<td>Complete byte count; scalar/vector, skips empty entries and retries</td>
+</tr>
+<tr>
+<td><code>receive(socket, buffer)</code></td>
+<td><code>AsyncExecutionReadResult {data, endOfFile}</code>; may be short</td>
+</tr>
+<tr>
+<td><code>receiveExact(socket, buffer[, progress])</code></td>
+<td>Filled span or <code>SocketReceiveIncomplete</code> on early disconnect</td>
+</tr>
+<tr>
+<td><code>receiveLine(socket, buffer[, progress])</code></td>
+<td><code>AsyncExecutionLineResult {line, disconnected, lineComplete}</code></td>
+</tr>
+</tbody></table>
+<p>Use <code>loop.createAsyncTCPSocket</code> or the external-socket association API before borrowed connect/send/receive.
+<code>accept</code> owns its accepted descriptor; other operations borrow descriptors. Stop never closes a borrowed socket;
+after a connect/stop race, close it before retrying if its native connection state is uncertain.</p>
+<p>Send/receive counts use the native 32-bit buffer domain. Complete sends use chunks of at most 16 KiB.
+Empty complete transfers succeed without I/O. Successful zero progress without disconnect becomes
+<code>SocketReceiveNoProgress</code> for exact receive. Returned spans alias caller buffers.</p>
+<p><code>receiveLine</code> consumes newline, trims a preceding CR only on a complete line and does not read ahead.
+Partial EOF succeeds with <code>disconnected=true</code>, <code>lineComplete=false</code>. Empty storage fails with <code>EmptyReceiveBuffer</code>.
+A full buffer followed by newline succeeds; an additional ordinary byte is consumed and reports
+<code>ReceiveLineBufferExhausted</code>, preserving the stored prefix. Reserve capacity for CR when accepting CRLF.</p>
+<p>TCP and file reads share <code>AsyncExecutionReadResult</code>. Socket EOF means orderly peer closure; file EOF is an
+observation of the current range/end and does not promise the file cannot grow.</p>
+<h2 id="file-operations">File operations</h2>
+<table>
+<thead>
+<tr>
+<th>Factory</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fileRead</code>, <code>fileReadAt</code></td>
+<td>One read; emits span and EOF</td>
+</tr>
+<tr>
+<td><code>fileReadExact[At]</code></td>
+<td>Fills the requested span or reports <code>UnexpectedEndOfFile</code></td>
+</tr>
+<tr>
+<td><code>fileReadUntilFullOrEOF</code></td>
+<td>Fills the span or succeeds with a final prefix and EOF</td>
+</tr>
+<tr>
+<td><code>fileWrite</code>, <code>fileWriteAt</code></td>
+<td>One scalar/vector write; emits actual byte count</td>
+</tr>
+<tr>
+<td><code>fileWriteAll[At]</code></td>
+<td>Completes all scalar/vector input, skipping empty entries</td>
+</tr>
+<tr>
+<td><code>fileSend(file, socket, options[, progress])</code></td>
+<td>Sends one explicit range; emits bytes, mechanism and completeness</td>
+</tr>
+</tbody></table>
+<p><code>AsyncExecutionFileOptions</code> contains borrowed <code>threadPool</code>, <code>offset/useOffset</code> and <code>threadPoolMode</code>.
+<code>NativePreferred</code> selects native support when available; <code>ForceThreadPool</code> requires a pool. Pipes normally use
+no pool or offset and must be nonblocking/associated with the loop. Default addressing delegates to Async;
+use At-style explicit ranges for portable independent regular-file operations. Legacy explicit-pool overloads
+retain absolute-offset default zero.</p>
+<p>One-shot sizes fit 32 bits; explicit ranges fit signed 64-bit offsets. Complete transfers use at most 16 KiB
+chunks and advance explicit offsets by completed bytes. Empty complete transfers succeed without I/O;
+one-shot requests retain Async&#39;s <code>EmptyBuffer</code> behavior. Exact/fill reads reject zero progress without EOF.</p>
+<p><code>AsyncExecutionFileSendOptions</code> supplies offset/length, pipe-size hint and optional pool/mode. Its range is
+nonnegative, nonempty and at most 2,147,483,646 bytes; compose ranges for larger files. NativePreferred selects
+sendfile, staged Linux splice or Windows TransmitFile. <code>usedZeroCopy</code> identifies the mechanism for an observed
+prefix, not a physical copying guarantee. Windows forced-worker fallback uses copied I/O on a blocking file
+and changes its cursor; independent concurrent readers need separate descriptors.</p>
+<p>Early EOF before the requested file-send range completes reports <code>AsyncError::FileSendIncomplete</code> with known
+prefix in optional progress. Native failures keep their identity. This corrects earlier POSIX zero-progress
+retrying and incomplete Windows worker success; it affects all Async adapters.</p>
+<h2 id="filesystem-handles">Filesystem handles</h2>
+<p><code>fsOpen(pool, path, mode[, poolMode])</code> copies/resolves the path at sender construction and emits an owning
+<code>AsyncExecutionFile</code> with a <code>file</code> descriptor. Use standard <code>let_value</code> to keep it alive through child work,
+or <code>runInto</code> to transfer ownership to an existing object. Native path storage has StringPath&#39;s capacity;
+conversion/capacity failures are initialization errors. <code>fsClose(pool, file[, poolMode])</code> emits no values and
+invalidates the descriptor after a completed close attempt, including a native close failure. Validation and
+pool submission failures preserve ownership. Explicit close reports errors; ordinary descriptor RAII remains
+available when close errors do not need observation.</p>
+<p><code>fsRead(pool, file, buffer[, offset, poolMode])</code> emits the read span and EOF flag;
+<code>fsWrite(pool, file, data[, offset, poolMode])</code> emits bytes written. Both represent one native operation,
+retain native EmptyBuffer/partial-transfer behavior and use an explicit offset (default zero). Buffers,
+descriptors and the required pool remain borrowed through completion. Single-transfer/offset bounds match
+other file senders. These are seekable filesystem transfers, not the nonblocking-pipe path. Use handles
+compatible with the selected backend; filesystem worker fallback uses synchronous FileDescriptor I/O.
+In particular, Windows fallback seeks the shared descriptor before reading/writing: serialize those operations
+or use independently opened descriptors, and do not assume an unchanged cursor or atomic seek-plus-transfer.
+Handles from <code>fsOpen</code> are the natural fit. Prefer <code>fileReadAt</code>/<code>fileWriteAt</code> and their complete-transfer helpers
+for ordinary borrowed regular-file ranges; those use the AsyncFileRead/Write request family and its file options.</p>
+<p>These factories use AsyncFileSystemOperation: Linux io_uring can perform them natively; other backends use
+the supplied pool. <code>ForceThreadPool</code> explicitly selects the fallback. After submission, stop joins normal
+completion instead of abandoning an internal worker or cancelling away an opened-handle result. A stopped
+open closes its unused handle before terminal delivery; a cleanup failure becomes an error. Earlier native
+errors retain precedence. Close/write side effects can occur despite stopped delivery; cancellation is not
+rollback. Prestop prevents submission and preserves resources.</p>
+<p><code>fsCopyFile</code> and <code>fsCopyDirectory</code> take <code>(pool, path, destination[, flags, poolMode])</code> and emit no values.
+They retain FileSystemCopyFlags, including overwrite (off by default) and native-clone preference.
+<code>fsRename(pool, path, destination[, poolMode])</code>, <code>fsRemoveFile(pool, path[, poolMode])</code> and
+<code>fsRemoveEmptyDirectory(pool, path[, poolMode])</code> also emit no values. The latter requires an empty directory.
+Both paths and copy flags are captured at construction. Copy operations use the native pool fallback on all
+backends; rename/remove can use io_uring natively. They share the same joined-stop policy and preserve native
+errors; cancellation does not undo a completed copy, rename or removal.</p>
+<p>For independent copies, use ordinary provider composition (with an initialized context and pool):</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">context</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">run</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-dark:#CDD6F4">ex</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">when_all</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    context</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">fsCopyFile</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">pool</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "message.txt"</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "copy-a.txt"</span><span style="color:#24292E;--shiki-dark:#9399B2">),</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    context</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">fsCopyFile</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">pool</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "message.txt"</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "copy-b.txt"</span><span style="color:#24292E;--shiki-dark:#9399B2">))));</span></span></code></pre><p>With default copy flags, both destinations must be absent. The joined graph keeps its copied paths alive
+through completion; callers only retain the context and pool.</p>
+<h2 id="readable-readiness">Readable readiness</h2>
+<p><code>filePoll(file)</code> borrows the descriptor and emits no success values. It observes one readable-ready indication
+without reading bytes or automatically rearming. Start another sender to observe readiness again. EOF can also
+make a descriptor readable; the subsequent read determines data/EOF. Readiness is a hint when other consumers
+can drain the descriptor before your read.</p>
+<p>The operation uses AsyncFileReadiness with the same owner-thread cancellation and terminal quiescence rules as
+other borrowed I/O. Valid Windows handles retain <code>AsyncError::OperationUnsupported</code>; no timer-polling emulation
+is supplied. Invalid descriptors report <code>AsyncError::InvalidFileHandle</code>; prestop avoids validation/submission.
+The descriptor must outlive terminal completion, even when a terminal receiver releases connected storage.</p>
+<h2 id="cross-thread-notifications">Cross-thread notifications</h2>
+<p><code>AsyncExecutionNotification notification{context}</code> supplies a stable address for producers.
+<code>context.wakeUp(notification)</code> is a lazy one-shot sender with no success values. From any thread,
+<code>notification.notify()</code> publishes a coalescing notification and returns <code>Result</code>. Repeated publications merge
+into one pending bit, including before the wait starts. This is an SC extension using the context&#39;s native
+AsyncLoopWakeUp dispatcher. It does not allocate another request or block a worker.</p>
+<p>Only one active waiter is allowed (<code>NotificationAlreadyWaiting</code>); a notification belongs to its construction
+context (<code>NotificationContextMismatch</code>). Prestop does not consume a pending bit. Cancellation before dispatch
+leaves the bit for the next wait; if dispatch already selected it, the bit is consumed even when stop wins
+terminal delivery. A failed <code>notify()</code> retains the bit but requires the caller to handle/retry publication.
+Success means published, not delivered. Terminal delivery happens on the owner thread and may release connected
+storage. Complete the wait and join producers before destroying the notification or closing its context.</p>
+<h2 id="external-producer-completion">External producer completion</h2>
+<p>Create <code>AsyncExecutionExternalCompletion completion{context}</code> as a stable, single-use record for an external
+job. The producer calls <code>completion.complete(result, bytes)</code> after its last access to graph-borrowed data.
+<code>context.externalCompletion(completion)</code> waits for that acknowledgement, emitting the byte count on success
+or the unchanged producer <code>Result</code> on failure. Publication before the wait is retained. Duplicate publication
+reports <code>AsyncError::CompletionAlreadyPosted</code>; overlapping waits, wrong context and repeated consumption
+report distinct AsyncExecution errors. A failed publication may be retried; a successful one must not be.</p>
+<p>Stop sets <code>completion.isStopRequested()</code> for a cooperative producer, but waits for acknowledgement even with
+an already-stopped token. An external job may already be running when the sender starts. After acknowledgement,
+producer error wins over stop; otherwise the sender emits stopped or the byte count. A composed <code>timeout</code> also
+joins acknowledgement before returning. Producers that never acknowledge cannot be forcibly joined.</p>
+<p>This portable callback bridge uses the native wake-up dispatcher; it does not submit Windows OVERLAPPED
+operations or provide cancellation for arbitrary third-party APIs. Delivery occurs on the owner thread and
+may free connected storage. Join producer threads before destroying the record or closing its context.</p>
+<h2 id="datagrams-processes-and-signals">Datagrams, processes and signals</h2>
+<table>
+<thead>
+<tr>
+<th>Factory</th>
+<th>Successful value / contract</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sendTo(socket, address, data)</code></td>
+<td>One scalar/vector message; byte count; no chunk/retry into another message</td>
+</tr>
+<tr>
+<td><code>receiveFrom(socket, buffer)</code></td>
+<td>Data prefix, copied IP/general peer address and <code>truncated</code> flag</td>
+</tr>
+<tr>
+<td><code>processExit(handle[, progress])</code></td>
+<td><code>AsyncExecutionProcessExitResult {exitStatus, complete}</code></td>
+</tr>
+<tr>
+<td><code>signal(number[, options])</code></td>
+<td><code>AsyncExecutionSignalResult {signalNumber, deliveryCount}</code> for one delivery</td>
+</tr>
+</tbody></table>
+<p>Datagram addresses are copied; sockets, payloads and vector metadata stay borrowed. An empty vector sends one
+empty message. Short receives succeed with a prefix and <code>truncated=true</code>; excess bytes are discarded, not
+returned by the next receive. The original message length is not reported. A zero-capacity receive can consume
+a nonempty message as an empty truncated prefix. Check truncation before parsing complete-message protocols.
+Windows <code>WSAEMSGSIZE</code> follows this prefix-success contract; other errors remain errors. This is an intentional
+change from the earlier native Windows error behavior.</p>
+<p>Process waits borrow already-launched handles. Nonzero exit status is a value. A successful POSIX wait reaps
+the child; stopping never kills it. A composed graph may discard the value after native reaping: optional
+progress records <code>complete=true</code>, so callers must not wait again. If a pending watch stopped with complete=false,
+the caller still owns waiting/reaping. Use one waiter per child and retain its handle owner through completion.</p>
+<p>Signal senders do not rearm automatically. Delivery count may reflect coalescing. Use one watcher per process
+signal and fan out above it; thread-directed delivery is not portable. Windows retains console-control mappings
+2/21/15, console/process-group requirements and native unsupported-signal errors.</p>
+<h2 id="joined-timeout-and-cancellation">Joined timeout and cancellation</h2>
+<p><code>timeout(context, sender, duration)</code> starts a relative timer with the work, stops the other branch when either
+finishes and joins both before exposing completion. It works without counting scopes and keeps owned, decayed
+snapshots of success values, including move-only/multiple values, until destruction. References are copied.
+Storage construction must be nonthrowing; timeout itself adds no allocation.</p>
+<p>After joining, precedence is: failing work Result, failing timer Result, caller stop, winning deadline
+(<code>TimedOut</code>), work stopped, work values. Work/deadline success follows first observation; simultaneous ties
+have no fixed winner. A timer cancelled by successful work does not report timeout. Completion runs on the
+final joined branch&#39;s thread; use scheduler composition if you need specific affinity.</p>
+<p>Native start/stop is dispatched on the context owner. Active worker functions cannot be preempted;
+cancellation waits for completion. Terminal stopped delivery means native requests are quiescent. Progress
+reports observed chunks, not an acknowledgment of every possible OS side effect during a cancellation race.
+It resets at dispatched start, including prestopped starts, and remains borrowed until completion.</p>
+<p>Await/Fibers use their own cancellation Results. Their owner-thread cancellation paths may suppress an already
+collected error before dispatch. Sender stop posts an owner command: if that collected error is dispatched
+first, its original Result wins; if cancellation is processed first, the callback may be suppressed and stopped
+delivered. These delivery windows are deliberately not claimed to have identical precedence.</p>
+<h2 id="structured-scopes-and-shutdown">Structured scopes and shutdown</h2>
+<p><code>AsyncExecutionScope</code> borrows a context and owns connected child storage using provider counting-scope
+associations. Default scopes configure no allocation. <code>spawn(sender)</code> requires an explicit callback pair;
+<code>AsyncExecutionScopeAllocator::heap()</code> is named heap opt-in for execution nodes. Missing/partial callbacks
+report <code>InvalidAllocator</code> before consuming a sender; allocation failure reports <code>OutOfMemory</code>.</p>
+<p><code>AsyncExecutionScopeSlot&lt;Sender&gt;</code> contains correctly aligned storage for the complete scope-wrapped connected
+graph of the exact decayed sender type. <code>spawn(slot, sender)</code> requires an idle, unbound slot. A
+<code>AsyncExecutionScopePool&lt;Sender&gt;</code> borrows a homogeneous slot span via <code>create</code>, with <code>capacity</code>, <code>activeCount</code>,
+<code>availableCount</code> and <code>close</code>. Busy/pool-bound slots and active close/rebind report <code>ScopeStorageInUse</code>;
+exhaustion reports <code>ScopeCapacityExhausted</code>. An uncreated pool reports Async NotInitialized. Typed submissions
+never use an allocator fallback, and all rejection paths preserve the submitted sender. Zero-capacity pools
+are valid but always exhausted. Named factories stabilize types; separate lambda expressions can require
+separate pools. Multiple graph types may feed one scope through separate slots/pools.</p>
+<p>Reservation, release and counter queries are synchronized. Coordinate producers around create/close and
+finish them before destruction. Partial binding failure rolls back newly bound slots. Close unbinds idle slots;
+an idle pool destructor also unbinds them. Destroy an unbound slot only when idle. Child destruction precedes
+slot reuse, context accounting and provider-association release; no storage access follows the release that
+can finish join. Pool locks are never held across terminal delivery. Connected operation addresses remain
+stable, including synchronous/self-destroying completions. Sizes include provider wrappers and alignment,
+change with graph/provider types and are visible with sizeof; there is no arbitrary byte arena or stable ABI size.</p>
+<p>Slots/pools own no payloads. let_value retains span objects, not pointees. Lazy/external driving requires stable
+application-owned payloads and operation storage through joined completion. Stop/timeout is not permission
+for reuse; failed/stopped reads may already have modified bytes. Do not resize/move active container storage.
+Concurrent writable ranges must be disjoint; shared immutable bytes require no concurrent writers. Graph
+dependencies order CPU writes before dependent I/O, but do not protect unrelated accesses.
+Reusing an operation slot does not establish an independent payload&#39;s admission policy. Local run/runInto
+and raw connect/start already support caller-owned connected storage. This is no blanket allocation guarantee
+for arbitrary provider algorithms or OS resources.</p>
+<p>For related concurrent branches, <code>when_all(a, b)</code> requests sibling cancellation after failure and joins both.
+Separate <code>scope.spawn(a)</code> / <code>scope.spawn(b)</code> roots instead share lifetime ownership with independent failure
+policies: a child error alone does not request sibling stop.</p>
+<p><code>spawn</code> reports acceptance and may execute synchronous senders inline. Schedule CPU work explicitly.
+Child values are discarded; consume them within each graph. Child errors must be failing Results and do not
+automatically stop siblings. Summary counts accepted/succeeded/failed/stopped roots and retains first observed
+error. Starting <code>join()</code> seals roots; caller stop requests cancellation but still joins every child and pool
+notification. Join returns the summary or the first child error. A provider join error takes precedence;
+<code>getSummary()</code> retains child observations even when join reports error.</p>
+<p>Do not propagate a later spawn rejection with <code>SC_TRY</code> while earlier accepted work remains unjoined. Keep the
+submission Result, request stop, then join before releasing a used local scope or its borrowed storage. Keep
+submission and join Results separately observable: the tutorial/example choose the submission error first,
+otherwise the join error. This is an application policy, not scope error aggregation. A rejected submission is
+not an accepted/failed child in the summary. Owner-thread consumers must be called outside callbacks and
+without an overlapping consumer; external-loop applications retain persistent shutdown state and pump to
+join completion. A synchronous scope-exit guard cannot safely provide arbitrary asynchronous joining.</p>
+<p><code>requestStop()</code> seals roots and cooperatively stops children. Concurrent join consumers report <code>AlreadyRunning</code>;
+that failure does not establish quiescence. After join, new roots report <code>ScopeClosed</code>; scopes cannot reopen.
+Destroy used scopes only after join and producer-thread shutdown. Active destruction fails explicitly rather
+than blocking the owner loop. An empty never-used scope needs no join, including failed first allocation.</p>
+<p><code>AsyncExecution::close()</code> rejects active operations, delivery, scopes and pool notifications with
+<code>ActiveRequestsRemain</code>; rejection leaves the runtime usable. Foreign-thread close reports <code>InvalidState</code>.
+An empty/already closed runtime closes successfully and can be created again. Shutdown proceeds through
+dispatcher, loop and pool, returning cleanup failures unchanged and retaining unfinished stages for retry.
+Once dispatcher shutdown begins, new starts/runs are rejected even if another cleanup stage fails. Direct native
+requests stay caller-managed. Call close explicitly to observe errors; destruction requires joined work on owner.</p>
+<p>Pool operations embed their task nodes. <code>waitForTask</code> joins node release; <code>waitForAllTasks</code>/pool destruction
+also join active notifications. Pool destruction discards queued tasks without notification, so it cannot cancel
+live graphs. The pool/context survive notification return; scope join includes that tail before runtime close.</p>
+<h2 id="driving-an-existing-loop">Driving an existing loop</h2>
+<p>Create an <code>AsyncExecutionContext</code> over an initialized loop and close it before closing the loop. Its counted
+dispatcher keeps <code>loop.run()</code> alive. For a manual connect/start driver, keep the immovable connected operation
+alive through its receiver&#39;s terminal notification, and have a terminal receiver interrupt a blocking run.
+For frame polling with <code>runOnce</code>/<code>runNoWait</code>, track completion and stop polling yourself; no interrupt is needed.
+The phased submit/poll/dispatch Async API remains available; submission/dispatch stay on the owner thread.</p>
+<p>An external <code>sync_wait</code> can consume SC senders only if another thread drives the SC loop. Calling it on the
+only loop-driving thread prevents progress. Its standard error/exception policy can terminate on error when
+exceptions are disabled; use SC consumers for Result-based failure handling.</p>
+<p>Borrowed buffers, descriptors, metadata, contexts and execution resources survive terminal quiescence.
+Terminal delivery may destroy connected operation storage. Stop/join producers before closing execution resources.</p>
+<h2 id="relationship-to-await-and-asyncfibers">Relationship to Await and AsyncFibers</h2>
+<p>All three borrow Async; they have no adapter-to-adapter dependency. Fibers suspends a stackful task; Await
+returns awaitables and uses supplied frame storage; AsyncExecution returns lazy senders with value/error/stopped
+channels. Similar operation names preserve resource semantics, not identical result spelling.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>AsyncFibers</th>
+<th>Await</th>
+<th>AsyncExecution context</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Timer / TCP basics</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Scatter/gather TCP</td>
+<td>Missing</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Exact/line TCP receive</td>
+<td>Missing</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>File read/write and explicit offsets</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Fill-to-EOF / exact file read</td>
+<td>Exact</td>
+<td>Fill-to-EOF</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>File send, UDP, process, one-shot signal</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>File readiness</td>
+<td><code>filePoll</code></td>
+<td><code>filePoll</code></td>
+<td><code>filePoll</code>; POSIX, explicit Windows unsupported error</td>
+</tr>
+<tr>
+<td>Public wake-up</td>
+<td>Internal only</td>
+<td><code>wakeUp</code></td>
+<td>One-shot <code>wakeUp(notification)</code>; coalescing</td>
+</tr>
+<tr>
+<td>External-completion wrapper</td>
+<td>Missing</td>
+<td>Missing</td>
+<td>Single-use <code>externalCompletion</code>; joins producer acknowledgement</td>
+</tr>
+<tr>
+<td>Filesystem operations</td>
+<td>Missing</td>
+<td><code>fsOpen/Close/Read/Write/Copy/Rename/Remove</code></td>
+<td><code>fsOpen/Close/Read/Write/CopyFile/CopyDirectory/Rename/RemoveFile/RemoveEmptyDirectory</code></td>
+</tr>
+<tr>
+<td>Lifetime helpers</td>
+<td>Scheduler/counters/cancelAll</td>
+<td>Task groups/registry/waitFor</td>
+<td>Scope spawn/stop/join and joined timeout</td>
+</tr>
+</tbody></table>
+<p>Do not infer complete-transfer behavior from names across adapters: current Fibers <code>fileWriteAll</code> delegates
+to its write implementation; stronger parity needs separate validation. Process reaping and optional progress
+remain native observations even when a composed root discards success values.</p>
+<h2 id="await-interoperability">Await interoperability</h2>
+<p>Await and AsyncExecution can be configured with the same native loop. The owner must drive Await deferred-frame
+cleanup, join both adapters and account for the execution dispatcher keeping native work alive.
+Direct sender-to-AwaitTask and reverse conversion are deferred:
+it needs explicit allocator/frame ownership, owner-thread resumption and joined stop/completion hooks.
+There is no implicit <code>co_await</code> conversion or provider dependency in Await. The operation parity table above
+compares independent adapters; it does not imply that their task types can be interchanged.</p>
+<h2 id="limits-and-follow-ups">Limits and follow-ups</h2>
+<ul>
+<li>Native C++26 provider validation requires an installed implementation exposing the sender and, for scopes,
+counting-scope feature macros. External stdexec test results establish interoperability with that provider.</li>
+<li>Direct Await task conversion is deferred. A future optional bridge needs explicit frame allocation, task
+ownership, owner-loop resumption and cancellation acknowledgement before either adapter can release storage.</li>
+<li>Windows file readiness retains Async&#39;s unsupported result. Direct Windows OVERLAPPED submission also remains
+outside the portable external-producer bridge; adding either requires a native lifetime/cancellation contract.</li>
+<li>Cancellation cannot preempt a running CPU procedure or undo filesystem side effects. External producers must
+acknowledge completion. A timeout joins its losing branch and can therefore complete after its deadline.</li>
+<li>The parity table describes the current independent adapters. Stronger Fibers complete-write semantics and
+shared-loop Await/Execution task composition need their own implementation and validation.</li>
+</ul>
+<p>These are bounded follow-ups to the experimental adapter. APIs expose the available native semantics;
+applications retain the resource and producer lifetimes described above.</p>
+<h2 id="build-settings">Build settings</h2>
+<p>Compile <code>AsyncExecution.cpp</code> alongside your other sources. Templates/layouts stay in the header; non-template
+runtime, dispatcher, allocation and I/O code compiles once. Dedicated experimental targets include it explicitly; default <code>SC.cpp</code> excludes it;
+the experiment is intentionally excluded from core unity and amalgamation distribution. Enabled consumers and implementation
+must agree on <code>SC_INCLUDE_STD_CPP</code> and provider settings. Disabled integration yields an empty implementation.</p>
+<p>Native support requires <code>__cpp_lib_senders &gt;= 202506L</code>. Explicit stdexec selection uses
+<code>SC_ASYNC_EXECUTION_USE_STDEXEC=1</code>; <code>SC::AsyncExecutionProtocol</code> aliases the selected provider without injecting
+names into <code>std</code>. The dedicated targets set this from <code>SC_ASYNC_EXECUTION_STDEXEC_INCLUDE</code> and do not download it.
+They allow standard headers while keeping exceptions/RTTI disabled; strict SCTest excludes these optional tests.</p>
+<p>Scopes are gated separately by <code>SC_ASYNC_EXECUTION_SCOPES_AVAILABLE</code>. Native support also needs
+<code>__cpp_lib_counting_scope &gt;= 202506L</code>; the tested stdexec provider enables scopes explicitly.
+Define <code>SC_ASYNC_EXECUTION_ENABLE_SCOPES=0</code> consistently to disable scopes without disabling base senders.</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">export</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> SC_ASYNC_EXECUTION_STDEXEC_INCLUDE</span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4">/absolute/path/to/stdexec/include</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> configure</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCAsyncExecutionTest</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> compile</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCAsyncExecutionTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Debug</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> run</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCAsyncExecutionTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Debug</span></span></code></pre><p>Repeat compile/run with Release for both configurations. On Windows Git Bash also set:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">export</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> CL</span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#032F62;--shiki-dark:#A6E3A1">'/Zc:__cplusplus /Zc:preprocessor /external:anglebrackets /external:W0'</span></span></code></pre><p>These flags supply the MSVC language macro/conforming preprocessor and suppress external-provider warnings.
+Use a repository-relative include directory or a Windows path. Provider interoperability is distinct from native
+C++26 standard-library conformance; dated runs and exact provider revisions belong in the development evidence log.</p>
+</article> </div>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
+A compact set of independent libraries for building efficient programs with coding agents.
+</p> </div> <div class="footer-links" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a> <a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a> <a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/discussions" data-astro-cid-37fxchfa>Discussions</a> <a href="https://discord.gg/tyBfFp33Z6" data-astro-cid-37fxchfa>Discord</a> </div> </div> </footer> <script>
+  const siteHeader = document.querySelector("[data-site-header]");
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuIcon = menuToggle?.querySelector(".material-symbols-outlined");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = siteHeader?.classList.toggle("menu-open") ?? false;
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    if (menuIcon) menuIcon.textContent = isOpen ? "close" : "menu";
+  });
+</script> </body></html> 
