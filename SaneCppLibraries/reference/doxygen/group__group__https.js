@@ -7,7 +7,9 @@ var group__group__https =
       [ "init", "structSC_1_1HttpsClientTransport.html#a237a7b3310d054472dade59f0a1873c0", null ]
     ] ],
     [ "SC::HttpsServerConnection", "structSC_1_1HttpsServerConnection.html", null ],
-    [ "SC::HttpsServerOptions", "structSC_1_1HttpsServerOptions.html", null ],
+    [ "SC::HttpsServerOptions", "structSC_1_1HttpsServerOptions.html", [
+      [ "setPemIdentity", "structSC_1_1HttpsServerOptions.html#a64b3fdd00675343a9bcf8f5fcd4e811e", null ]
+    ] ],
     [ "SC::HttpsServerTransport", "structSC_1_1HttpsServerTransport.html", [
       [ "close", "structSC_1_1HttpsServerTransport.html#a93e80b0f3c5113cd308f40e2de2f6e8f", null ],
       [ "getTlsInfo", "structSC_1_1HttpsServerTransport.html#a3ed6d9f9bb1320f22abb8d3aab6458c3", null ],

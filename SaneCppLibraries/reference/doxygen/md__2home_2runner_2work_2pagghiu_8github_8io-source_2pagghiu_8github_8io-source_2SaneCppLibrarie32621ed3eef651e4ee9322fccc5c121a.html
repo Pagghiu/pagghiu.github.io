@@ -126,11 +126,11 @@ $(function(){initNavTree('md__2home_2runner_2work_2pagghiu_8github_8io-source_2p
   <div class="headertitle"><div class="title">Windows PEM enrollment</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md518"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md519"></a></p>
 <p>This experimental Windows-only command imports the same PEM pair used by <a class="el" href="md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html">BasicHttpsServer</a> into a <b>persistent</b> CurrentUser Microsoft Software Key Storage Provider signing key. Enrollment is a separate deployment step, never a side effect of starting TLS or HTTPS. Neither the utility nor the libraries delete or replace keys.</p>
 <p>Applications that need to automate this step can opt into <a href="../../Documentation/Libraries/Tls.md#optional-application-startup-enrollment">TlsManagedPem</a>. The utility and the extension share the same journal and admission rules. Do not enroll twice. Use verify-only admission after a recorded successful import.</p>
 <p>Use only a dedicated Windows account with a loaded, protected local profile. Run both programs as that user. The application must exclusively control the key name, its case variants, the PEM files and the journal through shutdown. Do not use a shared namespace or a profile subject to rollback. Windows does not guarantee crash-atomic import or intermediate on-disk policy here. An interruption may leave a key. If those limits are unacceptable, use an independently provisioned key instead.</p>
-<h1><a class="anchor" id="autotoc_md519"></a>
+<h1><a class="anchor" id="autotoc_md520"></a>
 Prepare</h1>
 <p>From a Visual Studio Developer PowerShell in the repository root:</p>
 <div class="fragment"><div class="line">.\SC.bat build configure WindowsPemProvision</div>
@@ -138,7 +138,7 @@ Prepare</h1>
 <div class="line">.\SC.bat build configure BasicHttpsServer</div>
 <div class="line">.\SC.bat build compile BasicHttpsServer Release</div>
 </div><!-- fragment --><p>Use a leaf-first PEM chain (up to five certificates, 32 KiB total) and a matching, unencrypted RSA-2048 PKCS#8 private key with exponent 65537. Protect the source key: the Windows copy is non-exportable but the original PEM is still readable. Use regular local files, not links.</p>
-<h1><a class="anchor" id="autotoc_md520"></a>
+<h1><a class="anchor" id="autotoc_md521"></a>
 Enroll once</h1>
 <p>Reserve a fresh trusted name (1–96 ASCII letters, digits, dots, underscores or hyphens, beginning with a letter or digit). Generate a fresh attempt ID:</p>
 <div class="fragment"><div class="line">$name = &#39;MyApplication.Server.v1&#39;</div>
@@ -147,14 +147,14 @@ Enroll once</h1>
 <div class="fragment"><div class="line">.\SC.bat build run WindowsPemProvision Release -- enroll --allow-persistence $name $attempt C:\Server\chain.pem C:\Server\key.pem</div>
 <div class="line">if ($LASTEXITCODE) { throw &#39;Stop and reconcile enrollment&#39; }</div>
 </div><!-- fragment --><p>Retain the successful exit and the matching <code>Enrolled</code> line independently. Check the name, attempt and leaf fingerprint against your deployment record. Only after all checks pass may you authorize this binding for reuse.</p>
-<h1><a class="anchor" id="autotoc_md521"></a>
+<h1><a class="anchor" id="autotoc_md522"></a>
 Verify and serve</h1>
 <p>On restart load the exact name and attempt from the successful deployment record. Do not generate another ID. Verify before starting the server:</p>
 <div class="fragment"><div class="line">.\SC.bat build run WindowsPemProvision Release -- verify $name $attempt C:\Server\chain.pem C:\Server\key.pem</div>
 <div class="line">if ($LASTEXITCODE) { throw &#39;Do not start HTTPS&#39; }</div>
 <div class="line">.\SC.bat build run BasicHttpsServer Release -- --certificate=C:\Server\chain.pem --private-key=C:\Server\key.pem --identity-name=$name --existing-only --tls-version=1.3</div>
 </div><!-- fragment --><p><code>verify</code> does not install a key. It checks the completed journal, key identity, policy and supplied pair. The server independently checks the pair and named key; it does not read the journal. Keep the binding unchanged until all users drain. For in-process checks use <code>TlsProvisionOptions::binding</code> with the recorded name and fingerprint.</p>
-<h1><a class="anchor" id="autotoc_md522"></a>
+<h1><a class="anchor" id="autotoc_md523"></a>
 Interrupted or failed attempt</h1>
 <p>Stop on missing evidence, nonzero exit, conflicting name or any uncertainty. Preserve the output and the profile-local file <code>USERPROFILE%\AppData\Local\SC.Pem.&lt;lowercase-name&gt;.journal</code>. The utility reserves this file exclusively, flushes intent before attempting creation, and appends completion after reopen, verification and release. An empty or incomplete file is not authorization to try again.</p>
 <p>Have the application owner reconcile the attempt, journal and CurrentUser key inventory. Do not rerun enrollment, delete a file to reset state, adopt a key by name, or treat a later successful lookup as proof of the original exit. Rotate under a new name. The owner alone handles retirement after drain. </p>

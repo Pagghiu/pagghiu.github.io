@@ -60,10 +60,10 @@ var NAVTREEINDEX3 =
 "library_tls.html#autotoc_md495":[18,14,6],
 "library_tls.html#autotoc_md496":[18,15],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html":[22],
-"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md519":[22,0],
-"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md520":[22,1],
-"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md521":[22,2],
-"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md522":[22,3],
+"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md520":[22,0],
+"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md521":[22,1],
+"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md522":[22,2],
+"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md523":[22,3],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html":[21],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md510":[21,0],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md511":[21,1],
@@ -73,6 +73,7 @@ var NAVTREEINDEX3 =
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md515":[21,5],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md516":[21,6],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md517":[21,7],
+"md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md518":[21,8],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html":[19],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md499":[19,0],
 "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibraries_2Libraries_2Http_2AGENTS.html#autotoc_md500":[19,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "structSC_1_1AsyncEventLoop.html":[25,0,0,10],
 "structSC_1_1AsyncEventLoop.html#a0b0992bb7989e26939649b23bcfaa897":[24,0,0,10,23],
 "structSC_1_1AsyncEventLoop.html#a0b0992bb7989e26939649b23bcfaa897":[25,0,0,10,23],
-"structSC_1_1AsyncEventLoop.html#a10f7a7f846c5879a2ad6c66e77e1d56a":[24,0,0,10,2],
-"structSC_1_1AsyncEventLoop.html#a10f7a7f846c5879a2ad6c66e77e1d56a":[25,0,0,10,2]
+"structSC_1_1AsyncEventLoop.html#a10f7a7f846c5879a2ad6c66e77e1d56a":[24,0,0,10,2]
 };

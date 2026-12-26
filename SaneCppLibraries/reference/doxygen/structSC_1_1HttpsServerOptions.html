@@ -124,6 +124,7 @@ $(function(){initNavTree('structSC_1_1HttpsServerOptions.html',''); initResizabl
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structSC_1_1HttpsServerOptions-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">SC::HttpsServerOptions Struct Reference<div class="ingroups"><a class="el" href="group__group__https.html">Group_https</a></div></div></div>
@@ -135,6 +136,12 @@ $(function(){initNavTree('structSC_1_1HttpsServerOptions.html',''); initResizabl
 
 <p><code>#include &lt;<a class="el" href="Https_8h_source.html">Https.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a64b3fdd00675343a9bcf8f5fcd4e811e" id="r_a64b3fdd00675343a9bcf8f5fcd4e811e"><td class="memItemLeft" align="right" valign="top">Result&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64b3fdd00675343a9bcf8f5fcd4e811e">setPemIdentity</a> (<a class="el" href="structSC_1_1TlsServerCredentials.html">TlsServerCredentials</a> &amp;owner, Span&lt; const char &gt; chain, Span&lt; const char &gt; key, <a class="el" href="structSC_1_1TlsProvisionOptions.html">TlsProvisionOptions</a> provision={})</td></tr>
+<tr class="memdesc:a64b3fdd00675343a9bcf8f5fcd4e811e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare and attach a borrowed PEM identity using this listener's backend.  <br /></td></tr>
+<tr class="separator:a64b3fdd00675343a9bcf8f5fcd4e811e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a36ba869d87fd1d85ccd0be7e1c2a934b" id="r_a36ba869d87fd1d85ccd0be7e1c2a934b"><td class="memItemLeft" align="right" valign="top"><a id="a36ba869d87fd1d85ccd0be7e1c2a934b" name="a36ba869d87fd1d85ccd0be7e1c2a934b"></a>
@@ -153,7 +160,50 @@ TimeMs&#160;</td><td class="memItemRight" valign="bottom"><b>handshakeTimeout</b
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>TLS policy and backend selection for an HTTPS server transport. </p>
 <p>The pointed-to certificate, key, CA, SNI, and ALPN buffers are borrowed by the validated option snapshot and must remain valid and unchanged until <code><a class="el" href="structSC_1_1HttpsServerTransport.html#a93e80b0f3c5113cd308f40e2de2f6e8f" title="Releases TLS state and detaches this adapter after the HTTP server has stopped.">HttpsServerTransport::close()</a></code>. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a64b3fdd00675343a9bcf8f5fcd4e811e" name="a64b3fdd00675343a9bcf8f5fcd4e811e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64b3fdd00675343a9bcf8f5fcd4e811e">&#9670;&#160;</a></span>setPemIdentity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Result SC::HttpsServerOptions::setPemIdentity </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structSC_1_1TlsServerCredentials.html">TlsServerCredentials</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>owner</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Span&lt; const char &gt;</td>          <td class="paramname"><span class="paramname"><em>chain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Span&lt; const char &gt;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structSC_1_1TlsProvisionOptions.html">TlsProvisionOptions</a></td>          <td class="paramname"><span class="paramname"><em>provision</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare and attach a borrowed PEM identity using this listener's backend. </p>
+<p>Select the backend first. Schannel needs an explicit existing key name and policy. Keep owner and both buffers stable until all staged and active copies are discarded. Failure leaves the previous identity unchanged; do not start after an error. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li><a class="el" href="Https_8h_source.html">Https.h</a></li>
 </ul>
 </div><!-- contents -->

@@ -170,6 +170,9 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a950a1cdac2c293615eaf3c2aaa1e3433" id="r_a950a1cdac2c293615eaf3c2aaa1e3433"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structSC_1_1HttpsServerOptions.html">HttpsServerOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a950a1cdac2c293615eaf3c2aaa1e3433">forVersion</a> (<a class="el" href="group__group__tls.html#ga4fae413d2aee728e4ad171888a574e14">TlsVersion</a> version)</td></tr>
 <tr class="memdesc:a950a1cdac2c293615eaf3c2aaa1e3433"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select one exact version with native Windows/Apple providers. Does not change <a class="el" href="structSC_1_1TlsBackend.html" title="Runtime TLS backend owner.">TlsBackend</a> Auto.  <br /></td></tr>
 <tr class="separator:a950a1cdac2c293615eaf3c2aaa1e3433"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec3573934c6ce4930ef01edbbcce5856" id="r_aec3573934c6ce4930ef01edbbcce5856"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structSC_1_1HttpsServerOptions.html">HttpsServerOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec3573934c6ce4930ef01edbbcce5856">forNegotiation</a> ()</td></tr>
+<tr class="memdesc:aec3573934c6ce4930ef01edbbcce5856"><td class="mdescLeft">&#160;</td><td class="mdescRight">Negotiate TLS 1.2 or 1.3 on one listener.  <br /></td></tr>
+<tr class="separator:aec3573934c6ce4930ef01edbbcce5856"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -214,6 +217,36 @@ template&lt;size_t Capacity, <a class="el" href="group__group__tls.html#ga4fae41
 </div><div class="memdoc">
 
 <p>Call outside callbacks after draining the loop, before destroying the server. </p>
+
+</div>
+</div>
+<a id="aec3573934c6ce4930ef01edbbcce5856" name="aec3573934c6ce4930ef01edbbcce5856"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec3573934c6ce4930ef01edbbcce5856">&#9670;&#160;</a></span>forNegotiation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;size_t Capacity, <a class="el" href="group__group__tls.html#ga4fae413d2aee728e4ad171888a574e14">TlsVersion</a> FixedVersion = TlsVersion::Unknown&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structSC_1_1HttpsServerOptions.html">HttpsServerOptions</a> <a class="el" href="structSC_1_1HttpsServer.html">SC::HttpsServer</a>&lt; Capacity, FixedVersion &gt;::forNegotiation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Negotiate TLS 1.2 or 1.3 on one listener. </p>
+<p>Use the transport capable of the upper bound even when a peer only supports the lower bound. </p>
 
 </div>
 </div>

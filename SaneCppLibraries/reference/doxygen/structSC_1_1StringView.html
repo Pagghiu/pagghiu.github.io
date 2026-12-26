@@ -206,6 +206,9 @@ constexpr&#160;</td><td class="memItemRight" valign="bottom"><b>StringView</b> (
 <tr class="memitem:abc89c92a2c79f915f87561501f37dd73" id="r_abc89c92a2c79f915f87561501f37dd73"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc89c92a2c79f915f87561501f37dd73">splitBefore</a> (const <a class="el" href="structSC_1_1StringView.html">StringView</a> stringToMatch, <a class="el" href="structSC_1_1StringView.html">StringView</a> &amp;stringBeforeSplit) const</td></tr>
 <tr class="memdesc:abc89c92a2c79f915f87561501f37dd73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the part of the string before matching stringToMatch.  <br /></td></tr>
 <tr class="separator:abc89c92a2c79f915f87561501f37dd73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a164c52488434f02eb10fd1f47517b790" id="r_a164c52488434f02eb10fd1f47517b790"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a164c52488434f02eb10fd1f47517b790">splitOnce</a> (<a class="el" href="structSC_1_1StringView.html">StringView</a> separator, <a class="el" href="structSC_1_1StringView.html">StringView</a> &amp;before, <a class="el" href="structSC_1_1StringView.html">StringView</a> &amp;after) const</td></tr>
+<tr class="memdesc:a164c52488434f02eb10fd1f47517b790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split at the first occurrence of a non-empty separator, excluding it from both views.  <br /></td></tr>
+<tr class="separator:a164c52488434f02eb10fd1f47517b790"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c00193fce0fba8603642a3ec7658674" id="r_a6c00193fce0fba8603642a3ec7658674"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c00193fce0fba8603642a3ec7658674">containsCodePoint</a> (<a class="el" href="group__group__strings.html#ga4b7aa03fde5e693b29c03a9991208574">StringCodePoint</a> c) const</td></tr>
 <tr class="memdesc:a6c00193fce0fba8603642a3ec7658674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if <a class="el" href="structSC_1_1StringView.html" title="Non-owning view over a range of characters with UTF Encoding.">StringView</a> contains given utf code point.  <br /></td></tr>
 <tr class="separator:a6c00193fce0fba8603642a3ec7658674"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -245,6 +248,9 @@ constexpr&#160;</td><td class="memItemRight" valign="bottom"><b>StringView</b> (
 <tr class="memitem:aec115ff35e05d95d4000feb29dc6cd6c" id="r_aec115ff35e05d95d4000feb29dc6cd6c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec115ff35e05d95d4000feb29dc6cd6c">parseInt32</a> (int32_t &amp;value) const</td></tr>
 <tr class="memdesc:aec115ff35e05d95d4000feb29dc6cd6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try parsing current <a class="el" href="structSC_1_1StringView.html" title="Non-owning view over a range of characters with UTF Encoding.">StringView</a> as a 32 bit integer.  <br /></td></tr>
 <tr class="separator:aec115ff35e05d95d4000feb29dc6cd6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa325b01d9ed2d3f30f591a06623b9c6d" id="r_aa325b01d9ed2d3f30f591a06623b9c6d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa325b01d9ed2d3f30f591a06623b9c6d">parseUInt64</a> (uint64_t &amp;value) const</td></tr>
+<tr class="memdesc:aa325b01d9ed2d3f30f591a06623b9c6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse the entire view as one or more ASCII decimal digits, without a sign or whitespace.  <br /></td></tr>
+<tr class="separator:aa325b01d9ed2d3f30f591a06623b9c6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ab329b48ee33fd395d6259fccaa8a06" id="r_a5ab329b48ee33fd395d6259fccaa8a06"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ab329b48ee33fd395d6259fccaa8a06">parseFloat</a> (float &amp;value) const</td></tr>
 <tr class="memdesc:a5ab329b48ee33fd395d6259fccaa8a06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try parsing current <a class="el" href="structSC_1_1StringView.html" title="Non-owning view over a range of characters with UTF Encoding.">StringView</a> as a floating point number.  <br /></td></tr>
 <tr class="separator:a5ab329b48ee33fd395d6259fccaa8a06"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -696,7 +702,7 @@ template&lt;typename <a class="el" href="structSC_1_1StringIterator.html">String
 <p>Example: </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structSC_1_1StringView.html">StringView</a> asd = <span class="stringliteral">&quot;123 456&quot;</span>_a8;</div>
 <div class="line"><span class="keywordtype">size_t</span> overlapPoints = 0;</div>
 <div class="line"><a class="code hl_define" href="group__group__testing.html#gae99d5c969c290b1234140c49bb9d8cf8">SC_TEST_EXPECT</a>(not asd.<a class="code hl_function" href="#ab062bf9142075614d911d046c7838568">fullyOverlaps</a>(<span class="stringliteral">&quot;123___&quot;</span>, overlapPoints) and overlapPoints == 3);</div>
-<div class="ttc" id="astructSC_1_1StringView_html_ab062bf9142075614d911d046c7838568"><div class="ttname"><a href="#ab062bf9142075614d911d046c7838568">SC::StringView::fullyOverlaps</a></div><div class="ttdeci">constexpr bool fullyOverlaps(StringView other, size_t &amp;commonOverlappingPoints) const</div><div class="ttdoc">Check if this StringView is equal to other StringView (operates on code points, not on utf graphemes)...</div><div class="ttdef"><b>Definition</b> StringView.h:649</div></div>
+<div class="ttc" id="astructSC_1_1StringView_html_ab062bf9142075614d911d046c7838568"><div class="ttname"><a href="#ab062bf9142075614d911d046c7838568">SC::StringView::fullyOverlaps</a></div><div class="ttdeci">constexpr bool fullyOverlaps(StringView other, size_t &amp;commonOverlappingPoints) const</div><div class="ttdoc">Check if this StringView is equal to other StringView (operates on code points, not on utf graphemes)...</div><div class="ttdef"><b>Definition</b> StringView.h:660</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -983,7 +989,7 @@ template&lt;typename <a class="el" href="structSC_1_1StringIterator.html">String
 </div><div class="memdoc">
 
 <p>Try parsing current <a class="el" href="structSC_1_1StringView.html" title="Non-owning view over a range of characters with UTF Encoding.">StringView</a> as a double precision floating point number. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Parses a complete decimal number with optional sign, period and exponent, independent of locale. At least one mantissa digit is required. Whitespace, hexadecimal numbers, infinity and NaN are rejected. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">value</td><td>Will receive the parsed double precision floating point number, if function returns <code>true</code>. </td></tr>
   </table>
@@ -1023,6 +1029,7 @@ template&lt;typename <a class="el" href="structSC_1_1StringIterator.html">String
 </div><div class="memdoc">
 
 <p>Try parsing current <a class="el" href="structSC_1_1StringView.html" title="Non-owning view over a range of characters with UTF Encoding.">StringView</a> as a floating point number. </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#aad2eee9565abcbf04e022ed538518e69" title="Try parsing current StringView as a double precision floating point number.">parseDouble</a> for input rules. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">value</td><td>Will receive the parsed floating point number, if function returns <code>true</code>. </td></tr>
@@ -1077,6 +1084,34 @@ template&lt;typename <a class="el" href="structSC_1_1StringIterator.html">String
 <div class="line">    <span class="comment">// ... do something with value</span></div>
 <div class="line">}</div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a id="aa325b01d9ed2d3f30f591a06623b9c6d" name="aa325b01d9ed2d3f30f591a06623b9c6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa325b01d9ed2d3f30f591a06623b9c6d">&#9670;&#160;</a></span>parseUInt64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SC::StringView::parseUInt64 </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse the entire view as one or more ASCII decimal digits, without a sign or whitespace. </p>
+<dl class="section return"><dt>Returns</dt><dd>False for invalid input or overflow, leaving value unchanged. </dd></dl>
+
 </div>
 </div>
 <a id="aeaf894669ef64d20ba2cfab7d232ee13" name="aeaf894669ef64d20ba2cfab7d232ee13"></a>
@@ -1351,6 +1386,43 @@ template&lt;typename <a class="el" href="structSC_1_1StringIterator.html">String
 <div class="line"><a class="code hl_define" href="group__group__testing.html#gae99d5c969c290b1234140c49bb9d8cf8">SC_TEST_EXPECT</a>(str.splitBefore(<span class="stringliteral">&quot; = &quot;</span>, split));</div>
 <div class="line"><a class="code hl_define" href="group__group__testing.html#gae99d5c969c290b1234140c49bb9d8cf8">SC_TEST_EXPECT</a>(split == <span class="stringliteral">&quot;KEY&quot;</span>);</div>
 </div><!-- fragment --> 
+</div>
+</div>
+<a id="a164c52488434f02eb10fd1f47517b790" name="a164c52488434f02eb10fd1f47517b790"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a164c52488434f02eb10fd1f47517b790">&#9670;&#160;</a></span>splitOnce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SC::StringView::splitOnce </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structSC_1_1StringView.html">StringView</a></td>          <td class="paramname"><span class="paramname"><em>separator</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structSC_1_1StringView.html">StringView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>before</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structSC_1_1StringView.html">StringView</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>after</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Split at the first occurrence of a non-empty separator, excluding it from both views. </p>
+<dl class="section return"><dt>Returns</dt><dd>False without changing either output if the separator is empty or absent. </dd></dl>
+
 </div>
 </div>
 <a id="a485982b02e6830f9d803075cc11d0c6e" name="a485982b02e6830f9d803075cc11d0c6e"></a>

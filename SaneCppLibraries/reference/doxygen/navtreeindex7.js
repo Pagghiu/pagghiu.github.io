@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"structSC_1_1CommandLineArguments.html":[25,0,0,121],
 "structSC_1_1CommandLineOption.html":[24,0,0,122],
 "structSC_1_1CommandLineOption.html":[25,0,0,122],
 "structSC_1_1CommandLineParseResult.html":[24,0,0,123],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "structSC_1_1FileDescriptor.html#a5baaec32600e7b189aa6a2624269b62c":[23,8,2,1],
 "structSC_1_1FileDescriptor.html#a5faef430490ca0823e4a588877e71341":[23,8,2,7],
 "structSC_1_1FileDescriptor.html#a6e6c17c4e2186230d5f14abb108993df":[23,8,2,14],
-"structSC_1_1FileDescriptor.html#a844dbe6f264380e03a17c1c077ebcea6":[23,8,2,18],
-"structSC_1_1FileDescriptor.html#a8778b0792422ac7ef8d4178be9fa7f29":[23,8,2,10]
+"structSC_1_1FileDescriptor.html#a844dbe6f264380e03a17c1c077ebcea6":[23,8,2,18]
 };

@@ -237,13 +237,14 @@ var NAVTREE =
       [ "Windows", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md514", null ],
       [ "Verify And Stop", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md515", null ],
       [ "Verify the portable PEM pair", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md516", null ],
-      [ "Limits And Maintenance", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md517", null ]
+      [ "Capacity and recovery", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md517", null ],
+      [ "Limits And Maintenance", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md518", null ]
     ] ],
     [ "Windows PEM enrollment", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html", [
-      [ "Prepare", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md519", null ],
-      [ "Enroll once", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md520", null ],
-      [ "Verify and serve", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md521", null ],
-      [ "Interrupted or failed attempt", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md522", null ]
+      [ "Prepare", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md520", null ],
+      [ "Enroll once", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md521", null ],
+      [ "Verify and serve", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md522", null ],
+      [ "Interrupted or failed attempt", "md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md523", null ]
     ] ],
     [ "Topics", "topics.html", "topics" ],
     [ "Namespaces", "namespaces.html", [
@@ -280,16 +281,16 @@ var NAVTREEINDEX =
 "group__group__file.html",
 "library_fibers.html#autotoc_md211",
 "library_testing.html#autotoc_md441",
-"structSC_1_1AsyncEventLoop.html#a140955a0922bc27bcdee15e4d4fdf03a",
-"structSC_1_1AsyncLoopWakeUp.html#a8c5574bae42f75cd0be00ab2b12e7e1e",
-"structSC_1_1AsyncSocketConnect.html",
-"structSC_1_1CommandLineOption.html",
-"structSC_1_1FileDescriptor.html#a8d049c7cf189a6605719229cb3783c3a",
+"structSC_1_1AsyncEventLoop.html#a10f7a7f846c5879a2ad6c66e77e1d56a",
+"structSC_1_1AsyncLoopWakeUp.html#a39e92a08c9a6feff8250691c33bc421d",
+"structSC_1_1AsyncSocketAccept.html#a1f62e593a1a20cf094396f9d307fcdb2",
+"structSC_1_1CommandLineArguments.html",
+"structSC_1_1FileDescriptor.html#a8778b0792422ac7ef8d4178be9fa7f29",
 "structSC_1_1HttpAsyncFileServer.html#a8e099b884c0e7d40a4cfa3ebed0fd11a",
-"structSC_1_1HttpParser.html#a2e7a31ffb1e096e00f8aa82a87745e33a72381d4605940627a6e846d5f3155c51",
-"structSC_1_1Process.html#a59b5b8e5d4f0482c6f296133d608616a",
-"structSC_1_1StringIterator.html#a1e744c97afce583ff5ad55d782ae084c",
-"structSC_1_1VectorSet.html"
+"structSC_1_1HttpParser.html#a2e7a31ffb1e096e00f8aa82a87745e33a4c3880bb027f159e801041b1021e88e8",
+"structSC_1_1Process.html#a12f23b577863eaf5b43edeadc87fbe23",
+"structSC_1_1StringIterator.html#a02ae8ef1276bb06e27eb6b1587174f91",
+"structSC_1_1VectorMap.html#af2f0d63aaa1424c498aab503b42ff140"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"structSC_1_1AsyncEventLoop.html#a10f7a7f846c5879a2ad6c66e77e1d56a":[25,0,0,10,2],
 "structSC_1_1AsyncEventLoop.html#a140955a0922bc27bcdee15e4d4fdf03a":[24,0,0,10,32],
 "structSC_1_1AsyncEventLoop.html#a140955a0922bc27bcdee15e4d4fdf03a":[25,0,0,10,32],
 "structSC_1_1AsyncEventLoop.html#a1bc6365abc9c05fdbeec9c7f4519c319":[24,0,0,10,26],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "structSC_1_1AsyncLoopTimeout.html#a76a0782e54004630cfa54b555ab09134":[25,0,0,33,3],
 "structSC_1_1AsyncLoopWakeUp.html":[24,0,0,34],
 "structSC_1_1AsyncLoopWakeUp.html":[25,0,0,34],
-"structSC_1_1AsyncLoopWakeUp.html#a39e92a08c9a6feff8250691c33bc421d":[24,0,0,34,2],
-"structSC_1_1AsyncLoopWakeUp.html#a39e92a08c9a6feff8250691c33bc421d":[25,0,0,34,2]
+"structSC_1_1AsyncLoopWakeUp.html#a39e92a08c9a6feff8250691c33bc421d":[24,0,0,34,2]
 };

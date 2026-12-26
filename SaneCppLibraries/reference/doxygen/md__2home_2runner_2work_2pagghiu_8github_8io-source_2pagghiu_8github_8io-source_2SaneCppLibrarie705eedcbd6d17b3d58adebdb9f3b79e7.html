@@ -133,12 +133,13 @@ $(function(){initNavTree('md__2home_2runner_2work_2pagghiu_8github_8io-source_2p
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Platform   </th><th class="markdownTableHeadNone">TLS implementation   </th><th class="markdownTableHeadNone">Identity supplied by you    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Windows   </td><td class="markdownTableBodyNone">Schannel, TLS 1.2 default or explicit TLS 1.3-only   </td><td class="markdownTableBodyNone">Existing CurrentUser Microsoft Software KSP RSA signing key plus a matching PEM pair or DER leaf and optional DER intermediate    </td></tr>
+<td class="markdownTableBodyNone">Windows   </td><td class="markdownTableBodyNone">Schannel or explicit OpenSSL 3   </td><td class="markdownTableBodyNone">Schannel: existing CurrentUser Microsoft Software KSP RSA signing key plus matching PEM or DER. OpenSSL: PEM pair only    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">macOS (tested on 27.2.1, Apple Silicon)   </td><td class="markdownTableBodyNone">Secure Transport 1.2 by default; Network.framework for 1.3   </td><td class="markdownTableBodyNone">RSA PEM pair or PKCS#12 file, imported into memory only    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Linux   </td><td class="markdownTableBodyNone">GnuTLS or OpenSSL 3, TLS 1.2 default or explicit TLS 1.3-only   </td><td class="markdownTableBodyNone">PEM certificate chain and unencrypted PEM private key   </td></tr>
+<td class="markdownTableBodyNone">Linux   </td><td class="markdownTableBodyNone">GnuTLS or OpenSSL 3   </td><td class="markdownTableBodyNone">PEM certificate chain and unencrypted PEM private key   </td></tr>
 </table>
+<p>Pass <code>--tls-version=1.2-1.3</code> to accept TLS 1.2 and TLS 1.3 simultaneously. This uses Network.framework on macOS, including for 1.2 peers. Omitting the flag still pins TLS 1.2; <code>--tls-version=1.3</code> pins TLS 1.3.</p>
 <p>The example defaults to TLS 1.2 for a common native-platform baseline. Select <code>--tls-version 1.3</code> for an exact TLS 1.3-only policy on a supported provider. The explicit policy rejects TLS 1.2 clients. Windows uses Schannel message mode when the platform supports it. macOS uses the Network.framework listener for 1.3. The native Windows/macOS paths need no external TLS library, provider headers, <code>.mm</code> source or TLS link flags.</p>
 <h1><a class="anchor" id="autotoc_md510"></a>
 Build</h1>
@@ -159,8 +160,9 @@ Same PEM files, same arguments</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>--identity-name=NAME --existing-only</code>   </td><td class="markdownTableBodyNone">In memory   </td><td class="markdownTableBodyNone">Verify and borrow NAME    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>--identity-name=NAME --allow-persistence</code>   </td><td class="markdownTableBodyNone">In memory   </td><td class="markdownTableBodyNone">Same as existing-only until creation is qualified   </td></tr>
+<td class="markdownTableBodyNone"><code>--identity-name=NAME --allow-persistence</code>   </td><td class="markdownTableBodyNone">In memory   </td><td class="markdownTableBodyNone">Same as existing-only; the listener never creates keys   </td></tr>
 </table>
+<p>The PEM branch calls <code>options.setPemIdentity(credentials, chain, key, provision)</code> once before starting. The listener selects the backend. Keep the credentials and PEM buffers alive and unchanged through drain and discard all staged options before reusing the credentials, including after a failed bind.</p>
 <p>Neither flag creates a key. For first-time Windows setup, see the separate <a class="el" href="md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html">WindowsPemProvision</a> utility. It must run under the server account before startup. Windows needs a matching, non-exportable, signing-only CurrentUser Microsoft Software KSP RSA key of at least 2048 bits. The example checks the supplied private key against the leaf in memory, then checks the named key. A missing key or mismatched pair stops startup before the server listens. On Windows 11 ARM64, the same PEM files and <code>--existing-only</code> served six verified requests per run with four slots under both TLS 1.2 and TLS 1.3 in Debug and Release.</p>
 <p>Use a trusted name of 1-255 ASCII letters, digits, dots, underscores or hyphens, starting with a letter or digit. Do not combine these flags with <code>--key-name</code>. If you don't have the private key file on Windows, use the DER instructions below.</p>
 <h1><a class="anchor" id="autotoc_md512"></a>
@@ -245,12 +247,31 @@ Verify And Stop</h1>
 <div class="fragment"><div class="line">curl --noproxy &#39;*&#39; --cacert _Build/BasicHttpsServerDemo/certificate.pem https://localhost:8443/</div>
 </div><!-- fragment --><p>For an issued identity use its trusted root bundle instead. The URL hostname must match the certificate. Do not use <code>-k</code>/<code>--insecure</code> or disable revocation checks to hide a trust failure. Native clients may apply additional platform trust policies.</p>
 <p>To test from another machine, choose a specific reachable listening address with <code>--interface</code> and use curl's <code>--resolve localhost:8443:SERVER_ADDRESS</code> for the localhost fixture. This does not change DNS or trust stores. Choose a free <code>--port</code> when running multiple instances.</p>
-<p>The server exits naturally after <code>--seconds</code> and prints request/peer-error counts. Plain HTTP on the TLS port and rejected TLS peers may increment peer errors; a subsequent valid request should still work. No stdin or signal handler is needed. Keep test files private, retain them until the server exits, then remove only your own temporary files. The Windows persisted key remains the operator's property.</p>
+<p>The server exits naturally after <code>--seconds</code> and prints request/peer-error counts. Use <code>--handshake-ms</code> to set a positive per-peer handshake deadline (default 30,000 ms). Plain HTTP on the TLS port and rejected TLS peers may increment peer errors; a subsequent valid request should still work. No stdin or signal handler is needed. Keep test files private, retain them until the server exits, then remove only your own temporary files. The Windows persisted key remains the operator's property.</p>
 <h1><a class="anchor" id="autotoc_md516"></a>
 Verify the portable PEM pair</h1>
 <p>On Linux or macOS, run <code>python3 Support/Scripts/CheckPortablePem.py Debug</code>. On Linux, append <code>--backend gnutls</code> or <code>--backend openssl</code> to select a provider. On macOS the independent client requires Node.js. Repeat with <code>Release</code> for the optimized build. Add <code>--policy existing-only</code> or <code>--policy allow-persistence</code> to check the named CLI modes. The runner refuses named tests on Windows.</p>
-<p>For each TLS version the script first checks that the server rejects an unrelated private key before listening. It then replaces the key and starts the server again on the same port. Both platforms use the same public RSA test key and leaf-first chain. Only the server receives the intermediate. The independent client trusts just the fixture root and verifies <code>localhost</code>, the exact leaf, and six responses each for TLS 1.2 and 1.3. Three successive pairs of live connections force slot reuse. Nothing is installed globally. The test chain expires on 2036-01-01. Never deploy this public test key.</p>
+<p>For each TLS version the script first checks that the server rejects an unrelated private key before listening. It then replaces the key and starts the server again on the same port. Both platforms use the same public RSA test key and leaf-first chain. Only the server receives the intermediate. The independent client trusts just the fixture root and verifies <code>localhost</code>, the exact leaf, and six responses each for TLS 1.2, TLS 1.3 and the mixed listener. The pinned TLS 1.3 listener must reject TLS 1.2 before serving valid peers. Three successive pairs of live connections force slot reuse. Nothing is installed globally. The test chain expires on 2036-01-01. Never deploy this public test key.</p>
 <h1><a class="anchor" id="autotoc_md517"></a>
+Capacity and recovery</h1>
+<p>Run from the repository root, picking one command for the target platform:</p>
+<div class="fragment"><div class="line">python3 Support/Scripts/CheckPortablePem.py Release --soak --backend gnutls</div>
+<div class="line">python3 Support/Scripts/CheckPortablePem.py Release --soak --backend openssl</div>
+<div class="line">python3 Support/Scripts/CheckPortablePem.py Release --soak  # macOS</div>
+<div class="line">python Support/Scripts/CheckWindowsOpenSSL.py Release --soak</div>
+</div><!-- fragment --><p>The Windows command needs an x64 MSVC environment and a clean Native output directory. It downloads a digest-pinned MinGit archive for its OpenSSL 3 DLLs; pass <code>--archive PATH</code> for the same archive offline. No keys are enrolled.</p>
+<p>The 25-second run fills four slots with incomplete handshakes and opens a fifth connection. Excess peers can be closed or queued, not guaranteed service. After the one-second deadlines, twelve peers disconnect mid-handshake. Five batches must then serve a total of 240 authenticated requests, half at each version. The server must stop naturally. This passed on macOS ARM64 Network.framework, Windows x64 OpenSSL under ARM64 emulation, and both Linux ARM64 providers. It does not measure throughput or maximum load.</p>
+<p>Linux Release loopback samples after 48 and 240 requests, in KiB:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Provider   </th><th class="markdownTableHeadRight">Two live peers: RSS   </th><th class="markdownTableHeadRight">Idle RSS   </th><th class="markdownTableHeadRight">Provider mappings, live / idle    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GnuTLS   </td><td class="markdownTableBodyRight">6,288 to 6,292   </td><td class="markdownTableBodyRight">3,220 to 3,224   </td><td class="markdownTableBodyRight">1,780 / 0    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">OpenSSL 3   </td><td class="markdownTableBodyRight">7,500 to 7,504   </td><td class="markdownTableBodyRight">7,500 to 7,504   </td><td class="markdownTableBodyRight">4,356 / 4,356   </td></tr>
+</table>
+<p>Both servers returned from eight open descriptors to six after every batch. The Linux check requires stable idle descriptor counts and at most 2 MiB idle RSS variation after warmup. Provider mappings are resident pages of libgnutls or libssl and libcrypto from <code>/proc/PID/smaps</code>, included in total RSS. They do not isolate provider heap usage. These observations are not a leak proof or a memory guarantee on another system.</p>
+<h1><a class="anchor" id="autotoc_md518"></a>
 Limits And Maintenance</h1>
 <p>Identity file storage is bounded: Windows 16 KiB per DER certificate, macOS 64 KiB PKCS#12, 32 KiB PEM chain and 16 KiB PEM key (8 KiB decoded on macOS and Windows). Oversized files fail instead of being truncated. The library's own per-certificate limits still apply. There are no uploads, routing, certificate issuance/reload, HTTP/2 or proxy features.</p>
 <p>Further reading in the repository: <code>Documentation/Libraries/Tls.md</code>, <code>Documentation/Libraries/Https.md</code>, and <code>Documentation/Pages/TlsHttpsDraftPolicy.md</code>. </p>

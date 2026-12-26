@@ -4,7 +4,7 @@ var searchData=
   ['macos_20tls_201_203_1',['macOS TLS 1.3',['../library_https.html#autotoc_md310',1,'']]],
   ['macresult_2',['MacResult',['../structSC_1_1Cryptography_1_1MacResult.html',1,'SC::Cryptography']]],
   ['macros_3',['Compiler Macros',['../group__group__foundation__compiler__macros.html',1,'']]],
-  ['maintenance_4',['Limits And Maintenance',['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md517',1,'']]],
+  ['maintenance_4',['Limits And Maintenance',['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md518',1,'']]],
   ['maintenance_5',['Updates and maintenance',['../tls_https_draft_policy.html#autotoc_md82',1,'']]],
   ['maintenance_20details_6',['Design and maintenance details',['../library_tls.html#autotoc_md487',1,'']]],
   ['make_20a_20request_20and_20read_20its_20body_7',['Make a request and read its body',['../library_http.html#autotoc_md281',1,'']]],

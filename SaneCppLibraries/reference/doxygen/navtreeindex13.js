@@ -1,5 +1,9 @@
 var NAVTREEINDEX13 =
 {
+"structSC_1_1VectorMap.html#af2f0d63aaa1424c498aab503b42ff140":[23,5,6,1],
+"structSC_1_1VectorMapItem.html":[23,5,5],
+"structSC_1_1VectorMapItem.html#a533aefb6782d5bfc51d0d60f15f46005":[23,5,5,0],
+"structSC_1_1VectorMapItem.html#a901ac38f0f4321168ffb31a1cf089db5":[23,5,5,1],
 "structSC_1_1VectorSet.html":[23,5,7],
 "structSC_1_1VectorSet.html#a001a0bc2e0feb8bdf7e41507735a02b7":[23,5,7,0],
 "structSC_1_1VectorSet.html#a31f5fabf203f6adee90cb18d6298aba5":[23,5,7,3],

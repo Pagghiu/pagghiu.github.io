@@ -1,5 +1,6 @@
 var NAVTREEINDEX10 =
 {
+"structSC_1_1HttpParser.html#a2e7a31ffb1e096e00f8aa82a87745e33a4c3880bb027f159e801041b1021e88e8":[23,14,26,3,0],
 "structSC_1_1HttpParser.html#a2e7a31ffb1e096e00f8aa82a87745e33a72381d4605940627a6e846d5f3155c51":[23,14,26,3,6],
 "structSC_1_1HttpParser.html#a2e7a31ffb1e096e00f8aa82a87745e33aac101b32dda4448cf13a93fe283dddd8":[23,14,26,3,8],
 "structSC_1_1HttpParser.html#a2e7a31ffb1e096e00f8aa82a87745e33ade95187661e0be14963103a4409c1722":[23,14,26,3,5],
@@ -119,6 +120,7 @@ var NAVTREEINDEX10 =
 "structSC_1_1HttpsServer.html#ac8c4bdd6ef95822e84d5fcbe1c6b4e3f":[25,0,0,286,0],
 "structSC_1_1HttpsServerConnection.html":[23,16,2],
 "structSC_1_1HttpsServerOptions.html":[23,16,3],
+"structSC_1_1HttpsServerOptions.html#a64b3fdd00675343a9bcf8f5fcd4e811e":[23,16,3,0],
 "structSC_1_1HttpsServerTransport.html":[23,16,4],
 "structSC_1_1HttpsServerTransport.html#a3ed6d9f9bb1320f22abb8d3aab6458c3":[23,16,4,1],
 "structSC_1_1HttpsServerTransport.html#a93e80b0f3c5113cd308f40e2de2f6e8f":[23,16,4,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX10 =
 "structSC_1_1PluginSysroot.html#a2b5013f2a04e39fa50e79b2fc4db32a0":[23,21,5,0],
 "structSC_1_1PluginSysroot.html#a2e434b3347a577431c6973b22d8a12fd":[23,21,5,1],
 "structSC_1_1PluginSysroot.html#ae8f6962f12e8226099a0b2685aa51bec":[23,21,5,2],
-"structSC_1_1Process.html":[23,22,1],
-"structSC_1_1Process.html#a12f23b577863eaf5b43edeadc87fbe23":[23,22,1,6],
-"structSC_1_1Process.html#a1ee19bc1b23bdd6cf476b3a57e3bb852":[23,22,1,5]
+"structSC_1_1Process.html":[23,22,1]
 };

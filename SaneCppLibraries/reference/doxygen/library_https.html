@@ -267,27 +267,24 @@ Make an HTTPS request</h1>
 <p>Sequential requests to the same scheme, host, and port can reuse the established TLS connection. A different origin creates a new connection and fresh TLS state.</p>
 <h1><a class="anchor" id="autotoc_md308"></a>
 Build your own HTTPS server</h1>
-<p>Load both files into byte spans as in <a href="../../Examples/BasicHttpsServer/BasicHttpsServer.cpp">BasicHttpsServer</a>. Prepare the credentials once, before starting the listener:</p>
+<p>Load both files into byte spans as in <a href="../../Examples/BasicHttpsServer/BasicHttpsServer.cpp">BasicHttpsServer</a>. Choose the backend first. This example serves both TLS versions on one port with the same code on all three platforms:</p>
 <div class="fragment"><div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structSC_1_1TlsServerCredentials.html">SC::TlsServerCredentials</a> credentials;</div>
-<div class="line"><span class="keyword">auto</span> options = <a class="code hl_function" href="structSC_1_1HttpsServer.html#a950a1cdac2c293615eaf3c2aaa1e3433">SC::HttpsServer&lt;4&gt;::forVersion</a>(SC::TlsVersion::TLS13);</div>
+<div class="line"><span class="keyword">auto</span> options = <a class="code hl_function" href="structSC_1_1HttpsServer.html#aec3573934c6ce4930ef01edbbcce5856">SC::HttpsServer&lt;4&gt;::forNegotiation</a>();</div>
 <div class="line"><a class="code hl_struct" href="structSC_1_1TlsProvisionOptions.html">SC::TlsProvisionOptions</a> provision;</div>
-<div class="line">provision.<a class="code hl_variable" href="structSC_1_1TlsProvisionOptions.html#a9b0ccf88566b20acf68ebc754642b968">backend</a>     = options.backend.backend;</div>
 <div class="line">provision.<a class="code hl_variable" href="structSC_1_1TlsProvisionOptions.html#ade3718f6b5cb61b401dfcc2022f5df8e">name</a>        = <span class="stringliteral">&quot;MyApplication.Server.v1&quot;</span>;</div>
 <div class="line">provision.persistence = SC::TlsPersistence::ExistingOnly;</div>
-<div class="line">SC_TRY(credentials.<a class="code hl_function" href="structSC_1_1TlsServerCredentials.html#ac308eb1439e0009a8b4778e20c3c9196">provision</a>(certificatePem, privateKeyPem, provision));</div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html_a950a1cdac2c293615eaf3c2aaa1e3433"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a950a1cdac2c293615eaf3c2aaa1e3433">SC::HttpsServer::forVersion</a></div><div class="ttdeci">static HttpsServerOptions forVersion(TlsVersion version)</div><div class="ttdoc">Select one exact version with native Windows/Apple providers. Does not change TlsBackend Auto.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:28</div></div>
+<div class="line">SC_TRY(options.setPemIdentity(credentials, certificatePem, privateKeyPem, provision));</div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_aec3573934c6ce4930ef01edbbcce5856"><div class="ttname"><a href="structSC_1_1HttpsServer.html#aec3573934c6ce4930ef01edbbcce5856">SC::HttpsServer::forNegotiation</a></div><div class="ttdeci">static HttpsServerOptions forNegotiation()</div><div class="ttdoc">Negotiate TLS 1.2 or 1.3 on one listener.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:40</div></div>
 <div class="ttc" id="astructSC_1_1TlsProvisionOptions_html"><div class="ttname"><a href="structSC_1_1TlsProvisionOptions.html">SC::TlsProvisionOptions</a></div><div class="ttdef"><b>Definition</b> Tls.h:249</div></div>
-<div class="ttc" id="astructSC_1_1TlsProvisionOptions_html_a9b0ccf88566b20acf68ebc754642b968"><div class="ttname"><a href="structSC_1_1TlsProvisionOptions.html#a9b0ccf88566b20acf68ebc754642b968">SC::TlsProvisionOptions::backend</a></div><div class="ttdeci">TlsBackendKind backend</div><div class="ttdoc">Use the same selection as the listener.</div><div class="ttdef"><b>Definition</b> Tls.h:265</div></div>
 <div class="ttc" id="astructSC_1_1TlsProvisionOptions_html_ade3718f6b5cb61b401dfcc2022f5df8e"><div class="ttname"><a href="structSC_1_1TlsProvisionOptions.html#ade3718f6b5cb61b401dfcc2022f5df8e">SC::TlsProvisionOptions::name</a></div><div class="ttdeci">StringSpan name</div><div class="ttdoc">Trusted application name for named policies only.</div><div class="ttdef"><b>Definition</b> Tls.h:252</div></div>
 <div class="ttc" id="astructSC_1_1TlsServerCredentials_html"><div class="ttname"><a href="structSC_1_1TlsServerCredentials.html">SC::TlsServerCredentials</a></div><div class="ttdoc">Address-stable borrowed server configuration.</div><div class="ttdef"><b>Definition</b> Tls.h:271</div></div>
-<div class="ttc" id="astructSC_1_1TlsServerCredentials_html_ac308eb1439e0009a8b4778e20c3c9196"><div class="ttname"><a href="structSC_1_1TlsServerCredentials.html#ac308eb1439e0009a8b4778e20c3c9196">SC::TlsServerCredentials::provision</a></div><div class="ttdeci">Result provision(Span&lt; const char &gt; chain, Span&lt; const char &gt; key, const TlsProvisionOptions &amp;options={})</div><div class="ttdoc">Memory backends validate the pair at startup.</div></div>
-</div><!-- fragment --><p>Keep the credentials and file buffers alive through shutdown. For an existing Windows key without a private key file, or a macOS PKCS#12 archive, use <code>TlsServerIdentity</code> instead. See <a class="el" href="library_tls.html">Tls</a>.</p>
-<p>Include <code>SaneCppHttps.h</code>. The server reserves TLS storage for four simultaneous clients. Each HTTP slot can be reused by later clients. Attach the prepared credentials:</p>
+</div><!-- fragment --><p>Schannel checks an existing CurrentUser key with that name. It never creates one. Linux and macOS use the PEM bytes in memory. For memory-only operation omit the fourth argument; on Windows select <code>options.backend.backend = SC::TlsBackendKind::OpenSSL3</code> first and supply the runtime DLLs.</p>
+<p>Keep the credentials and both buffers stable through shutdown and discard all option copies before closing or reusing the credentials. Stop on any error: a failed replacement leaves the old identity selected. For an existing Windows key without a private key file, or a macOS PKCS#12 archive, use <code>TlsServerIdentity</code> instead. See <a class="el" href="library_tls.html">Tls</a>.</p>
+<p>Include <code>SaneCppHttps.h</code>. The server reserves TLS storage for four simultaneous clients. Each HTTP slot can be reused by later clients. Start with the prepared options:</p>
 <div class="fragment"><div class="line"><span class="keyword">using </span>ServerConnection = <a class="code hl_struct" href="structSC_1_1HttpAsyncConnection.html">SC::HttpAsyncConnection&lt;4, 6, 8 * 1024, 8 * 1024&gt;</a>;</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">static</span> ServerConnection serverConnections[4];</div>
 <div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structSC_1_1HttpsServer.html">SC::HttpsServer&lt;4&gt;</a> server;</div>
-<div class="line">SC_TRY(options.tls.setIdentity(credentials));</div>
 <div class="line"> </div>
 <div class="line">server.onError = [](SC::Result error)</div>
 <div class="line">{</div>
@@ -304,7 +301,7 @@ Build your own HTTPS server</h1>
 <div class="ttc" id="astructSC_1_1HttpAsyncConnection_html"><div class="ttname"><a href="structSC_1_1HttpAsyncConnection.html">SC::HttpAsyncConnection</a></div><div class="ttdoc">Adds compile-time configurable read and write queues to HttpConnection.</div><div class="ttdef"><b>Definition</b> HttpAsyncServer.h:24</div></div>
 <div class="ttc" id="astructSC_1_1HttpConnection_html"><div class="ttname"><a href="structSC_1_1HttpConnection.html">SC::HttpConnection</a></div><div class="ttdoc">Http connection abstraction holding both the incoming and outgoing messages in an HTTP transaction.</div><div class="ttdef"><b>Definition</b> HttpConnection.h:489</div></div>
 <div class="ttc" id="astructSC_1_1HttpsServer_html"><div class="ttname"><a href="structSC_1_1HttpsServer.html">SC::HttpsServer</a></div><div class="ttdoc">Fixed-capacity HTTP/1.1 listener.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:15</div></div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html_a30497691fc5e4662648f962303a4eb24"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a30497691fc5e4662648f962303a4eb24">SC::HttpsServer::start</a></div><div class="ttdeci">Result start(AsyncEventLoop &amp;loop, Connection(&amp;slots)[Capacity], StringSpan address, uint16_t port, const HttpsServerOptions &amp;options)</div><div class="ttdoc">A successful start requires stop, loop drain, then close.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:47</div></div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_a30497691fc5e4662648f962303a4eb24"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a30497691fc5e4662648f962303a4eb24">SC::HttpsServer::start</a></div><div class="ttdeci">Result start(AsyncEventLoop &amp;loop, Connection(&amp;slots)[Capacity], StringSpan address, uint16_t port, const HttpsServerOptions &amp;options)</div><div class="ttdoc">A successful start requires stop, loop drain, then close.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:58</div></div>
 </div><!-- fragment --><p>Set both handlers and use a nonzero port. Install <code>onReady</code> before starting if you need to announce the address. It can run during <code>start()</code> or later on the loop. Use <code>TLS12</code> instead for exact TLS 1.2. After <code>server.start()</code>, drive <code>loop.run()</code> to accept clients and invoke <code>onRequest</code>. Arrange a timer or another application event to call <code>server.stop()</code> when you want to finish, as the runnable example does. Check the <code>sendText()</code> result in your handler and report failures through your application's error path.</p>
 <h2><a class="anchor" id="autotoc_md309"></a>
 Inspect the connection</h2>
@@ -314,10 +311,21 @@ Inspect the connection</h2>
 <div class="line">{</div>
 <div class="line">    console.print(<span class="stringliteral">&quot;{} / {}\n&quot;</span>, info-&gt;negotiatedProtocol, info-&gt;cipherName);</div>
 <div class="line">}</div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html_a26c363525eac8f04392b75e26147c0f2"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a26c363525eac8f04392b75e26147c0f2">SC::HttpsServer::getTlsInfo</a></div><div class="ttdeci">const TlsBackendInfo * getTlsInfo(const HttpConnection &amp;connection) const</div><div class="ttdoc">Borrowed for the current peer only, as in HttpsServerTransport.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:99</div></div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_a26c363525eac8f04392b75e26147c0f2"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a26c363525eac8f04392b75e26147c0f2">SC::HttpsServer::getTlsInfo</a></div><div class="ttdeci">const TlsBackendInfo * getTlsInfo(const HttpConnection &amp;connection) const</div><div class="ttdoc">Borrowed for the current peer only, as in HttpsServerTransport.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:110</div></div>
 <div class="ttc" id="astructSC_1_1TlsBackendInfo_html"><div class="ttname"><a href="structSC_1_1TlsBackendInfo.html">SC::TlsBackendInfo</a></div><div class="ttdoc">Information about the selected backend and negotiated connection.</div><div class="ttdef"><b>Definition</b> Tls.h:143</div></div>
 </div><!-- fragment --><p>The query returns null during negotiation, after TLS failure/close, or for another server's connection. It is a live view, not a snapshot: query on the server loop and copy strings into your own storage if retaining them beyond this connection. A fresh query on a reused slot describes its current peer. Provider-dependent fields can be empty; native Schannel and Secure Transport currently omit the cipher name.</p>
-<p>The basic example defaults to TLS 1.2. On all three platforms, <code>--tls-version 1.3</code> requires TLS 1.3. On macOS this selects Network.framework rather than Secure Transport.</p>
+<p>The basic example defaults to TLS 1.2. Choose a policy before starting the listener:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">BasicHttpsServer flag   </th><th class="markdownTableHeadNone">Server options   </th><th class="markdownTableHeadNone">Accepted peers    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>--tls-version=1.2-1.3</code>   </td><td class="markdownTableBodyNone"><code>forNegotiation()</code>   </td><td class="markdownTableBodyNone">Both versions on the same port, preferring 1.3    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>--tls-version=1.2</code>   </td><td class="markdownTableBodyNone"><code>forVersion(TlsVersion::TLS12)</code>   </td><td class="markdownTableBodyNone">TLS 1.2 only    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>--tls-version=1.3</code>   </td><td class="markdownTableBodyNone"><code>forVersion(TlsVersion::TLS13)</code>   </td><td class="markdownTableBodyNone">TLS 1.3 only   </td></tr>
+</table>
+<p>Use the runtime-version server for negotiation. On Apple this selects Network.framework for both versions and requires blocks support. Windows requires a TLS 1.3-capable Schannel runtime or explicit OpenSSL 3. No failed handshake is retried at a lower version.</p>
 <h2><a class="anchor" id="autotoc_md310"></a>
 macOS TLS 1.3</h2>
 <p>Use the separate network adapters with Apple Clang blocks enabled. They own TCP; they cannot upgrade an existing socket. This path was tested on macOS 27.2.1 on Apple Silicon.</p>
@@ -353,7 +361,7 @@ Stop the server</h2>
 <div class="line"> </div>
 <div class="line"><span class="comment">// After loop.run() returns, outside callbacks:</span></div>
 <div class="line">SC_TRY(server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#ac8c4bdd6ef95822e84d5fcbe1c6b4e3f">close</a>());</div>
-<div class="ttc" id="astructSC_1_1HttpsServer_html_ac8c4bdd6ef95822e84d5fcbe1c6b4e3f"><div class="ttname"><a href="structSC_1_1HttpsServer.html#ac8c4bdd6ef95822e84d5fcbe1c6b4e3f">SC::HttpsServer::close</a></div><div class="ttdeci">Result close()</div><div class="ttdoc">Call outside callbacks after draining the loop, before destroying the server.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:122</div></div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_ac8c4bdd6ef95822e84d5fcbe1c6b4e3f"><div class="ttname"><a href="structSC_1_1HttpsServer.html#ac8c4bdd6ef95822e84d5fcbe1c6b4e3f">SC::HttpsServer::close</a></div><div class="ttdeci">Result close()</div><div class="ttdoc">Call outside callbacks after draining the loop, before destroying the server.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:133</div></div>
 </div><!-- fragment --><p>After a synchronous start failure, drain and close without calling stop. Keep the server, HTTP slots and borrowed identity alive through this sequence and callback return. Check every close result. A timed server stop cancels remaining connections; it is not an unlimited graceful-drain service policy.</p>
 <h1><a class="anchor" id="autotoc_md313"></a>
 Choose the right HTTP layer</h1>
@@ -377,7 +385,7 @@ Platform support and identities</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Platform   </th><th class="markdownTableHeadNone">HTTPS client   </th><th class="markdownTableHeadNone">HTTPS server   </th><th class="markdownTableHeadNone">Default TLS backend    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Windows   </td><td class="markdownTableBodyNone">Yes; system trust   </td><td class="markdownTableBodyNone">Yes; caller-provisioned CurrentUser key   </td><td class="markdownTableBodyNone">OS Schannel, TLS 1.2 by default, explicit 1.3    </td></tr>
+<td class="markdownTableBodyNone">Windows   </td><td class="markdownTableBodyNone">Yes; system or private roots   </td><td class="markdownTableBodyNone">Yes; named key or explicit OpenSSL 3 with PEM   </td><td class="markdownTableBodyNone">OS Schannel, TLS 1.2 by default, explicit 1.3    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">macOS   </td><td class="markdownTableBodyNone">Yes; system or custom trust   </td><td class="markdownTableBodyNone">Yes; memory-only RSA PEM or PKCS#12   </td><td class="markdownTableBodyNone">Secure Transport 1.2 or explicit Network.framework 1.3    </td></tr>
 <tr class="markdownTableRowOdd">
@@ -410,7 +418,7 @@ Configure trust and backend selection</h1>
 <div class="line"> </div>
 <div class="line">https.setOptions(options);</div>
 <div class="ttc" id="astructSC_1_1HttpsClientOptions_html"><div class="ttname"><a href="structSC_1_1HttpsClientOptions.html">SC::HttpsClientOptions</a></div><div class="ttdoc">TLS policy and backend selection for an HTTPS client transport.</div><div class="ttdef"><b>Definition</b> Https.h:35</div></div>
-</div><!-- fragment --><p>A custom CA PEM buffer works with Secure Transport, GnuTLS, and OpenSSL 3 and replaces system roots for that connection. Schannel currently supports system trust only. Windows may retrieve a missing intermediate through AIA, but still rejects self-signed and untrusted-root chains. Unsupported options produce a <code>Result</code> error instead of being ignored.</p>
+</div><!-- fragment --><p>A custom CA PEM buffer replaces the default roots for that connection. It does not disable hostname checks. Schannel accepts up to 16 roots and does not request online revocation checks with private roots. Network.framework accepts one anchor. OpenSSL uses its own default trust paths, not the Windows root store. See <a class="el" href="library_tls.html">Tls</a> for backend limits.</p>
 <p><code>https.getTlsInfo()</code> exposes available negotiated backend, TLS version, cipher, and ALPN information while the HTTPS connection is active.</p>
 <p>Changing options while a TLS connection is active marks its policy stale. Close the client before making another HTTPS request under the new policy; the old authenticated session is never silently reused.</p>
 <h1><a class="anchor" id="autotoc_md316"></a>
@@ -438,10 +446,12 @@ Errors, memory, and lifetimes</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Linux (GnuTLS or OpenSSL 3)   </td><td class="markdownTableBodyRight">23,920   </td><td class="markdownTableBodyRight">39,256   </td><td class="markdownTableBodyRight">158,032   </td></tr>
 </table>
+<p>For four slots, add four HTTP slots to the last column. Do not add the HTTPS slots again. The example also reserves 64 KiB of identity input and one credentials object (82,592 bytes on Windows x64, 96 on macOS/Linux ARM64). It prints the sizes for your build at startup. See the <a href="../../Examples/BasicHttpsServer/README.md#capacity-and-recovery">capacity and recovery check</a> for measured process memory and connection reuse.</p>
 <p>If you only serve TLS 1.3, fix the protocol in the server type:</p>
 <div class="fragment"><div class="line"><span class="keyword">static</span> <a class="code hl_struct" href="structSC_1_1HttpsServer.html">SC::HttpsServer&lt;4, SC::TlsVersion::TLS13&gt;</a> server;</div>
 <div class="line"><span class="keyword">auto</span> options = server.<a class="code hl_function" href="structSC_1_1HttpsServer.html#a950a1cdac2c293615eaf3c2aaa1e3433">forVersion</a>(SC::TlsVersion::TLS13);</div>
 <div class="line">SC_TRY(options.tls.setIdentity(credentials));</div>
+<div class="ttc" id="astructSC_1_1HttpsServer_html_a950a1cdac2c293615eaf3c2aaa1e3433"><div class="ttname"><a href="structSC_1_1HttpsServer.html#a950a1cdac2c293615eaf3c2aaa1e3433">SC::HttpsServer::forVersion</a></div><div class="ttdeci">static HttpsServerOptions forVersion(TlsVersion version)</div><div class="ttdoc">Select one exact version with native Windows/Apple providers. Does not change TlsBackend Auto.</div><div class="ttdef"><b>Definition</b> HttpsServer.h:28</div></div>
 </div><!-- fragment --><p>On macOS this uses Network.framework exclusively: 7,432 bytes per TLS slot plus shared state, or 36,136 bytes for four slots instead of 157,912. On Windows and Linux this enforces TLS 1.3 with the usual socket storage. Use the original <code>HttpsServer&lt;4&gt;</code> if you select TLS 1.2 or 1.3 at runtime, or need an explicit OpenSSL backend on macOS. The OS and provider can allocate additional memory per connection.</p>
 <p>Keep these objects alive in this order:</p>
 <ul>

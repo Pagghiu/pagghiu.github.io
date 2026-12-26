@@ -11,7 +11,7 @@ var searchData=
   ['vectorset_8',['VectorSet',['../structSC_1_1VectorSet.html',1,'SC']]],
   ['vendored_20checkout_9',['Vendored checkout',['../page_build_external.html#autotoc_md17',1,'']]],
   ['verified_20client_10',['Connect a verified client',['../library_tls.html#autotoc_md468',1,'']]],
-  ['verify_20and_20serve_11',['Verify and serve',['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md521',1,'']]],
+  ['verify_20and_20serve_11',['Verify and serve',['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md522',1,'']]],
   ['verify_20and_20stop_12',['Verify And Stop',['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md515',1,'']]],
   ['verify_20the_20portable_20pem_20pair_13',['Verify the portable PEM pair',['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie705eedcbd6d17b3d58adebdb9f3b79e7.html#autotoc_md516',1,'']]],
   ['version_14',['Version',['../structSC_1_1HttpParser.html#a2e7a31ffb1e096e00f8aa82a87745e33a34b6cd75171affba6957e308dcbd92be',1,'SC::HttpParser']]],

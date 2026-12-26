@@ -308,7 +308,7 @@ var namespaces_dup =
       [ "HttpSetCookieView", "structSC_1_1HttpSetCookieView.html", null ],
       [ "HttpsServer", "structSC_1_1HttpsServer.html", "structSC_1_1HttpsServer" ],
       [ "HttpsServerConnection", "structSC_1_1HttpsServerConnection.html", null ],
-      [ "HttpsServerOptions", "structSC_1_1HttpsServerOptions.html", null ],
+      [ "HttpsServerOptions", "structSC_1_1HttpsServerOptions.html", "structSC_1_1HttpsServerOptions" ],
       [ "HttpsServerTransport", "structSC_1_1HttpsServerTransport.html", "structSC_1_1HttpsServerTransport" ],
       [ "HttpStaticConnection", "structSC_1_1HttpStaticConnection.html", null ],
       [ "HttpURLParser", "structSC_1_1HttpURLParser.html", "structSC_1_1HttpURLParser" ],

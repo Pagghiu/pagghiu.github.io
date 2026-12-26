@@ -17,7 +17,7 @@ var searchData=
   ['endswith_14',['endsWith',['../structSC_1_1StringIterator.html#af67ee153589681126524ab6f688a8c63',1,'SC::StringIterator::endsWith()'],['../structSC_1_1StringView.html#a89be76434b8cce5d8eb64e180f6d9f21',1,'SC::StringView::endsWith()']]],
   ['endswithanyof_15',['endsWithAnyOf',['../structSC_1_1StringIterator.html#a9aac2c24648adb9a0bc6df208d6f4acd',1,'SC::StringIterator::endsWithAnyOf()'],['../structSC_1_1StringView.html#aa6d4e5b143ed8a40c4623335003b32bc',1,'SC::StringView::endsWithAnyOf()']]],
   ['endswithseparator_16',['endsWithSeparator',['../structSC_1_1Path.html#aa801defdc0f33f14e8f9bcde8409e355',1,'SC::Path']]],
-  ['enroll_20once_17',['Enroll once',['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md520',1,'']]],
+  ['enroll_20once_17',['Enroll once',['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html#autotoc_md521',1,'']]],
   ['enrollment_18',['enrollment',['../library_tls.html#autotoc_md471',1,'Optional application startup enrollment'],['../md__2home_2runner_2work_2pagghiu_8github_8io-source_2pagghiu_8github_8io-source_2SaneCppLibrarie32621ed3eef651e4ee9322fccc5c121a.html',1,'Windows PEM enrollment']]],
   ['enrollment_20record_19',['Check a Windows enrollment record',['../library_tls.html#autotoc_md472',1,'']]],
   ['entry_20',['Entry',['../structSC_1_1FileSystemIterator_1_1Entry.html',1,'SC::FileSystemIterator']]],
