@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['cacertificatespath_0',['caCertificatesPath',['../struct_s_c_1_1_tls_client_options.html#a54b7e69144c2fb3f697117e630c8faab',1,'SC::TlsClientOptions']]],
+  ['callback_1',['callback',['../struct_s_c_1_1_async_loop_timeout.html#a71c9ab224e7491e0ca068ce9a294a530',1,'SC::AsyncLoopTimeout::callback'],['../struct_s_c_1_1_async_loop_wake_up.html#a8c5574bae42f75cd0be00ab2b12e7e1e',1,'SC::AsyncLoopWakeUp::callback'],['../struct_s_c_1_1_async_process_exit.html#a8405b52c57a41561fae87ff4174ac2c9',1,'SC::AsyncProcessExit::callback'],['../struct_s_c_1_1_async_signal.html#a34e648c3fb94ca30a3ba75000581043a',1,'SC::AsyncSignal::callback'],['../struct_s_c_1_1_async_socket_connect.html#a6db77d1b4ee50004b61bde88f18ba702',1,'SC::AsyncSocketConnect::callback'],['../struct_s_c_1_1_async_socket_send.html#a03dd368f0780961e5ae30f29eb843d3d',1,'SC::AsyncSocketSend::callback'],['../struct_s_c_1_1_async_socket_receive.html#ad05f2e7bad560ecfcb96753eedaf4d8c',1,'SC::AsyncSocketReceive::callback'],['../struct_s_c_1_1_async_file_write.html#a44a1cc2aaf6ff4a00e6ad6ae31454c61',1,'SC::AsyncFileWrite::callback'],['../struct_s_c_1_1_async_file_send.html#a079a3ab3533ba1e9c30cd922af51fad9',1,'SC::AsyncFileSend::callback'],['../struct_s_c_1_1_async_loop_work.html#a62d401bd198c68164a5b97ed57b0d1cd',1,'SC::AsyncLoopWork::callback'],['../struct_s_c_1_1_async_file_system_operation.html#abf0181f7c31e796d3b33f4b2be118ac5',1,'SC::AsyncFileSystemOperation::callback']]],
+  ['canreplay_2',['canReplay',['../struct_s_c_1_1_http_client_request_body.html#a24d60a7c176a27f7829ada41feac974f',1,'SC::HttpClientRequestBody']]],
+  ['category_3',['category',['../struct_s_c_1_1_plugin_definition.html#abe93d715ea50e732a78fad3b63997b6a',1,'SC::PluginDefinition']]],
+  ['clearsequenceoncancel_4',['clearSequenceOnCancel',['../struct_s_c_1_1_async_sequence.html#ac7e9d47258b6b2dc7bd16794fad0e43c',1,'SC::AsyncSequence']]],
+  ['clearsequenceonerror_5',['clearSequenceOnError',['../struct_s_c_1_1_async_sequence.html#ab0a2938059e2d5c2a9f13497f0bf8bea',1,'SC::AsyncSequence']]],
+  ['coalesce_6',['coalesce',['../struct_s_c_1_1_async_loop_wake_up_options.html#aa06c0afdcd21289075190f02086da7aa',1,'SC::AsyncLoopWakeUpOptions::coalesce'],['../struct_s_c_1_1_async_signal_options.html#ae4f59b29a2decebe0c7b29b88d256e2e',1,'SC::AsyncSignalOptions::coalesce']]],
+  ['compilerincludepaths_7',['compilerIncludePaths',['../struct_s_c_1_1_plugin_compiler.html#acdaf8cf6b5f9223d6f26572cf6eedfb2',1,'SC::PluginCompiler']]],
+  ['compilerlibrarypaths_8',['compilerLibraryPaths',['../struct_s_c_1_1_plugin_compiler.html#abea2cb484c194d5af28bc726488f4c63',1,'SC::PluginCompiler']]],
+  ['compilerpath_9',['compilerPath',['../struct_s_c_1_1_plugin_compiler.html#ad6a2e3b02e614485ac1a3aeafce07abd',1,'SC::PluginCompiler']]],
+  ['component_10',['component',['../struct_s_c_1_1_string_view_tokenizer.html#a12e075718286ba48b21ed2dfa77ac837',1,'SC::StringViewTokenizer']]],
+  ['connectionheaderadded_11',['connectionHeaderAdded',['../struct_s_c_1_1_http_outgoing_message.html#a8ab00b4cd4f075c234d0ad1f97121c88',1,'SC::HttpOutgoingMessage']]],
+  ['connectionkeepalive_12',['connectionKeepAlive',['../struct_s_c_1_1_http_parser.html#ae5e387fcde3b2a92dd1a4b51eb651878',1,'SC::HttpParser']]],
+  ['connectionoptions_13',['connectionOptions',['../struct_s_c_1_1_named_pipe_server_options.html#af49b95de32fb9a472a8d93f5a41682f4',1,'SC::NamedPipeServerOptions::connectionOptions'],['../struct_s_c_1_1_named_pipe_client_options.html#a6e6a30332478de9bf6dcbb98a419b96f',1,'SC::NamedPipeClientOptions::connectionOptions']]],
+  ['connecttimeoutmilliseconds_14',['connectTimeoutMilliseconds',['../struct_s_c_1_1_named_pipe_client_options_1_1_windows.html#a54e579aec7e4dc49d64999d1b30d578e',1,'SC::NamedPipeClientOptions::Windows']]],
+  ['contentlength_15',['contentLength',['../struct_s_c_1_1_http_parser.html#ae8d43193a41d31df095e2f8901d75436',1,'SC::HttpParser']]],
+  ['cookies_16',['cookies',['../struct_s_c_1_1_http_client_session_memory.html#abd56e8b167f79f80d9d32c437ec21a21',1,'SC::HttpClientSessionMemory']]],
+  ['copyflags_17',['copyFlags',['../struct_s_c_1_1_file_system_1_1_copy_operation.html#abcd4cd168142a9ebf2d1c526e1c34e5f',1,'SC::FileSystem::CopyOperation']]],
+  ['creationtime_18',['creationTime',['../struct_s_c_1_1_file_descriptor_stat.html#af46f64103c9b083ff4adbd2fcec03670',1,'SC::FileDescriptorStat::creationTime'],['../struct_s_c_1_1_file_system_stat.html#a1a770d7d373b2517e9b8ed8ba02c6d02',1,'SC::FileSystemStat::creationTime']]]
+];

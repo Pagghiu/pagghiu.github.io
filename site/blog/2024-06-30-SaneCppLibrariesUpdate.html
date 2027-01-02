@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-4dqtj3le> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>☀️ Sane C++ June 24</title><meta name="description" content="Welcome to the Sane C++ Libraries June 2024 update post! The month has been spent mainly building SCExample, a small GUI example app to showcase some Libraries (mainly <code>SC::Async</code> / <code>SC::Plugin</code> / <code>SC::FileSystemWatcher</code>)."><meta property="og:title" content="☀️ Sane C++ June 24"><meta property="og:description" content="Welcome to the Sane C++ Libraries June 2024 update post! The month has been spent mainly building SCExample, a small GUI example app to showcase some Libraries (mainly <code>SC::Async</code> / <code>SC::Plugin</code> / <code>SC::FileSystemWatcher</code>)."><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/site/blog/2024-06-30-SaneCppLibrariesUpdate.html/"><link rel="canonical" href="https://pagghiu.github.io/site/blog/2024-06-30-SaneCppLibrariesUpdate.html/"><link rel="alternate" type="application/atom+xml" title="Sane Coding Blog" href="/feeds/all.atom.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><script type="module">(()=>{const e=localStorage.getItem("sc-theme"),t=e==="light"||e==="dark"?e:"dark";document.documentElement.dataset.theme=t})();</script><link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<style>.blog-post[data-astro-cid-r6jj2a6h]{min-width:0}.blog-post[data-astro-cid-r6jj2a6h] header[data-astro-cid-r6jj2a6h]{margin-bottom:2rem}time[data-astro-cid-r6jj2a6h]{display:block;margin-bottom:.65rem;color:color-mix(in srgb,var(--accent-cool) 70%,var(--muted));font-size:.82rem;font-weight:850;text-transform:uppercase}h1[data-astro-cid-r6jj2a6h]{margin:0 0 1.2rem;color:var(--text);font-size:clamp(2.7rem,7vw,4.6rem);line-height:1}header[data-astro-cid-r6jj2a6h] p[data-astro-cid-r6jj2a6h]{margin:1.4rem 0 0;color:var(--muted-strong);font-size:1.16rem;line-height:1.75}.post-hero-image[data-astro-cid-r6jj2a6h]{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2.45 / 1;margin:0;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-strong)}.post-hero-image[data-astro-cid-r6jj2a6h] img[data-astro-cid-r6jj2a6h]{width:100%;height:100%;object-fit:contain}.blog-prose[data-astro-cid-r6jj2a6h]{color:var(--muted-strong)}.blog-prose[data-astro-cid-r6jj2a6h] img{max-height:72vh;object-fit:contain;border-radius:8px;margin:1.5rem auto}.blog-prose[data-astro-cid-r6jj2a6h] a{color:var(--link)}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo{margin:1.4rem 0;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-strong);overflow:hidden}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.8rem 1rem;color:var(--accent-cool);font:700 1rem/1.5 JetBrains Mono,monospace}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption span{color:var(--text);font:600 1rem/1.5 system-ui,sans-serif}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre{margin:0;padding:1rem;border:0;border-block:1px solid var(--border);border-radius:0;font-size:clamp(.82rem,1.4vw,1rem);white-space:pre-wrap;overflow-wrap:anywhere}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre code{display:block;min-width:0;font-size:inherit;overflow-wrap:anywhere;line-height:1.6}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer{padding:.8rem 1rem;font-size:.98rem;line-height:1.5}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer code{color:var(--accent-cool)}.blog-prose[data-astro-cid-r6jj2a6h] h1[id],.blog-prose[data-astro-cid-r6jj2a6h] h2[id],.blog-prose[data-astro-cid-r6jj2a6h] h3[id]{scroll-margin-top:6rem}@media(max-width:720px){h1[data-astro-cid-r6jj2a6h]{font-size:clamp(2.2rem,12vw,3.1rem)}.post-hero-image[data-astro-cid-r6jj2a6h]{aspect-ratio:2.45 / 1}}
+</style>
+<link rel="stylesheet" href="/_astro/index.JvRTTUI7.css"></head> <body class="blog-body" data-astro-cid-4dqtj3le> <header class="blog-header" data-astro-cid-4dqtj3le> <div class="shell blog-nav" data-astro-cid-4dqtj3le> <a class="blog-brand" href="/" data-astro-cid-4dqtj3le> <img src="/images/favicon.png" alt="" width="46" height="46" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Sane Coding Blog</strong> <span data-astro-cid-4dqtj3le>Notes on Sane C++ Libraries and practical systems work.</span> </a> <div class="blog-actions" data-astro-cid-4dqtj3le> <nav aria-label="Primary" data-astro-cid-4dqtj3le> <a href="/" data-astro-cid-4dqtj3le>Blog</a> <a href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <a href="https://github.com/Pagghiu" data-astro-cid-4dqtj3le>GitHub</a> </nav> <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  </div> </div> </header> <main class="blog-main has-blog-sidebar" data-astro-cid-4dqtj3le> <div class="blog-frame" data-astro-cid-4dqtj3le> <aside class="blog-sidebar" aria-label="Blog navigation" data-astro-cid-4dqtj3le> <nav data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Projects</strong> <a class="sidebar-link project-link" href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <strong data-astro-cid-4dqtj3le>Blog</strong> <a class="sidebar-link" href="/site/blog/2026-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ December 26 </a><a class="sidebar-link" href="/site/blog/2026-12-23-SaneCpp3Year.html" data-astro-cid-4dqtj3le> 3️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2026-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 26 </a><a class="sidebar-link" href="/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍁 Sane C++ October 26 </a><a class="sidebar-link" href="/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 26 </a><a class="sidebar-link" href="/site/blog/2026-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 26 </a><a class="sidebar-link" href="/site/blog/2026-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ July 26 </a><a class="sidebar-link" href="/site/blog/2026-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 26 </a><a class="sidebar-link" href="/site/blog/2026-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 26 </a><a class="sidebar-link" href="/site/blog/2026-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌷 Sane C++ April 26 </a><a class="sidebar-link" href="/site/blog/2026-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 26 </a><a class="sidebar-link" href="/site/blog/2026-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🔌 Sane C++ February 26 </a><a class="sidebar-link" href="/site/blog/2026-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 26 </a><a class="sidebar-link" href="/site/blog/2025-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ December 25 </a><a class="sidebar-link" href="/site/blog/2025-12-23-SaneCpp2Year.html" data-astro-cid-4dqtj3le> 2️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2025-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 25 </a><a class="sidebar-link" href="/site/blog/2025-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌧️ Sane C++ October 25 </a><a class="sidebar-link" href="/site/blog/2025-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 25 </a><a class="sidebar-link" href="/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 25 </a><a class="sidebar-link" href="/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 25 </a><a class="sidebar-link" href="/site/blog/2025-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 25 </a><a class="sidebar-link" href="/site/blog/2025-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 25 </a><a class="sidebar-link" href="/site/blog/2025-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 25 </a><a class="sidebar-link" href="/site/blog/2025-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 25 </a><a class="sidebar-link" href="/site/blog/2025-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 25 </a><a class="sidebar-link" href="/site/blog/2025-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 25 </a><a class="sidebar-link" href="/site/blog/2024-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☃️ Sane C++ December 24 </a><a class="sidebar-link" href="/site/blog/2024-12-23-SaneCpp1Year.html" data-astro-cid-4dqtj3le> 1️⃣ Year of Sane C++ </a><a class="sidebar-link" href="/site/blog/2024-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 24 </a><a class="sidebar-link" href="/site/blog/2024-08-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 24 </a><a class="sidebar-link" href="/site/blog/2024-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 24 </a><a class="sidebar-link active" href="/site/blog/2024-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 24 </a><a class="sidebar-link" href="/site/blog/2024-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 24 </a><a class="sidebar-link" href="/site/blog/2024-04-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 24 </a><a class="sidebar-link" href="/site/blog/2024-03-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 24 </a><a class="sidebar-link" href="/site/blog/2024-02-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 24 </a><a class="sidebar-link" href="/site/blog/2024-01-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 24 </a><a class="sidebar-link" href="/site/blog/2023-12-23-SaneCppLibrariesRelease.html" data-astro-cid-4dqtj3le> 🎉 Sane C++ Libraries </a> </nav> </aside> <div class="blog-content" data-astro-cid-4dqtj3le>  <article class="blog-post" data-astro-cid-r6jj2a6h> <header id="section-0" data-astro-cid-r6jj2a6h> <time datetime="2024-06-30" data-astro-cid-r6jj2a6h>2024-06-30</time> <h1 data-astro-cid-r6jj2a6h>☀️ Sane C++ June 24</h1> <figure class="post-hero-image" data-astro-cid-r6jj2a6h> <img src="/images/2024-06-30-SaneCppLibrariesUpdate/article.png" alt="" loading="eager" data-astro-cid-r6jj2a6h> </figure> <p data-astro-cid-r6jj2a6h>Welcome to the Sane C++ Libraries June 2024 update post! The month has been spent mainly building SCExample, a small GUI example app to showcase some Libraries (mainly &lt;code&gt;SC::Async&lt;/code&gt; / &lt;code&gt;SC::Plugin&lt;/code&gt; / &lt;code&gt;SC::FileSystemWatcher&lt;/code&gt;).</p> </header> <div class="prose blog-prose" data-astro-cid-r6jj2a6h><aside id="table-of-contents">
+<nav class="is-sticky-above-lg ">
+<details open="">
+<summary>Content</summary>
+<ul>
+<li><a class="secondary" href="#section-0">Sane C++ June 2024</a></li>
+<li><a class="secondary" href="#section-1">SCExample</a></li>
+<li><a class="secondary" href="#section-2">SC::Async</a></li>
+<li><a class="secondary" href="#section-3">SC::Plugin</a></li>
+<li><a class="secondary" href="#section-4">SC::FileSystemWatcher</a></li>
+<li><a class="secondary" href="#section-5">SC::Build</a></li>
+<li><a class="secondary" href="#section-6">Additional fixes</a></li>
+</ul>
+</details>
+</nav>
+</aside>
+<div id="content" role="document">
+
+<section>
+<h2 id="scexample">SCExample<a href="#section-1" id="section-1" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Always give a good example</p>
+<p>
+SCExample is a small GUI application based on sokol_app / sokol_gfx libraries, providing window abstraction and graphics api abstraction and dear-imgui for the UI.
+
+<iframe width="700" height="400" src="https://github.com/Pagghiu/SaneCppLibraries/assets/5406873/4ad12058-6bc2-4316-90f8-4ba4c05e28de" frameborder="0" allowfullscreen>
+</iframe>
+
+<p>Building this application has been mostly documented in the following YouTube videos:</p>
+<p>
+First step has been putting together a pure cross platform GUI application (win/linux/macos), making sure to pause the render loop in absence of user inputs:<br>
+<iframe width="560" height="314" src="https://www.youtube-nocookie.com/embed/4acqdGcUQnE?si=vyQhUZ_vU5Rtn0pi"
+title="YouTube video player" frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen></iframe>  
+</p>
+
+
+<p>
+Second step has been integrating the GUI event loop with the SC::Async I/O library (always cross-platform).<br>
+<iframe width="560" height="314" src="https://www.youtube-nocookie.com/embed/z7QaTa7drFo?si=vyQhUZ_vU5Rtn0pi"
+title="YouTube video player" frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen></iframe>  
+</p>
+
+
+<p>
+And lastly showcasing the integration of SC::FileSystemWatcher and SC::Plugin to watch source files that are being hot-reloaded as plugins (dynamic libraries).<br>
+Also in this case the cross-platform aspect has been preserved.<br>
+<iframe width="560" height="314" src="https://www.youtube-nocookie.com/embed/BXybEWvSpGU?si=vyQhUZ_vU5Rtn0pi"
+title="YouTube video player" frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen></iframe>  
+</p>
+
+<p>This is the list of SCExample related commits:</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/6f29135e" target="_new">SCExample: Create (sokol+dear imgui) app re-drawing on user input only</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4c72b42e" target="_new">SCExample: Display number of reloads and last load time of hot-reloaded plugins</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/96e6df4b" target="_new">SCExample: Implement simple hot-reload to showcase Plugin and FileSystemWatcher libraries</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/5be2d020" target="_new">SCExample: Integrate SC::AsyncEventLoop by using SC::AsyncEventLoopMonitor</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/947f8a7f" target="_new">SCExample: Transform floating window into a toolbar</a></li>
+</ul>
+</p>
+</section>
+
+
+<section>
+<h2 id="sc-async">SC::Async<a href="#section-2" id="section-2" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">A single event loop is never enough</p>
+<p>
+
+<p>A small but useful addition to the <code><a href="https://pagghiu.github.io/SaneCppLibraries/library_async.html" target="_blank">SC::Async</a></code> library has been the <code>SC::AsyncEventLoopMonitor</code> class.
+This class wraps most of the required machinery to integrate <code>SC::Async</code> event loop in an application that has a different main event loop (GUI or IO)</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/784ffcf7" target="_new">Async: Add AsyncEventLoopMonitor to poll the event loop from a background thread</a></li>
+</ul>
+
+
+</p>
+</section>
+
+
+<section>
+<h2 id="sc-plugin">SC::Plugin<a href="#section-3" id="section-3" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Hot-Reload like there is no tomorrow</p>
+<p>
+
+<p><code><a href="https://pagghiu.github.io/SaneCppLibraries/library_plugin.html" target="_blank">SC::Plugin</a></code>  library has been receiving some love, with the addition of a queryInterface-like mechanism helping to define contracts between plugins and the host application.</p>
+<p>It&#39;s possible to control linking libc / libc++, adding some custom include directories and disabling exceptions.
+SC::Plugin now monitors <code>CFLAGS</code> and <code>LDFLAGS</code> environment variables (if defined) of the host environment, to allow linking the correct sysroot on posix systems.
+Some fixes too have been needed on macOS where duplicated plugin symbols from different compiled <code>.dylibs</code> can wrongly increment their refcount, preventing from unloading them.</p>
+<ul>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d6816b1d" target="_new">Plugin: Add PluginCompilerEnvironment to intercept and use CFLAGS and LDFLAGS</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/94ad0d95" target="_new">Plugin: Add PluginDynamicLibrary::queryInterface</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/efc48639" target="_new">Plugin: Add PluginSysroot and build options to allow linking libc and libc</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/64ee7266" target="_new">Plugin: Allow multiple include paths</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/9466040a" target="_new">Plugin: Change appendDefinitions into replaceDefinitions</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/72354c8f" target="_new">Plugin: Disable exceptions under MSVC</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/8ad2aca3" target="_new">Plugin: Hide Plugin symbols by default on macOS</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f7dfa225" target="_new">Plugin: Track number of reloads and last load time for all plugins</a></li>
+
+
+</ul>
+
+
+</p>
+</section>
+
+
+
+<section>
+<h2 id="sc-filesystemwatcher">SC::FileSystemWatcher<a href="#section-4" id="section-4" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Make it actually usable</p>
+<p>
+
+<p>Using <code><a href="https://pagghiu.github.io/SaneCppLibraries/library_filesystemwatcher.html" target="_blank">SC::FileSystemWatcher</a></code> 
+inside SC::Example has exposed some usability issues and bugs (mainly repeated notifications), that have been promptly fixed.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/05c0edd0" target="_new">FileSystemWatcher: Filter repeated notifications on macOS</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ffada009" target="_new">FileSystemWatcher: Improve API usability </a></li>
+
+</ul>
+
+
+</p>
+</section>
+
+
+<section>
+<h2 id="sc-build">SC::Build<a href="#section-5" id="section-5" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Spaces and GUI Apps</p>
+<p>
+
+
+<p><code><a href="https://pagghiu.github.io/SaneCppLibraries/library_build.html" target="_blank">SC::Build</a></code> 
+can now generate Xcode projects for gui applications creating app bundles on macOS for the Xcode backend.
+The configure phase will download required dependencies (like sokol or dear-imgui for SCExample).
+This is not ideal as it requires internet connection, so it will be probably be made optional in some future update.</p>
+<p>It can now build from paths with spaces (even when using the Makefile backend...) and generates Xcode projects avoiding any warning.
+Some of the fixes have ramifications also on the SC::Tools that bootstraps SC::Build.</p>
+<ul>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/2be7d392" target="_new">Build: Collapse all non-apple TARGET_OS to just linux</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/931fe7c0" target="_new">Build: Escape quotes in Make and Xcode backends</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/df3eae83" target="_new">Build: Fix generation of compile_commands.json file</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e6acc3d0" target="_new">Build: Fix Makefile force clean on platform specific makefiles</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b2252911" target="_new">Build: Generate makefiles supporting building from paths with spaces</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f711566e" target="_new">Build: Improve Xcode generator not to produce warnings under Xcode 15</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/0214cdb7" target="_new">Build: Support creating app bundles on Xcode</a></li>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b2e3cef0" target="_new">Tools: Improve Makefile</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/0b802ba2" target="_new">Tools: Support building a tool from path containing spaces</a></li>
+
+</ul>
+
+
+</p>
+</section>
+
+
+
+<section>
+<h2 id="additional-fixes">Additional fixes<a href="#section-6" id="section-6" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Fix fix fix</p>
+<p>
+
+
+
+<p>And just like every month, working on SCExample has generated a number of minor fixes, API improvements / refactoring.<br>
+All of them have been proudly committed to the main branch!</p>
+<ul>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/30f07bd1" target="_new">Containers: Fix bug in VectorMap::remove</a></li>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/03b81f67" target="_new">FileSystem: Add writeStringAppend</a></li>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/95d90abc" target="_new">Foundation: Add Host Operating System detection</a></li>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4d9d9ae4" target="_new">Process: Avoid creating windows when spawning a new process</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a7859c5c" target="_new">Process: Improve ProcessTest compatibility</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/03cd51dd" target="_new">Process: Rename StringsTable to StringsArena</a></li>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1f332027" target="_new">Reflection: Disable SC_REFLECT_AUTOMATIC on older clang versions</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a9412644" target="_new">Reflection: Fix compile error due to a GCC bug</a></li>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e230df7b" target="_new">Strings: Add StringHashFNV</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1c0fd898" target="_new">Strings: Do not let StringBuilder leave unterminated string when format fails</a></li>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/fd246950" target="_new">Time: Make HighResolutionCounter::snap return reference to HighResolutionCounter itself</a></li>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1b50cb3b" target="_new">Documentation: Add SCExample to the Examples page</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/32181ff8" target="_new">Documentation: Update README with latest video</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/07591f19" target="_new">Documentation: Update README with May 2024 blog post</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/476fbf88" target="_new">Documentation: Update SCExample documentation</a></li>
+
+
+
+</ul>
+
+
+</p>
+</section>
+
+</div></div> </article>  </div>  </div> </main> <footer class="blog-footer" data-astro-cid-4dqtj3le> <div class="shell" data-astro-cid-4dqtj3le> <span data-astro-cid-4dqtj3le>© Stefano Cristiano</span> <a href="/feeds/all.atom.xml" data-astro-cid-4dqtj3le>Atom feed</a> </div> </footer> </body></html> 

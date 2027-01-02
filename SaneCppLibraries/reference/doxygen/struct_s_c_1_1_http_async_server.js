@@ -1,0 +1,25 @@
+var struct_s_c_1_1_http_async_server =
+[
+    [ "acceptExternalConnection", "struct_s_c_1_1_http_async_server.html#ab80b5f69e6fcb80f8b85c8d07f24ac51", null ],
+    [ "claimTransport", "struct_s_c_1_1_http_async_server.html#afe60490350098096b4a076783c0beae6", null ],
+    [ "clearTransportSetup", "struct_s_c_1_1_http_async_server.html#a40d109d1ae60f86252ac7d90f6a964c5", null ],
+    [ "close", "struct_s_c_1_1_http_async_server.html#aff4ed39c8e2965711cd96dd7c60b5f0f", null ],
+    [ "getDefaultKeepAlive", "struct_s_c_1_1_http_async_server.html#a42e67c269709b5c6efc2d6e419c6ccf8", null ],
+    [ "getMaxHeaderSize", "struct_s_c_1_1_http_async_server.html#a817c12b89a8a6c33274d80f7805d41b5", null ],
+    [ "getMaxRequestsPerConnection", "struct_s_c_1_1_http_async_server.html#a1d72b76649983c2092a1e512506bea85", null ],
+    [ "init", "struct_s_c_1_1_http_async_server.html#a3b70749bea3769fd696038be6d1ead04", null ],
+    [ "isStarted", "struct_s_c_1_1_http_async_server.html#a78fc7c746bb235fa859bb026154918f4", null ],
+    [ "releaseTransport", "struct_s_c_1_1_http_async_server.html#a3ca46e04e47f07585023c768b1bcf247", null ],
+    [ "setDefaultKeepAlive", "struct_s_c_1_1_http_async_server.html#a4e4fedd0e2f6eaaf3aa226c0817855e0", null ],
+    [ "setMaxHeaderSize", "struct_s_c_1_1_http_async_server.html#a7f1691bfb7dd9665e629c056de138cfc", null ],
+    [ "setMaxRequestsPerConnection", "struct_s_c_1_1_http_async_server.html#a6abbb49f1b99cb77327f5587591f8883", null ],
+    [ "setTransportClose", "struct_s_c_1_1_http_async_server.html#a213b4a1afab84e717af4d59567a8d1c4", null ],
+    [ "setTransportReuse", "struct_s_c_1_1_http_async_server.html#ac497a07acdb975571618e9a3f827bf0e", null ],
+    [ "setTransportSetup", "struct_s_c_1_1_http_async_server.html#a89ccc22b5cebd136962c1f2e777ded99", null ],
+    [ "setTransportShutdown", "struct_s_c_1_1_http_async_server.html#a81a348b0a702c1079d55b7bacdd87572", null ],
+    [ "start", "struct_s_c_1_1_http_async_server.html#a0e99fe3442cdd85bf85592d47341edcc", null ],
+    [ "startExternal", "struct_s_c_1_1_http_async_server.html#a44a8662cedfb6c651bc42c13ce5303f7", null ],
+    [ "stop", "struct_s_c_1_1_http_async_server.html#a33e309205e05e91fb05875ba8bcb3159", null ],
+    [ "onError", "struct_s_c_1_1_http_async_server.html#a610f0aef3d9fd02636607fc02246edc3", null ],
+    [ "onRequest", "struct_s_c_1_1_http_async_server.html#a537778a810b16268f8d375659c9bb52f", null ]
+];

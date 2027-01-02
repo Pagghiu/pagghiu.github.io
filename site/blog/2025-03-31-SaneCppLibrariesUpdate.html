@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-4dqtj3le> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>☔️ Sane C++ March 25</title><meta name="description" content="Welcome to the update post for March 2025! This month has been mostly spent adding custom allocators support to all Containers!"><meta property="og:title" content="☔️ Sane C++ March 25"><meta property="og:description" content="Welcome to the update post for March 2025! This month has been mostly spent adding custom allocators support to all Containers!"><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/site/blog/2025-03-31-SaneCppLibrariesUpdate.html/"><link rel="canonical" href="https://pagghiu.github.io/site/blog/2025-03-31-SaneCppLibrariesUpdate.html/"><link rel="alternate" type="application/atom+xml" title="Sane Coding Blog" href="/feeds/all.atom.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><script type="module">(()=>{const e=localStorage.getItem("sc-theme"),t=e==="light"||e==="dark"?e:"dark";document.documentElement.dataset.theme=t})();</script><link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<style>.blog-post[data-astro-cid-r6jj2a6h]{min-width:0}.blog-post[data-astro-cid-r6jj2a6h] header[data-astro-cid-r6jj2a6h]{margin-bottom:2rem}time[data-astro-cid-r6jj2a6h]{display:block;margin-bottom:.65rem;color:color-mix(in srgb,var(--accent-cool) 70%,var(--muted));font-size:.82rem;font-weight:850;text-transform:uppercase}h1[data-astro-cid-r6jj2a6h]{margin:0 0 1.2rem;color:var(--text);font-size:clamp(2.7rem,7vw,4.6rem);line-height:1}header[data-astro-cid-r6jj2a6h] p[data-astro-cid-r6jj2a6h]{margin:1.4rem 0 0;color:var(--muted-strong);font-size:1.16rem;line-height:1.75}.post-hero-image[data-astro-cid-r6jj2a6h]{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2.45 / 1;margin:0;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-strong)}.post-hero-image[data-astro-cid-r6jj2a6h] img[data-astro-cid-r6jj2a6h]{width:100%;height:100%;object-fit:contain}.blog-prose[data-astro-cid-r6jj2a6h]{color:var(--muted-strong)}.blog-prose[data-astro-cid-r6jj2a6h] img{max-height:72vh;object-fit:contain;border-radius:8px;margin:1.5rem auto}.blog-prose[data-astro-cid-r6jj2a6h] a{color:var(--link)}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo{margin:1.4rem 0;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-strong);overflow:hidden}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.8rem 1rem;color:var(--accent-cool);font:700 1rem/1.5 JetBrains Mono,monospace}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption span{color:var(--text);font:600 1rem/1.5 system-ui,sans-serif}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre{margin:0;padding:1rem;border:0;border-block:1px solid var(--border);border-radius:0;font-size:clamp(.82rem,1.4vw,1rem);white-space:pre-wrap;overflow-wrap:anywhere}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre code{display:block;min-width:0;font-size:inherit;overflow-wrap:anywhere;line-height:1.6}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer{padding:.8rem 1rem;font-size:.98rem;line-height:1.5}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer code{color:var(--accent-cool)}.blog-prose[data-astro-cid-r6jj2a6h] h1[id],.blog-prose[data-astro-cid-r6jj2a6h] h2[id],.blog-prose[data-astro-cid-r6jj2a6h] h3[id]{scroll-margin-top:6rem}@media(max-width:720px){h1[data-astro-cid-r6jj2a6h]{font-size:clamp(2.2rem,12vw,3.1rem)}.post-hero-image[data-astro-cid-r6jj2a6h]{aspect-ratio:2.45 / 1}}
+</style>
+<link rel="stylesheet" href="/_astro/index.JvRTTUI7.css"></head> <body class="blog-body" data-astro-cid-4dqtj3le> <header class="blog-header" data-astro-cid-4dqtj3le> <div class="shell blog-nav" data-astro-cid-4dqtj3le> <a class="blog-brand" href="/" data-astro-cid-4dqtj3le> <img src="/images/favicon.png" alt="" width="46" height="46" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Sane Coding Blog</strong> <span data-astro-cid-4dqtj3le>Notes on Sane C++ Libraries and practical systems work.</span> </a> <div class="blog-actions" data-astro-cid-4dqtj3le> <nav aria-label="Primary" data-astro-cid-4dqtj3le> <a href="/" data-astro-cid-4dqtj3le>Blog</a> <a href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <a href="https://github.com/Pagghiu" data-astro-cid-4dqtj3le>GitHub</a> </nav> <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  </div> </div> </header> <main class="blog-main has-blog-sidebar has-toc" data-astro-cid-4dqtj3le> <div class="blog-frame" data-astro-cid-4dqtj3le> <aside class="blog-sidebar" aria-label="Blog navigation" data-astro-cid-4dqtj3le> <nav data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Projects</strong> <a class="sidebar-link project-link" href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <strong data-astro-cid-4dqtj3le>Blog</strong> <a class="sidebar-link" href="/site/blog/2026-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ December 26 </a><a class="sidebar-link" href="/site/blog/2026-12-23-SaneCpp3Year.html" data-astro-cid-4dqtj3le> 3️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2026-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 26 </a><a class="sidebar-link" href="/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍁 Sane C++ October 26 </a><a class="sidebar-link" href="/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 26 </a><a class="sidebar-link" href="/site/blog/2026-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 26 </a><a class="sidebar-link" href="/site/blog/2026-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ July 26 </a><a class="sidebar-link" href="/site/blog/2026-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 26 </a><a class="sidebar-link" href="/site/blog/2026-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 26 </a><a class="sidebar-link" href="/site/blog/2026-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌷 Sane C++ April 26 </a><a class="sidebar-link" href="/site/blog/2026-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 26 </a><a class="sidebar-link" href="/site/blog/2026-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🔌 Sane C++ February 26 </a><a class="sidebar-link" href="/site/blog/2026-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 26 </a><a class="sidebar-link" href="/site/blog/2025-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ December 25 </a><a class="sidebar-link" href="/site/blog/2025-12-23-SaneCpp2Year.html" data-astro-cid-4dqtj3le> 2️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2025-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 25 </a><a class="sidebar-link" href="/site/blog/2025-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌧️ Sane C++ October 25 </a><a class="sidebar-link" href="/site/blog/2025-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 25 </a><a class="sidebar-link" href="/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 25 </a><a class="sidebar-link" href="/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 25 </a><a class="sidebar-link" href="/site/blog/2025-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 25 </a><a class="sidebar-link" href="/site/blog/2025-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 25 </a><a class="sidebar-link" href="/site/blog/2025-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 25 </a><a class="sidebar-link active" href="/site/blog/2025-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 25 </a><a class="sidebar-link" href="/site/blog/2025-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 25 </a><a class="sidebar-link" href="/site/blog/2025-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 25 </a><a class="sidebar-link" href="/site/blog/2024-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☃️ Sane C++ December 24 </a><a class="sidebar-link" href="/site/blog/2024-12-23-SaneCpp1Year.html" data-astro-cid-4dqtj3le> 1️⃣ Year of Sane C++ </a><a class="sidebar-link" href="/site/blog/2024-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 24 </a><a class="sidebar-link" href="/site/blog/2024-08-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 24 </a><a class="sidebar-link" href="/site/blog/2024-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 24 </a><a class="sidebar-link" href="/site/blog/2024-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 24 </a><a class="sidebar-link" href="/site/blog/2024-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 24 </a><a class="sidebar-link" href="/site/blog/2024-04-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 24 </a><a class="sidebar-link" href="/site/blog/2024-03-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 24 </a><a class="sidebar-link" href="/site/blog/2024-02-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 24 </a><a class="sidebar-link" href="/site/blog/2024-01-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 24 </a><a class="sidebar-link" href="/site/blog/2023-12-23-SaneCppLibrariesRelease.html" data-astro-cid-4dqtj3le> 🎉 Sane C++ Libraries </a> </nav> </aside> <div class="blog-content" data-astro-cid-4dqtj3le>  <article class="blog-post" data-astro-cid-r6jj2a6h> <header id="section-0" data-astro-cid-r6jj2a6h> <time datetime="2025-03-31" data-astro-cid-r6jj2a6h>2025-03-31</time> <h1 data-astro-cid-r6jj2a6h>☔️ Sane C++ March 25</h1> <figure class="post-hero-image" data-astro-cid-r6jj2a6h> <img src="/images/2025-03-31-SaneCppLibrariesUpdate/article.png" alt="" loading="eager" data-astro-cid-r6jj2a6h> </figure> <p data-astro-cid-r6jj2a6h>Welcome to the update post for March 2025! This month has been mostly spent adding custom allocators support to all Containers!</p> </header> <div class="prose blog-prose" data-astro-cid-r6jj2a6h><h3 id="sc-foundation">SC::Foundation</h3>
+<p>The big <code>Segment</code> refactoring from last month has left so many trails also during March in <a href="https://pagghiu.github.io/SaneCppLibraries/library_foundation.html"><code>SC::Foundation</code></a>.<br>Most notably <code>Segment</code> now:</p>
+<ol>
+<li>Supports custom allocators (WIP)</li>
+<li>Uses relative pointers to store <em>dynamically allocated</em> block information</li>
+<li>Stores its header inline instead of making it part of the <em>dynamic allocation</em></li>
+</ol>
+<h4 id="custom-allocators">Custom allocators</h4>
+<ul>
+<li>Implementation differs from STL one of embedding allocator in the type, as a template parameter.  </li>
+<li>Keeping allocator out of the template parameters allows functions to just accept <code>Vector&lt;T&gt;&amp;</code> without needing to care what allocator has been set for it and avoiding the <em>viral</em> effect of needing to make also the method templated around the allocator (that is really bad for compile times).</li>
+<li>Allocators are not stored for each single container or dynamic allocation, they&#39;re by all means a global.</li>
+<li>They&#39;re arranged in a double-linked list and users can push / pop their custom one as needed.</li>
+<li>This makes it easy for example to create strategies where all allocations in a given sub-scope are sliced from a pre-allocated slab of memory that can be later on released all at once.  </li>
+<li>Custom allocators must be considered still WIP and their API will likely change.
+Also documentation about their usage is insufficient and it will be expanded.</li>
+</ul>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/CustomFixedAllocator.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/CustomFixedAllocator.png">
+</a>
+
+<p>Detailed list of commits: </p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/50d184e5">Foundation: Add FixedAllocator</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/703372d3">Foundation: Add global and thread-local allocators</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f31955c">Foundation: Add allocation ownership mechanism</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/938292a6">Foundation: Add alignment support to allocators</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a61fba94">Foundation: Add Global and Thread-Local enum</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4a3f51c">Containers: Add thread-local Vector and SmallVector containers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/fc5fd77">Containers: Use Globals to allocate in ArenaMap</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4a3f51c">Documentation: Add initial documentation for Globals</a></li>
+</ul>
+<h4 id="relative-pointers">Relative pointers</h4>
+<p>Relative pointers make it easier to create data structures that can be bulk serialized and restored skipping parsing entirely.
+A specific demo featuring this must still be built but this is definitively on the <code>TODO</code> list.
+Relative pointers are quite tricky to implement properly in C++ because it&#39;s very easy to trigger UB with this specific class of pointer arithmetics and this has been learned the hard way.
+Some tests where failing on GCC (when compiling with <code>-fstrict-aliasing</code>) but it has been a good occasion to learn about <code>std::launder</code> and <code>std::start_lifetime_as</code> family of functions and in general creating optimization barriers with <code>volatile</code> specifier.<br>For now relative pointers are used by default but at some point the performance impact due to their use will be assessed.
+In case of a significant performance difference maybe it will be re-considered possible to opt-out their usage with some runtime or compile-time flag.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/8a00000e">Foundation: Use relative pointers in Segment and make header inline</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ac70d9cc">Foundation: Launder Segment::data() returned pointer</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/7a97c14f">Foundation: Refactor Segment to reduce and isolate UB</a></li>
+</ul>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/RelativePointer.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/RelativePointer.png">
+</a>
+
+<h4 id="inline-header">Inline header</h4>
+<p><code>SegmentHeader</code> is now part of <code>Segment</code> declaration. In other words it&#39;s no more part of its dynamically allocated part.
+This is useful to know all properties of a segment like its inline storage and capacity or the use of custom allocators.
+The inline header stores also information about needing to use the <code>Global</code> or the <code>Thread-Local</code> allocator.<br>This helps avoiding unnecessary thread-local access because it&#39;s useless if all allocations are known to be done from the main thread (or from a specific thread).</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/0a17bd41">Foundation: Explicitly reference header from VTable</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/76e56e5c">Foundation: Fix Segment::isInline</a></li>
+</ul>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/SegmentHeader.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/SegmentHeader.png">
+</a>
+
+<h4 id="virtual-memory">Virtual Memory</h4>
+<p>A class called <code>VirtualMemory</code> enables reserving large amounts (max value) of memory and then committing the needed one keeping existing allocation address stable.
+This is a big win in many cases because it avoids needing to move everything when a dynamic vector needs to expand, as long as it will be under the <em>max value</em> guessed during the Virtual Memory initialization. This max value can be very large as long as it stays in the allowed virtual memory available range for the given architecture, and in case of 64 bits that&#39;s pretty big.</p>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/VirtualMemoryTest.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/VirtualMemoryTest.png">
+</a>
+
+<p>An associated <code>VirtualAllocator</code> enables using it with the Segment allocator subsystem.</p>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/CustomVirtualAllocator.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/CustomVirtualAllocator.png">
+</a>
+
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e6d93749">Foundation: Add VirtualAllocator</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/0cdbeb1f">Foundation: Add VirtualMemory</a></li>
+</ul>
+<h4 id="memory-statistics">Memory Statistics</h4>
+<p>All allocations, deallocations and reallocations are now being counted in a <code>Statistics</code> class providing useful information about how many allocations are done by a given section of code.
+The <code>SCTest</code> is using such statistics to assert when detecting a mismatched number of <code>allocate</code> vs <code>release</code> calls.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/878f7627">Testing: Add global memory report</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d22c7593">Foundation: Record statistics in MemoryAllocator</a></li>
+</ul>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/MemoryReport.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/MemoryReport.png">
+</a>
+
+<h4 id="vector-growth-factor">Vector Growth Factor</h4>
+<p>This has been also been the occasion to feel ashamed about how many allocations where actually already done leading to make Segment grow by factor of <code>2</code> on append.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/390ce729">Foundation: Grow Segment capacity with factor 2 on append or insert</a></li>
+</ul>
+<h4 id="debug-visualizers">Debug visualizers</h4>
+<p>Debug visualizers have been updated to reflect changes in <code>Segment</code> data layout.<br>Also a LLDB visualizer for <code>Array&lt;T, N&gt;</code> was missing and it has been added as well.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/bfc0c827">DebugVisualizer: Update Segment visualizers to use relative pointers</a></li>
+</ul>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/DebugVisualizers.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/DebugVisualizers.png">
+</a>
+
+<h4 id="and-more">And more</h4>
+<p>Additional minor fixes that don&#39;t deserve a whole paragraph to describe them are listed below:</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e5c5041f">Foundation: Add no-except to all Segment related methods</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/abb0b0b6">Foundation: Enable creation of Span<void></a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1ed98c28">Foundation: Extend Segment assign and insert to types convertible to T</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/92eff60a">Foundation: Fix memory Leak in Segment::shrink_to_fit</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a6ad7dfd">Foundation: Split Foundation.cpp content in separate files</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/0cffe20e">Containers: Move SmallVector to Vector header</a></li>
+</ul>
+<h3 id="sc-build">SC::Build</h3>
+<p><a href="https://pagghiu.github.io/SaneCppLibraries/library_build.html"><code>SC::Build</code></a> has received a small set of changes too.
+It&#39;s now always using the C++ stdlib on GCC because only more recent GCC versions (&gt; 13) support the <code>-nostdlib++</code> flag that makes it easy linking <code>libc</code> but not <code>libc++</code> or <code>libstdc++</code>.</p>
+<p>Also Makefiles for apple and linux platforms are now created in separate sub-directories.
+This makes it easier to manually invoke make for them as you don&#39;t need the flag to indicate a custom Makefile file name.</p>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/SCBuildMarch25.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/SCBuildMarch25.png">
+</a>
+
+<p>This is the detailed list of commits:</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/bbb46ea1">Build: Always link C++ stdlib on GCC</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/734b73b4">Build: Create Makefiles in apple / linux subdirs</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/9dc9792d">Build: Fix enabling standard C++ library for gcc</a></li>
+</ul>
+<h3 id="minor-changes">Minor Changes</h3>
+<p>And the obvious list of random fixes, with the notable mention of the one related to <code>SC::Async</code> that was randomly failing in the CI very often due to some bad copy and paste from the <code>io_uring</code> headers.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/6d288b0d">Everywhere: Fixes to compile under ClangCL</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/59efa2fc">Async: Just fill the entire SQE with zero inside io_uring_prep_rw on Linux</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/9ef93dad">Async: Set to zer all SQE fields for Linux on io_uring</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f60358e0">Documentation: Fix some typos for build instructions</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/443c38e9">SerializationBinary: Fix UB on buffer reader</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d003f221">Containers: Use placementNew in ArenaMap</a></li>
+</ul>
+</div> </article>  </div> <aside class="blog-toc" aria-label="Article sections" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Content</strong> <nav data-astro-cid-4dqtj3le> <a href="#section-0" data-astro-cid-4dqtj3le>Sane C++ March 25</a><a href="#scfoundation" data-astro-cid-4dqtj3le>SC::Foundation</a><a href="#custom-allocators" data-astro-cid-4dqtj3le>Custom Allocators</a><a href="#relative-pointers" data-astro-cid-4dqtj3le>Relative Pointers</a><a href="#inline-header" data-astro-cid-4dqtj3le>Inline Header</a><a href="#virtual-memory" data-astro-cid-4dqtj3le>Virtual Memory</a><a href="#memory-statistics" data-astro-cid-4dqtj3le>Memory Statistics</a><a href="#vector-growth-factor" data-astro-cid-4dqtj3le>Vector Growth Factor</a><a href="#debug-visualizers" data-astro-cid-4dqtj3le>Debug visualizers</a><a href="#scbuild" data-astro-cid-4dqtj3le>SC::Build</a><a href="#minor-changes" data-astro-cid-4dqtj3le>Minor Changes</a> </nav> </aside> </div> </main> <footer class="blog-footer" data-astro-cid-4dqtj3le> <div class="shell" data-astro-cid-4dqtj3le> <span data-astro-cid-4dqtj3le>© Stefano Cristiano</span> <a href="/feeds/all.atom.xml" data-astro-cid-4dqtj3le>Atom feed</a> </div> </footer> </body></html> 

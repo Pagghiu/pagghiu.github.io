@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-37fxchfa> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>File System Iterator | Sane C++ Libraries</title><meta name="description" content="Allocation-free, pull-based directory traversal"><meta property="og:title" content="File System Iterator | Sane C++ Libraries"><meta property="og:description" content="Allocation-free, pull-based directory traversal"><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/SaneCppLibraries/libraries/file-system-iterator/"><link rel="canonical" href="https://pagghiu.github.io/SaneCppLibraries/libraries/file-system-iterator/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"><script>
+      (() => {
+        const savedTheme = localStorage.getItem("sc-theme");
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.Bgq02xfL.css">
+<style>.maturity-badge[data-astro-cid-blexnnyn]{display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .75rem;border-radius:8px;border:1px solid var(--border);background:#ffffff0a;color:var(--muted-strong);font-size:.82rem;font-weight:700}.maturity-badge[data-astro-cid-blexnnyn].strong{padding:.52rem .9rem;border-color:color-mix(in srgb,var(--badge-color) 35%,var(--border));background:color-mix(in srgb,var(--badge-color) 18%,transparent);color:color-mix(in srgb,var(--badge-color) 28%,var(--text));box-shadow:inset 0 1px #ffffff14}.dot[data-astro-cid-blexnnyn]{width:.58rem;height:.58rem;border-radius:50%;background:var(--badge-color);box-shadow:0 0 .7rem color-mix(in srgb,var(--badge-color) 60%,transparent)}.draft[data-astro-cid-blexnnyn]{--badge-color: #ff6a7b}.mvp[data-astro-cid-blexnnyn]{--badge-color: #ffd166}.usable[data-astro-cid-blexnnyn]{--badge-color: #8deab0}.complete[data-astro-cid-blexnnyn]{--badge-color: #78daff}.unknown[data-astro-cid-blexnnyn]{--badge-color: #b5bfd3}
+</style>
+<link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<link rel="stylesheet" href="/_astro/_slug_.C7Nc6uu5.css"></head> <body data-astro-cid-37fxchfa> <header class="site-header" data-site-header data-astro-cid-37fxchfa> <div class="shell header-row" data-astro-cid-37fxchfa> <a class="brand" href="/SaneCppLibraries/" data-astro-cid-37fxchfa> <img class="logo-mark" src="/SaneCppLibraries/brand/sc-logo.svg" alt="Sane C++ Libraries logo" width="46" height="46" loading="eager" data-astro-cid-yykneotp>  <span data-astro-cid-37fxchfa> <strong data-astro-cid-37fxchfa>Sane C++ Libraries</strong> <small data-astro-cid-37fxchfa> <span data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</span> </small> </span> </a> <div class="nav-cluster" data-nav-cluster data-astro-cid-37fxchfa> <nav class="desktop-nav" aria-label="Primary" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a><a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a><a href="/SaneCppLibraries/skills/" data-astro-cid-37fxchfa>Skills</a><a href="https://pagghiu.github.io" target="_blank" rel="noreferrer" data-astro-cid-37fxchfa>Blog</a><a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a><a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a><a href="/SaneCppLibraries/community/" data-astro-cid-37fxchfa>Community</a> </nav> <div class="header-actions" data-astro-cid-37fxchfa> <button class="search-trigger" type="button" data-search-open data-astro-cid-otpdt6jm> <span data-astro-cid-otpdt6jm>Search the site</span> <kbd data-astro-cid-otpdt6jm>/</kbd> </button> <dialog class="search-dialog panel" data-search-dialog data-pagefind-base="/" data-astro-cid-otpdt6jm> <form method="dialog" class="search-shell" data-astro-cid-otpdt6jm> <div class="search-header" data-astro-cid-otpdt6jm> <input type="search" name="q" placeholder="Search libraries, guides, blog, reference..." autocomplete="off" data-search-input data-astro-cid-otpdt6jm> <button type="submit" class="button" data-astro-cid-otpdt6jm>Close</button> </div> <div class="search-results" data-search-results data-astro-cid-otpdt6jm></div> </form> </dialog> <script>
+  const dialog = document.querySelector("[data-search-dialog]");
+  const openButton = document.querySelector("[data-search-open]");
+  const input = document.querySelector("[data-search-input]");
+  const results = document.querySelector("[data-search-results]");
+  const searchBase = dialog?.dataset.pagefindBase || "/";
+  let pagefind;
+
+  async function loadPagefind() {
+    if (!pagefind) {
+      pagefind = await import(`${searchBase}pagefind/pagefind.js`);
+    }
+    return pagefind;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  async function runSearch(query) {
+    if (!results) return;
+    if (!query.trim()) {
+      results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+      return;
+    }
+    try {
+      const pagefindApi = await loadPagefind();
+      const search = await pagefindApi.search(query);
+      const items = await Promise.all(search.results.slice(0, 8).map((item) => item.data()));
+      results.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+                <a class="search-result" href="${escapeHtml(item.url)}">
+                  <strong>${escapeHtml(item.meta.title ?? item.url)}</strong>
+                  <span>${item.excerpt ?? ""}</span>
+                </a>`
+            )
+            .join("")
+        : '<p class="copy-muted">No results yet. Try a library name, guide, or feature.</p>';
+    } catch (error) {
+      console.warn("Pagefind search failed", error);
+      results.innerHTML = '<p class="copy-muted">Search index is not available. Run a production build before testing search locally.</p>';
+    }
+  }
+
+  function openSearch() {
+    dialog?.showModal();
+    results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+    setTimeout(() => input?.focus(), 20);
+  }
+
+  openButton?.addEventListener("click", openSearch);
+  input?.addEventListener("input", (event) => runSearch(event.currentTarget.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.metaKey && !event.ctrlKey) {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape" && dialog?.open) {
+      dialog.close();
+    }
+  });
+</script>  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  <a class="button primary" href="https://github.com/Pagghiu/SaneCppLibraries" data-astro-cid-37fxchfa>View GitHub</a> </div> </div> <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation" data-astro-cid-37fxchfa> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-37fxchfa>menu</span> </button> </div> </header> <main class="site-main" data-astro-cid-37fxchfa> <div class="site-main-shell" data-astro-cid-37fxchfa> <aside class="docs-sidebar" aria-label="Sane C++ documentation" data-astro-cid-qrwn6rcr> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Libraries</span> <span class="count" data-astro-cid-qrwn6rcr>31</span> </summary> <nav aria-label="Libraries" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/" data-astro-cid-qrwn6rcr>Library index</a> <a href="/SaneCppLibraries/libraries/async/" data-astro-cid-qrwn6rcr> Async </a><a href="/SaneCppLibraries/libraries/async-fibers/" data-astro-cid-qrwn6rcr> AsyncFibers </a><a href="/SaneCppLibraries/libraries/async-streams/" data-astro-cid-qrwn6rcr> Async Streams </a><a href="/SaneCppLibraries/libraries/await/" data-astro-cid-qrwn6rcr> Await </a><a href="/SaneCppLibraries/libraries/containers/" data-astro-cid-qrwn6rcr> Containers </a><a href="/SaneCppLibraries/libraries/containers-reflection/" data-astro-cid-qrwn6rcr> Containers Reflection </a><a href="/SaneCppLibraries/libraries/cryptography/" data-astro-cid-qrwn6rcr> Cryptography </a><a href="/SaneCppLibraries/libraries/fibers/" data-astro-cid-qrwn6rcr> Fibers </a><a href="/SaneCppLibraries/libraries/file/" data-astro-cid-qrwn6rcr> File </a><a href="/SaneCppLibraries/libraries/file-system/" data-astro-cid-qrwn6rcr> File System </a><a class="active" href="/SaneCppLibraries/libraries/file-system-iterator/" aria-current="page" data-astro-cid-qrwn6rcr> File System Iterator </a><a href="/SaneCppLibraries/libraries/file-system-watcher/" data-astro-cid-qrwn6rcr> File System Watcher </a><a href="/SaneCppLibraries/libraries/foundation/" data-astro-cid-qrwn6rcr> Foundation </a><a href="/SaneCppLibraries/libraries/hashing/" data-astro-cid-qrwn6rcr> Hashing </a><a href="/SaneCppLibraries/libraries/http/" data-astro-cid-qrwn6rcr> Http </a><a href="/SaneCppLibraries/libraries/http-client/" data-astro-cid-qrwn6rcr> Http Client </a><a href="/SaneCppLibraries/libraries/https/" data-astro-cid-qrwn6rcr> Https </a><a href="/SaneCppLibraries/libraries/json/" data-astro-cid-qrwn6rcr> Json </a><a href="/SaneCppLibraries/libraries/memory/" data-astro-cid-qrwn6rcr> Memory </a><a href="/SaneCppLibraries/libraries/plugin/" data-astro-cid-qrwn6rcr> Plugin </a><a href="/SaneCppLibraries/libraries/process/" data-astro-cid-qrwn6rcr> Process </a><a href="/SaneCppLibraries/libraries/reflection/" data-astro-cid-qrwn6rcr> Reflection </a><a href="/SaneCppLibraries/libraries/serialization-binary/" data-astro-cid-qrwn6rcr> Serialization Binary </a><a href="/SaneCppLibraries/libraries/serialization-text/" data-astro-cid-qrwn6rcr> Serialization Text </a><a href="/SaneCppLibraries/libraries/serial-port/" data-astro-cid-qrwn6rcr> SerialPort </a><a href="/SaneCppLibraries/libraries/socket/" data-astro-cid-qrwn6rcr> Socket </a><a href="/SaneCppLibraries/libraries/strings/" data-astro-cid-qrwn6rcr> Strings </a><a href="/SaneCppLibraries/libraries/testing/" data-astro-cid-qrwn6rcr> Testing </a><a href="/SaneCppLibraries/libraries/threading/" data-astro-cid-qrwn6rcr> Threading </a><a href="/SaneCppLibraries/libraries/time/" data-astro-cid-qrwn6rcr> Time </a><a href="/SaneCppLibraries/libraries/tls/" data-astro-cid-qrwn6rcr> Tls </a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Experimental</span><span class="count" data-astro-cid-qrwn6rcr>5</span></summary> <nav aria-label="Experimental" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#experimental" data-astro-cid-qrwn6rcr>Experimental policy and index</a> <a href="/SaneCppLibraries/experimental/async-execution/" data-astro-cid-qrwn6rcr>AsyncExecution</a><a href="/SaneCppLibraries/experimental/json-tree/" data-astro-cid-qrwn6rcr>JsonTree</a><a href="/SaneCppLibraries/experimental/live/" data-astro-cid-qrwn6rcr>Sane C++ Live</a><a href="/SaneCppLibraries/experimental/tls-network-framework/" data-astro-cid-qrwn6rcr>Network.framework TLS and HTTPS validation</a><a href="/SaneCppLibraries/experimental/wire/" data-astro-cid-qrwn6rcr>Sane Wire</a> </nav> </details> <details data-default-open="false" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Deprecated</span><span class="count" data-astro-cid-qrwn6rcr>3</span></summary> <nav aria-label="Deprecated" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#deprecated" data-astro-cid-qrwn6rcr>Deprecated library index</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/FoundationExtra.md" data-astro-cid-qrwn6rcr>Foundation Extra ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/ReflectionAuto.md" data-astro-cid-qrwn6rcr>Reflection Auto ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/SerializationBinaryTypeErased.md" data-astro-cid-qrwn6rcr>Serialization Binary Type Erased ↗</a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Guides</span> <span class="count" data-astro-cid-qrwn6rcr>14</span> </summary> <nav aria-label="Guides" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/guides/" data-astro-cid-qrwn6rcr>Guide index</a> <a href="/SaneCppLibraries/guides/building-user/" data-astro-cid-qrwn6rcr> Building (User) </a><a href="/SaneCppLibraries/guides/examples/" data-astro-cid-qrwn6rcr> Examples </a><a href="/SaneCppLibraries/guides/build/" data-astro-cid-qrwn6rcr> SC::Build </a><a href="/SaneCppLibraries/guides/build-external/" data-astro-cid-qrwn6rcr> SC::Build (External use) </a><a href="/SaneCppLibraries/guides/package/" data-astro-cid-qrwn6rcr> SC::Package </a><a href="/SaneCppLibraries/guides/format/" data-astro-cid-qrwn6rcr> SC::Format </a><a href="/SaneCppLibraries/guides/tools/" data-astro-cid-qrwn6rcr> Tools </a><a href="/SaneCppLibraries/guides/platforms/" data-astro-cid-qrwn6rcr> Platforms </a><a href="/SaneCppLibraries/guides/tests/" data-astro-cid-qrwn6rcr> Tests </a><a href="/SaneCppLibraries/guides/faq/" data-astro-cid-qrwn6rcr> FAQ </a><a href="/SaneCppLibraries/guides/principles/" data-astro-cid-qrwn6rcr> Principles </a><a href="/SaneCppLibraries/guides/building-contributor/" data-astro-cid-qrwn6rcr> Building (Contributor) </a><a href="/SaneCppLibraries/guides/coding-style/" data-astro-cid-qrwn6rcr> Coding Style </a><a href="/SaneCppLibraries/guides/tls-https-draft-policy/" data-astro-cid-qrwn6rcr> TLS And HTTPS Support Policy </a> </nav> </details> </aside> <script type="module">const t=window.matchMedia("(max-width: 1100px)"),s=document.querySelectorAll(".docs-sidebar details"),a=()=>{s.forEach(e=>{e.open=t.matches?!1:e.dataset.defaultOpen==="true"})};a();t.addEventListener("change",a);</script>  <div class="site-content" data-astro-cid-37fxchfa>  <section class="docs-layout" data-astro-cid-7c432cc5> <details class="mobile-context-nav" data-astro-cid-7c432cc5> <summary data-astro-cid-7c432cc5>On this page</summary> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md247">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md248">The traversal model</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md249">Choosing recursion explicitly</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md250">Memory, paths, and lifetime</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md251">Where it fits</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md252">Status and examples</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md253">API reference</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md254">Blog</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md255">Statistics</a>
+  </li>
+</ul>
+</div></div> </details> <div class="library-main" data-astro-cid-7c432cc5> <section class="page-hero library-hero" data-astro-cid-7c432cc5> <div class="library-heading" data-astro-cid-7c432cc5> <div class="eyebrow" data-astro-cid-7c432cc5>Library</div> <h1 data-astro-cid-7c432cc5>File System Iterator</h1> <p data-astro-cid-7c432cc5>Allocation-free, pull-based directory traversal</p> <span class="maturity-badge usable strong" data-astro-cid-blexnnyn> <span class="dot" data-astro-cid-blexnnyn></span> <span data-astro-cid-blexnnyn>Usable</span> </span>  </div> </section> <section class="meta-grid" data-astro-cid-7c432cc5> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Dependencies</strong> <p data-astro-cid-7c432cc5>No library-level dependencies</p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Single file</strong> <p data-astro-cid-7c432cc5><a href="https://github.com/Pagghiu/SaneCppLibraries/releases/latest/download/SaneCppFileSystemIterator.h" data-astro-cid-7c432cc5>Download release header</a></p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Reference</strong> <p data-astro-cid-7c432cc5><a href="/SaneCppLibraries/reference/doxygen/library_file_system_iterator.html" data-astro-cid-7c432cc5>Open generated API/docs</a></p> </div> </section> <article class="panel prose article doxygen-content" data-astro-cid-7c432cc5><div class="textblock"><p>🟩 Allocation-free, pull-based directory traversal</p>
+<p><code><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator.html" title="Iterates files and directories inside a given path without allocating any memory.">SC::FileSystemIterator</a></code> enumerates the immediate contents of a directory or walks a directory tree. It is a good fit when code should process entries as they arrive, keep memory use bounded, and avoid both STL iterators and a callback-driven API. It deliberately does not build a list of names, sort results, or return rich file metadata.</p>
+<p><a href="https://github.com/Pagghiu/SaneCppLibraries/releases/latest/download/SaneCppFileSystemIterator.h">SaneCppFileSystemIterator.h</a> is the amalgamated single-header distribution.</p>
+<h1><a class="anchor" id="autotoc_md247"></a>
+Dependencies</h1>
+<ul>
+<li>Dependencies: <em>(none)</em></li>
+<li>All dependencies: <em>(none)</em></li>
+</ul>
+<p><img src="/SaneCppLibraries/reference/doxygen/FileSystemIterator.svg" alt="Dependency Graph" style="pointer-events: none;" class="inline"/></p>
+<h1><a class="anchor" id="autotoc_md248"></a>
+The traversal model</h1>
+<p>The iterator owns the current path and the operating-system enumeration handles, while the caller supplies a span of <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator_1_1_folder_state.html" title="Holds state of a folder when recursing into it to list its files.">SC::FileSystemIterator::FolderState</a> objects for the traversal stack. After <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator.html#a4f61f3ae072c6ef1972e114f4538d247" title="Initializes the iterator on a given directory.">SC::FileSystemIterator::init</a>, each successful <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator.html#a28427916478ddd9f7dffafe1032b9de8" title="Returned string is only valid until next enumerateNext call and/or another init call.">SC::FileSystemIterator::enumerateNext</a> call exposes one <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator_1_1_entry.html" title="Contains information on a file or directory.">SC::FileSystemIterator::Entry</a> through <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator.html#a3095bc292f512c4c8e4c022172d413dc" title="Get current Entry being iterated.">SC::FileSystemIterator::get</a>. Traversal is depth-first when recursion is enabled.</p>
+<p>An entry contains only what is needed for traversal:</p>
+<ul>
+<li><code>name</code>, relative to its parent directory;</li>
+<li><code>path</code>, an absolute path to the entry;</li>
+<li><code>level</code>, where entries in the directory passed to <code>init</code> are level zero;</li>
+<li>a file-or-directory classification.</li>
+</ul>
+<p>Enumeration order is whatever the operating system returns; it is not sorted or otherwise normalized. If an application needs stable ordering, ownership of names after advancing, timestamps, sizes, permissions, or link-specific information, it must copy and post-process entries using its own storage and the appropriate filesystem APIs.</p>
+<p>The usual recursive walk is compact:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">    FileSystemIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">FolderState entries</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">16</span><span style="color:#24292E;--shiki-dark:#9399B2">];</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    FileSystemIterator fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">recursive </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> true</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">init</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">report</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">applicationRootDirectory</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">view</span><span style="color:#24292E;--shiki-dark:#9399B2">(),</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> entries</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    while</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">enumerateNext</span><span style="color:#24292E;--shiki-dark:#9399B2">())</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        report</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">console</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">printLine</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">get</span><span style="color:#24292E;--shiki-dark:#9399B2">().</span><span style="color:#24292E;--shiki-dark:#CDD6F4">path</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">checkErrors</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span></code></pre><p><code>enumerateNext()</code> returns <code>true</code> when it exposes a new entry and <code>false</code> when traversal stops. Normal exhaustion is not an error. The loop must still be followed by <code>checkErrors()</code> as above because a retained traversal failure also stops the loop. Omitting that final check can mistake an inaccessible directory, an overlong path, or exhausted recursion storage for successful completion.</p>
+<h1><a class="anchor" id="autotoc_md249"></a>
+Choosing recursion explicitly</h1>
+<p>Set <code>options.recursive</code> before iteration for automatic depth-first traversal. For pruning, leave it <code>false</code> and call <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator.html#afff35fe653ef12bf2fa5663bd407f83c" title="Recurse into current item (assuming Entry::isDirectory == true)">SC::FileSystemIterator::recurseSubdirectory</a> only when the current entry is a directory worth entering:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">    FileSystemIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">FolderState entries</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">16</span><span style="color:#24292E;--shiki-dark:#9399B2">];</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    FileSystemIterator fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">recursive </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> false</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic"> // As we manually call recurseSubdirectory</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">init</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">report</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">applicationRootDirectory</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">view</span><span style="color:#24292E;--shiki-dark:#9399B2">(),</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> entries</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    while</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">enumerateNext</span><span style="color:#24292E;--shiki-dark:#9399B2">())</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        const</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> FileSystemIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">Entry</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> entry </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">get</span><span style="color:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        report</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">console</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">printLine</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">entry</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">path</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">        // Only recurse directories not ending with "someExcludePattern"</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        if</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">entry</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">isDirectory</span><span style="color:#24292E;--shiki-dark:#9399B2">()</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> and</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> not</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> StringView</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">entry</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">name</span><span style="color:#24292E;--shiki-dark:#9399B2">).</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">endsWith</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"someExcludePattern"</span><span style="color:#24292E;--shiki-dark:#9399B2">))</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">        {</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">            SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">recurseSubdirectory</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">        }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">checkErrors</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span></code></pre><p>Manual recursion is immediate: after <code>recurseSubdirectory()</code> succeeds, the next enumeration step starts inside that directory. It avoids visiting excluded subtrees and can be substantially cheaper than filtering entries after a complete recursive walk. Calling <code>recurseSubdirectory()</code> while automatic recursion is enabled is an error.</p>
+<h1><a class="anchor" id="autotoc_md250"></a>
+Memory, paths, and lifetime</h1>
+<p>The library performs no dynamic allocation. That choice makes its resource limits visible to the caller:</p>
+<ul>
+<li>The <code>FolderState</code> span passed to <code>init</code> needs one element for the root plus one for every simultaneously open nested directory. In a recursive walk, its length is therefore the maximum supported directory depth plus one. Exhausting it stops traversal and is reported by <code>checkErrors()</code>.</li>
+<li>Path assembly uses fixed-capacity SC::StringPath storage. A path that does not fit produces an error rather than an allocation.</li>
+<li><code>Entry::name</code> and <code>Entry::path</code> are borrowed views into iterator or operating-system storage. Use them before the next <code>enumerateNext()</code> or <code>init()</code> call, or copy them into caller-owned storage.</li>
+<li>Destroying or reinitializing the iterator closes any directory handles still held by an unfinished walk.</li>
+</ul>
+<p>On POSIX systems, input and output paths use UTF-8; UTF-16 input is rejected. On Windows, input may be UTF-8 or UTF-16, and returned entry strings use the native UTF-16 encoding. Windows paths use backslashes by default; set <code>options.forwardSlashes</code> to request forward slashes in returned <code>Entry::path</code> values. The iterator handles Windows long path transport internally, but exposes logical paths without the <code>\\?\</code> transport prefix.</p>
+<h1><a class="anchor" id="autotoc_md251"></a>
+Where it fits</h1>
+<p>Choose File System Iterator when the job is to stream names from a directory tree with predictable storage and decide what to do with each entry. Neighboring libraries cover different jobs:</p>
+<ul>
+<li><a class="el" href="/SaneCppLibraries/libraries/file-system/">File System</a> creates, copies, removes, renames, and queries paths. It complements traversal when an entry needs a filesystem operation or richer metadata.</li>
+<li><a class="el" href="/SaneCppLibraries/libraries/file/">File</a> opens file contents for reading, writing, and seeking; this iterator does not open returned files.</li>
+<li><a class="el" href="/SaneCppLibraries/libraries/file-system-watcher/">File System Watcher</a> reports changes over time. File System Iterator is a snapshot-like walk initiated by the caller, not a subscription to future changes.</li>
+<li><a class="el" href="/SaneCppLibraries/libraries/strings/">Strings</a> provides <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_path.html" title="Parse and compose filesystem paths for windows and posix.">SC::Path</a> and string operations for parsing, composing, filtering, or converting the returned native-encoding paths.</li>
+</ul>
+<p>The implementation intentionally exposes a small synchronous pull interface. It does not provide asynchronous enumeration, parallel traversal, cycle detection, sorting, globbing, or a persistent collection. Filesystem contents can also change during a walk, so consumers that require an atomic snapshot need stronger guarantees than this API offers.</p>
+<h1><a class="anchor" id="autotoc_md252"></a>
+Status and examples</h1>
+<p>🟩 <b>Usable.</b> The core immediate, automatic-recursive, and manually pruned traversal paths are covered by <code>FileSystemIteratorTest</code>. The library is also used by <code>SC-format</code> to discover source files in the repository.</p>
+<p>Relevant development notes:</p>
+<ul>
+<li><a href="https://pagghiu.github.io/site/blog/2025-06-30-SaneCppLibrariesUpdate.html">June 2025 Update</a></li>
+<li><a href="https://pagghiu.github.io/site/blog/2025-07-31-SaneCppLibrariesUpdate.html">July 2025 Update</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md253"></a>
+API reference</h1>
+<p>Iterates files and directories inside a given path without allocating any memory.   </p>
+<p>FileSystemIterator uses an iterator pattern to enumerate files instead of a callback. This allows avoiding blocking on enumeration of very large directories and also the allocation of a huge number of strings to hold all filenames. When configuring an iteration, the caller can ask for a fully recursive enumeration or manually call <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator.html#afff35fe653ef12bf2fa5663bd407f83c" title="Recurse into current item (assuming Entry::isDirectory == true)">SC::FileSystemIterator::recurseSubdirectory</a> when the current <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator_1_1_entry.html" title="Contains information on a file or directory.">SC::FileSystemIterator::Entry</a> item (obtained with <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_system_iterator.html#a3095bc292f512c4c8e4c022172d413dc" title="Get current Entry being iterated.">SC::FileSystemIterator::get</a>) matches a directory of interest. The maximum number of nested recursion levels that will be allowed depends on the size of the FileSystemIterator::FolderState span (can be a static array) passed in during init by the caller.</p>
+<dl class="section note"><dt>Note</dt><dd>This class doesn't allocate any dynamic memory.</dd></dl>
+<p>Example of recursive iteration of a directory: </p><pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">    FileSystemIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">FolderState entries</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">16</span><span style="color:#24292E;--shiki-dark:#9399B2">];</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    FileSystemIterator fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">recursive </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> true</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">init</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">report</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">applicationRootDirectory</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">view</span><span style="color:#24292E;--shiki-dark:#9399B2">(),</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> entries</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    while</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">enumerateNext</span><span style="color:#24292E;--shiki-dark:#9399B2">())</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        report</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">console</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">printLine</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">get</span><span style="color:#24292E;--shiki-dark:#9399B2">().</span><span style="color:#24292E;--shiki-dark:#CDD6F4">path</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">checkErrors</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span></code></pre><p>If only some directories should be recursed, manual recursion can help speeding up directory iteration: </p><pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">    FileSystemIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">FolderState entries</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">16</span><span style="color:#24292E;--shiki-dark:#9399B2">];</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    FileSystemIterator fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">options</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">recursive </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> false</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic"> // As we manually call recurseSubdirectory</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">init</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">report</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">applicationRootDirectory</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">view</span><span style="color:#24292E;--shiki-dark:#9399B2">(),</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> entries</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    while</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">enumerateNext</span><span style="color:#24292E;--shiki-dark:#9399B2">())</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        const</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> FileSystemIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">Entry</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> entry </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">get</span><span style="color:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        report</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">console</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">printLine</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">entry</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">path</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">        // Only recurse directories not ending with "someExcludePattern"</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        if</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">entry</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">isDirectory</span><span style="color:#24292E;--shiki-dark:#9399B2">()</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> and</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> not</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> StringView</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">entry</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">name</span><span style="color:#24292E;--shiki-dark:#9399B2">).</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">endsWith</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"someExcludePattern"</span><span style="color:#24292E;--shiki-dark:#9399B2">))</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">        {</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">            SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">recurseSubdirectory</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">        }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fsIterator</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">checkErrors</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span></code></pre>  <h1><a class="anchor" id="autotoc_md254"></a>
+Blog</h1>
+<ul>
+<li><a href="https://pagghiu.github.io/site/blog/2026-09-30-SaneCppLibrariesUpdate.html">September 2026 Update</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md255"></a>
+Statistics</h1>
+<p>LOC counts exclude comments. Library counts files physically under <code>Libraries/FileSystemIterator</code>. Single File counts <code>SaneCppFileSystemIterator.h</code>. Standalone counts <code>SaneCppFileSystemIteratorStandalone.h</code> and intentionally includes dependency payloads.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadNone">Header   </th><th class="markdownTableHeadNone">Source   </th><th class="markdownTableHeadNone">Sum    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Library   </td><td class="markdownTableBodyNone">247   </td><td class="markdownTableBodyNone">490   </td><td class="markdownTableBodyNone">737    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Single File   </td><td class="markdownTableBodyNone">1464   </td><td class="markdownTableBodyNone">1129   </td><td class="markdownTableBodyNone">2593    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Standalone   </td><td class="markdownTableBodyNone">1464   </td><td class="markdownTableBodyNone">1129   </td><td class="markdownTableBodyNone">2593   </td></tr>
+</table></article> <section class="panel related-posts" aria-labelledby="related-posts-heading" data-astro-cid-7c432cc5> <h2 id="related-posts-heading" data-astro-cid-7c432cc5>Related blog posts</h2> <div class="related-links" data-astro-cid-7c432cc5> <a href="https://pagghiu.github.io/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🍂 Sane C++ September 26</a><a href="https://pagghiu.github.io/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🏖️ Sane C++ July 25</a><a href="https://pagghiu.github.io/site/blog/2025-06-30-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>☀️ Sane C++ June 25</a> </div> </section> </div> <aside class="context-rail" aria-label="Page context" data-astro-cid-7c432cc5> <div class="card context-panel" data-astro-cid-7c432cc5> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md247">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md248">The traversal model</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md249">Choosing recursion explicitly</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md250">Memory, paths, and lifetime</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md251">Where it fits</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md252">Status and examples</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md253">API reference</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md254">Blog</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md255">Statistics</a>
+  </li>
+</ul>
+</div></div> </div> </aside> </section>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
+A compact set of independent libraries for building efficient programs with coding agents.
+</p> </div> <div class="footer-links" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a> <a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a> <a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/discussions" data-astro-cid-37fxchfa>Discussions</a> <a href="https://discord.gg/tyBfFp33Z6" data-astro-cid-37fxchfa>Discord</a> </div> </div> </footer> <script>
+  const siteHeader = document.querySelector("[data-site-header]");
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuIcon = menuToggle?.querySelector(".material-symbols-outlined");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = siteHeader?.classList.toggle("menu-open") ?? false;
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    if (menuIcon) menuIcon.textContent = isOpen ? "close" : "menu";
+  });
+</script> </body></html> 

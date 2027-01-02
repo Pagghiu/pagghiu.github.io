@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="600" viewBox="0 0 1470 600" role="img" aria-labelledby="title description">
+  <title id="title">Sane C++ Libraries turns three</title>
+  <desc id="description">A pixel art birthday cake with three flickering candles next to the C++ expression ++age.</desc>
+  <defs>
+    <radialGradient id="sky" cx="73%" cy="50%" r="80%">
+      <stop stop-color="#43235f"/>
+      <stop offset=".6" stop-color="#191735"/>
+      <stop offset="1" stop-color="#101228"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffad50" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#ff755f" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M-3 -13h6v10h10v6H3v10h-6V3h-10v-6h10z"/>
+    <g id="candle">
+      <path fill="#fff3da" d="M-16 0h32v88h-32z"/>
+      <path fill="#ff637e" d="M-16 8h16V0h16v16H0v8h-16zm0 32h16v-8h16v16H0v8h-16zm0 32h16v-8h16v16H0v8h-16z"/>
+      <path fill="#291749" d="M-4 -24h8V0h-8z"/>
+    </g>
+    <g id="flame">
+      <circle r="112" cy="-40" fill="url(#light)"/>
+      <path fill="#ff9347" d="M-8 -88H8v16h8v16h8v32h-8v8h-32v-8h-8v-24h8v-16h8z"/>
+      <path fill="#fff296" d="M-4 -56h8v16h8v16H4v8h-8v-8h-8v-16h8z"/>
+    </g>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .fire { animation: flicker .72s ease-in-out alternate 6 }
+      .middle { animation-delay: -.42s }
+      .end { animation-delay: -.23s }
+      @keyframes flicker {
+        40% { transform: skewX(5deg) scaleY(.88) }
+        100% { transform: skewX(-4deg) scaleY(1.05) }
+      }
+    }
+  </style>
+  <rect width="1470" height="600" fill="url(#sky)"/>
+  <g fill="#ffcd84">
+    <use href="#star" x="805" y="215"/><use href="#star" x="1335" y="365"/>
+    <use href="#star" x="128" y="92"/><use href="#star" x="679" y="482"/>
+  </g>
+  <g fill="#a397ff">
+    <use href="#star" x="1257" y="96"/><use href="#star" x="738" y="112"/>
+    <use href="#star" x="808" y="411"/><use href="#star" x="98" y="451"/>
+    <path d="M518 77h8v8h-8zM1348 204h10v10h-10zM426 505h8v8h-8zM896 85h8v8h-8zM714 342h8v8h-8zM1287 506h8v8h-8z"/>
+  </g>
+  <g font-family="Menlo, monospace" font-weight="bold">
+    <text x="146" y="207" font-size="40" fill="#c6bcff">Sane C++ Libraries</text>
+    <text x="134" y="353" font-size="148" letter-spacing="-7" fill="#fff6ec"><tspan fill="#68e8ce">++</tspan>age<tspan fill="#ff9c83">;</tspan></text>
+    <text x="148" y="442" font-size="36" fill="#b1a7ec">// 23 Dec 2026</text>
+  </g>
+  <g transform="translate(1072 180)">
+    <g transform="translate(-112)"><use href="#candle"/><g class="fire"><use href="#flame"/></g></g>
+    <use href="#candle"/><g class="fire middle"><use href="#flame"/></g>
+    <g transform="translate(112)"><use href="#candle"/><g class="fire end"><use href="#flame"/></g></g>
+    <path fill="#9774e2" d="M-240 296h480v16h-32v16h-416v-16h-32z"/>
+    <path fill="#d2bdff" d="M-240 288h480v16h-480z"/>
+    <path fill="#df596f" d="M-192 112h384v176h-384z"/>
+    <path fill="#ff956e" d="M-192 112h352v160h-352z"/>
+    <path fill="#a13e66" d="M-192 192h384v32h-384z"/>
+    <path fill="#ffefc2" d="M-192 192h384v16h-384z"/>
+    <path fill="#ffb5ce" d="M-208 112h416v48h-416z"/>
+    <path fill="#fff4dd" d="M-208 96h16V80h16V64h352v16h16v16h16v48h-32v-16h-32v48h-32v-48H64v16H32v-16H0v32h-32v-32h-48v16h-32v-16h-32v48h-32v-48h-32z"/>
+    <path fill="#e24f7e" d="M-160 96h24v8h-24zM-48 80h8v24h-8zM80 96h24v8H80z"/>
+    <path fill="#339eac" d="M-104 80h8v16h-8zM16 96h24v8H16zM144 88h8v24h-8z"/>
+  </g>
+</svg>

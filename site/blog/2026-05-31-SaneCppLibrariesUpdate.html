@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-4dqtj3le> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>🌸 Sane C++ May 26</title><meta name="description" content="Welcome to the May 2026 update! This month introduces the new Await coroutine library, expands Http into something much more practical, and keeps pushing SC-package and standard C++ integration forward."><meta property="og:title" content="🌸 Sane C++ May 26"><meta property="og:description" content="Welcome to the May 2026 update! This month introduces the new Await coroutine library, expands Http into something much more practical, and keeps pushing SC-package and standard C++ integration forward."><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/site/blog/2026-05-31-SaneCppLibrariesUpdate.html/"><link rel="canonical" href="https://pagghiu.github.io/site/blog/2026-05-31-SaneCppLibrariesUpdate.html/"><link rel="alternate" type="application/atom+xml" title="Sane Coding Blog" href="/feeds/all.atom.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><script type="module">(()=>{const e=localStorage.getItem("sc-theme"),t=e==="light"||e==="dark"?e:"dark";document.documentElement.dataset.theme=t})();</script><link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<style>.blog-post[data-astro-cid-r6jj2a6h]{min-width:0}.blog-post[data-astro-cid-r6jj2a6h] header[data-astro-cid-r6jj2a6h]{margin-bottom:2rem}time[data-astro-cid-r6jj2a6h]{display:block;margin-bottom:.65rem;color:color-mix(in srgb,var(--accent-cool) 70%,var(--muted));font-size:.82rem;font-weight:850;text-transform:uppercase}h1[data-astro-cid-r6jj2a6h]{margin:0 0 1.2rem;color:var(--text);font-size:clamp(2.7rem,7vw,4.6rem);line-height:1}header[data-astro-cid-r6jj2a6h] p[data-astro-cid-r6jj2a6h]{margin:1.4rem 0 0;color:var(--muted-strong);font-size:1.16rem;line-height:1.75}.post-hero-image[data-astro-cid-r6jj2a6h]{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2.45 / 1;margin:0;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-strong)}.post-hero-image[data-astro-cid-r6jj2a6h] img[data-astro-cid-r6jj2a6h]{width:100%;height:100%;object-fit:contain}.blog-prose[data-astro-cid-r6jj2a6h]{color:var(--muted-strong)}.blog-prose[data-astro-cid-r6jj2a6h] img{max-height:72vh;object-fit:contain;border-radius:8px;margin:1.5rem auto}.blog-prose[data-astro-cid-r6jj2a6h] a{color:var(--link)}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo{margin:1.4rem 0;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-strong);overflow:hidden}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.8rem 1rem;color:var(--accent-cool);font:700 1rem/1.5 JetBrains Mono,monospace}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption span{color:var(--text);font:600 1rem/1.5 system-ui,sans-serif}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre{margin:0;padding:1rem;border:0;border-block:1px solid var(--border);border-radius:0;font-size:clamp(.82rem,1.4vw,1rem);white-space:pre-wrap;overflow-wrap:anywhere}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre code{display:block;min-width:0;font-size:inherit;overflow-wrap:anywhere;line-height:1.6}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer{padding:.8rem 1rem;font-size:.98rem;line-height:1.5}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer code{color:var(--accent-cool)}.blog-prose[data-astro-cid-r6jj2a6h] h1[id],.blog-prose[data-astro-cid-r6jj2a6h] h2[id],.blog-prose[data-astro-cid-r6jj2a6h] h3[id]{scroll-margin-top:6rem}@media(max-width:720px){h1[data-astro-cid-r6jj2a6h]{font-size:clamp(2.2rem,12vw,3.1rem)}.post-hero-image[data-astro-cid-r6jj2a6h]{aspect-ratio:2.45 / 1}}
+</style>
+<link rel="stylesheet" href="/_astro/index.JvRTTUI7.css"></head> <body class="blog-body" data-astro-cid-4dqtj3le> <header class="blog-header" data-astro-cid-4dqtj3le> <div class="shell blog-nav" data-astro-cid-4dqtj3le> <a class="blog-brand" href="/" data-astro-cid-4dqtj3le> <img src="/images/favicon.png" alt="" width="46" height="46" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Sane Coding Blog</strong> <span data-astro-cid-4dqtj3le>Notes on Sane C++ Libraries and practical systems work.</span> </a> <div class="blog-actions" data-astro-cid-4dqtj3le> <nav aria-label="Primary" data-astro-cid-4dqtj3le> <a href="/" data-astro-cid-4dqtj3le>Blog</a> <a href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <a href="https://github.com/Pagghiu" data-astro-cid-4dqtj3le>GitHub</a> </nav> <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  </div> </div> </header> <main class="blog-main has-blog-sidebar has-toc" data-astro-cid-4dqtj3le> <div class="blog-frame" data-astro-cid-4dqtj3le> <aside class="blog-sidebar" aria-label="Blog navigation" data-astro-cid-4dqtj3le> <nav data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Projects</strong> <a class="sidebar-link project-link" href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <strong data-astro-cid-4dqtj3le>Blog</strong> <a class="sidebar-link" href="/site/blog/2026-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ December 26 </a><a class="sidebar-link" href="/site/blog/2026-12-23-SaneCpp3Year.html" data-astro-cid-4dqtj3le> 3️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2026-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 26 </a><a class="sidebar-link" href="/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍁 Sane C++ October 26 </a><a class="sidebar-link" href="/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 26 </a><a class="sidebar-link" href="/site/blog/2026-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 26 </a><a class="sidebar-link" href="/site/blog/2026-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ July 26 </a><a class="sidebar-link" href="/site/blog/2026-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 26 </a><a class="sidebar-link active" href="/site/blog/2026-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 26 </a><a class="sidebar-link" href="/site/blog/2026-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌷 Sane C++ April 26 </a><a class="sidebar-link" href="/site/blog/2026-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 26 </a><a class="sidebar-link" href="/site/blog/2026-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🔌 Sane C++ February 26 </a><a class="sidebar-link" href="/site/blog/2026-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 26 </a><a class="sidebar-link" href="/site/blog/2025-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ December 25 </a><a class="sidebar-link" href="/site/blog/2025-12-23-SaneCpp2Year.html" data-astro-cid-4dqtj3le> 2️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2025-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 25 </a><a class="sidebar-link" href="/site/blog/2025-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌧️ Sane C++ October 25 </a><a class="sidebar-link" href="/site/blog/2025-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 25 </a><a class="sidebar-link" href="/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 25 </a><a class="sidebar-link" href="/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 25 </a><a class="sidebar-link" href="/site/blog/2025-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 25 </a><a class="sidebar-link" href="/site/blog/2025-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 25 </a><a class="sidebar-link" href="/site/blog/2025-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 25 </a><a class="sidebar-link" href="/site/blog/2025-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 25 </a><a class="sidebar-link" href="/site/blog/2025-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 25 </a><a class="sidebar-link" href="/site/blog/2025-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 25 </a><a class="sidebar-link" href="/site/blog/2024-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☃️ Sane C++ December 24 </a><a class="sidebar-link" href="/site/blog/2024-12-23-SaneCpp1Year.html" data-astro-cid-4dqtj3le> 1️⃣ Year of Sane C++ </a><a class="sidebar-link" href="/site/blog/2024-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 24 </a><a class="sidebar-link" href="/site/blog/2024-08-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 24 </a><a class="sidebar-link" href="/site/blog/2024-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 24 </a><a class="sidebar-link" href="/site/blog/2024-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 24 </a><a class="sidebar-link" href="/site/blog/2024-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 24 </a><a class="sidebar-link" href="/site/blog/2024-04-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 24 </a><a class="sidebar-link" href="/site/blog/2024-03-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 24 </a><a class="sidebar-link" href="/site/blog/2024-02-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 24 </a><a class="sidebar-link" href="/site/blog/2024-01-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 24 </a><a class="sidebar-link" href="/site/blog/2023-12-23-SaneCppLibrariesRelease.html" data-astro-cid-4dqtj3le> 🎉 Sane C++ Libraries </a> </nav> </aside> <div class="blog-content" data-astro-cid-4dqtj3le>  <article class="blog-post" data-astro-cid-r6jj2a6h> <header id="section-0" data-astro-cid-r6jj2a6h> <time datetime="2026-05-31" data-astro-cid-r6jj2a6h>2026-05-31</time> <h1 data-astro-cid-r6jj2a6h>🌸 Sane C++ May 26</h1> <figure class="post-hero-image" data-astro-cid-r6jj2a6h> <img src="/images/2026-05-31-SaneCppLibrariesUpdate/article.png" alt="" loading="eager" data-astro-cid-r6jj2a6h> </figure> <p data-astro-cid-r6jj2a6h>Welcome to the May 2026 update! This month introduces the new Await coroutine library, expands Http into something much more practical, and keeps pushing SC-package and standard C++ integration forward.</p> </header> <div class="prose blog-prose" data-astro-cid-r6jj2a6h><h1 id="await">Await</h1>
+<p>The biggest addition of the month is definitely <a href="https://pagghiu.github.io/SaneCppLibraries/library_await.html"><code>Await</code></a>.
+It is a new C++20 coroutine layer on top of <a href="https://pagghiu.github.io/SaneCppLibraries/library_async.html"><code>SC::Async</code></a>, so the point is not replacing the existing async model, but letting the compiler write the callback state machine instead.</p>
+<p>What I like here is that it is still very clearly shaped like Sane C++ code.
+Tasks return <code>Result</code>, memory is still explicit through <code>AwaitAllocator</code>, buffers are caller-owned, and the underlying event loop remains the same one used by callback-style <code>Async</code>.
+So the style changes a lot, but the project principles do not.</p>
+<p>May has basically been about taking <code>Await</code> from &quot;new experiment&quot; to something that feels real enough to be tried on more than toy examples.
+There are now awaiters for sockets, files, filesystem operations, signals, process exits, background work, wake-ups, task groups, detached registries, and timeouts, plus a pretty large set of examples to show how all these pieces fit together.</p>
+<p>Development speed has also gone up a lot thanks to heavier AI usage.
+I think this month already shows that pretty clearly, and next months will probably show even more of it, so...be prepared!</p>
+<p>Even the very end of the month kept pushing <code>Await</code> further, with more stress coverage around teardown/cancellation, a <code>spawnAll</code> helper for task groups and even a no-stdlib coroutine shim.</p>
+<p><strong>Detailed list of commits:</strong></p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b925529d">Await: Add a new library wrapping Async primitives with C++ 20 coroutines</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/46c5c649">Await: Add cancellations, arena and socket accept / sendAll</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d38818e2">Await: Add documentation draft page and skill guide</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/088ba977">Await: Add socket connect and UDP awaiters</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d5aa3200">Await: Add file read and write awaiters</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/7a37c241">Await: Add loop work awaiter</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d584bc7b">Await: Add file send awaiter</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/69a40a27">Await: Mark Await as draft library</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/765b8320">Await: Support waitFor cancellation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/03deac51">Await: Extend filesystem operations</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e80a9b9c">Await: Add process signal and spawn helpers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a6ed3801">Await: Extend filesystem and task APIs</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ce1df487">Await: Add wakeUp and waitAny support</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/061ebffa">Await: Add scatter gather wrappers and echo example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/42c7f26b">Await: Harden cancellation and arena policy</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/663e3a0b">Await: Add read helpers (receiveLine / receiveExact / readUntilEOF)</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c8ebb4e0">Await: Add task group example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/89899727">Await: Add arena diagnostics</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b757fec2">Await: Harden task lifetime guards</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/849b4f56">Await: Add callback bridge example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f9a2fd10">Await: Add file courier example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/377194ed">Await: Defer child task teardown during callbacks</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/111f82ea">Await: Promote docs to MVP status</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a099e793">Await: Add line protocol example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c13f6f0c">Await: Add background digest example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ee3ed9fc">Await: Add process exit example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c5f818d9">Await: Add thread wake-up example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/06e94915">Await: Add deadline example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/5a7cee44">Await: Add file patch example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c9d628dd">Await: Add config reload example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e40b1b05">Await: Add manifest preview example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/7e4a26ae">Await: Require explicit allocator</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b83a382f">Await: Add fixed task registry</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/9fa7ce6d">Await: Add task registry wait all</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b3ebf670">Await: Add task registry wait any</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/0c78efd1">Await: Add first response example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a12a41af">Await: Guard cross-loop cancellation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/28df50be">Await: Add service probe example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c0d10515">Await: Polish task ergonomics and allocator diagnostics</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/61b15966">Await: Add task group spawnAll helper</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/fcf25c94">Await: Stress child teardown callback test</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/24263c8c">Await: Stress cancellation teardown</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/219aa635">Await: Add no-stdlib coroutine shim</a></li>
+</ul>
+<h1 id="http-and-httpclient">Http and HttpClient</h1>
+<p>The other huge theme of the month has been <a href="https://pagghiu.github.io/SaneCppLibraries/library_http.html"><code>Http</code></a>.
+This is still a <code>Draft</code> library, but it has become much more practical for real examples instead of just being a parser plus a few low-level building blocks.</p>
+<p>The most visible part is that the server side now has a small router, API server examples, better file-server behavior, and a more complete WebSocket path.
+Things like SPA fallback, byte ranges, validators, <code>If-Range</code>, <code>HEAD</code>, <code>OPTIONS</code>, asset types, safer multipart filenames, cookies, authorization helpers, and URL query parsing are all the kind of boring HTTP details that make the difference between a demo and something actually pleasant to use.</p>
+<p>The async client side has also been tightened up a lot, and the separate <a href="https://pagghiu.github.io/SaneCppLibraries/library_http_client.html"><code>HttpClient</code></a> keeps moving toward a more stable allocation-free transport layer.
+There is now a better request API, transport metadata, TLS options, compression support, stronger validation, and examples for both the native-backend client and the async transport integration.</p>
+<p>The TLS work is for now just preliminary, do not expert https support (for now).</p>
+<p><strong>Detailed list of commits:</strong></p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ad7e13cc">HttpClient: Improve request API and add redirect/TLS transport metadata</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/76112da6">Http: Add WebSocket frame core and tests</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ec83d8ee">Http: Add WebSocket upgrade handshake</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4c650db9">Http: Add WebSocket lifecycle helpers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/9687f308">Http: Add WebSocket small hub</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e8c1a047">Http: Add WebSocket canvas example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b207909b">Http: Add client compression</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1bb6edf1">Http: Add WebSocket client connect</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4cdaa76c">Http: Add API server example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/30895c90">Http: Add URL query parser</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d8d5c9a0">Http: Add SCExample canvas demo</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f2f5ebfc">Http: Harden file server paths</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/abd7070c">Http: Add file server asset types</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b02b3dc8">Http: Add HEAD request support</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/620a795d">Http: Reject unsafe multipart filenames</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/70f0c9fd">Http: Add async client HEAD helper</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/41e072d4">Http: Add common method parsing</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/efcd3420">Http: Add file server OPTIONS</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/2a4ccf5d">Http: Add common response statuses</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/affc6507">Http: Surface async server errors</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/09697736">Http: Add file validator responses</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/7b355e7b">Http: Expose server header limit</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/2047b4f2">Http: Add request target accessors</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/24dce05d">Http: Add content length helper</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/49e35523">Http: Fix streamed file uploads</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/3b4a4020">Http: Add file server validators</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/2ef75ba8">Http: Add file server byte ranges</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4025deaa">Http: Add file server SPA fallback</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/64559618">Http: Match listed file server ETags</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/bd96df93">Http: Honor If-Range for file ranges</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ba9a1bb5">Http: Add cookie header iterator</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/205b92d7">Http: Add authorization header helpers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/6a706d4a">Http: Add Set-Cookie helpers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/031ece2a">Http: Export header helpers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/0c343930">Http: Add minimal router helper</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/58ef1d7f">Http: Route API server example</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/9fce1b8a">Http: Add urlencoded form helpers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d2056e9c">Http: Harden async HTTP APIs and WebSocket support</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c4100e4e">HttpClient: Stabilize allocation-free transport API</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/67e7842b">HttpClient: Add async example and harden buffer validation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e1aaec93">Http: Add active transport streams</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/348ea73b">Http: Add TLS options</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a5ca2338">Http: Add async transport setup hook</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/710945e4">Http: Polish HTTP helpers and example ergonomics</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/88bf48f2">Http: Add multipart part predicates</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f7999679">Http: Stress chunked request decoding</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/2c7a97e5">Http: Simplify canvas WebSocket</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ffa22ad9">Http: HTTPS transport hook dispatch</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/42a8d4ac">HttpClient: Validate request URLs</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/fd69550b">HttpClient: Fail on response header overflow</a></li>
+</ul>
+<h1 id="build-and-sc-package">Build and SC-package</h1>
+<p>After April being the big <code>SC::Build</code> month, May has been more specifically about <code>SC-package</code>.
+The package manager got a fairly serious internal redesign to become more declarative, with structured receipts, exports, capabilities, recipes, locks, verification, and repair/doctor flows.</p>
+<p>There is also more validation around cross support, more CI cache work, direct running of native translated Linux targets, and a <code>Fil-C</code> zlib package plus CI coverage for that toolchain.</p>
+<p><strong>Detailed list of commits:</strong></p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/05297ef6">Build: Add clarifications for the version pragma</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d2f4fe9d">Build: Fix Windows build tool stale dependency detection</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/fe6ccbdd">Build: Add package phase registry</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/95ab29b1">Build: Expose package recipe descriptors</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4ebdd318">Build: Add package doctor command</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ec8a9dc1">Build: Validate package receipt contracts</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d20e8540">Build: Add package lock metadata</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/91691aa6">Build: Add package capability constants</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/fb602246">Build: Run Fil-C SCTest in CI</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/43c4c09c">Build: Prewarm package caches</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/7cf88418">Build: Cache macOS cross package installs</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/810b6863">Build: Run Linux native translated targets directly</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/66412b4f">Build: Transform SC-Package to become more declarative</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c9490ee5">Build: Add package repair command</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/57af5ac3">Build: Split package manager headers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/8eec625f">Build: Split built-in package catalog</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/168ff2a6">Build: Split package recipe engine</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/dc56c53b">Build: Split package receipt engine</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/5652f7ef">Build: Split package health engine</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/5323f177">Build: Split package CLI engine</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b0107dc6">Build: Split built-in package installers</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/41c99632">Build: Structure package registry exports</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/792003fd">Build: Use typed package export kinds</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/8efe6270">Build: Add package kind constants</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/70e5ba5d">Build: Use typed capability export lookup</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c53cde4c">Build: Stabilize cross support validation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/859810b8">Build: Fix package receipt validation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/8ec096c3">Build: Normalize package receipt JSON</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/518458ae">Build: Add package lock verification</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a988e8c1">Build: Add Fil-C zlib package</a></li>
+</ul>
+<h1 id="standard-library-integration">Standard Library Integration</h1>
+<p>Another notable theme of the month has been making Sane C++ easier to consume from normal C++ projects.
+Standard C++ headers are now allowed by default, while the stricter no-stdlib mode is still available when one actually wants to push in that direction.</p>
+<p>I think this is the right tradeoff.
+The libraries still try hard to avoid hidden allocations and broad runtime dependencies, but making integration easier by default removes friction for external users and also makes features like <code>Await</code> much easier to justify.</p>
+<p>The follow-up cleanup here is also nice: <code>LibC.h</code> is gone, public include coverage has been tightened up, and some no-stdlib edge cases in GCC / plugin builds have been corrected.</p>
+<p><strong>Detailed list of commits:</strong></p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f6626198">Everywhere: Add some missing public includes</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/06e49ee7">Everywhere: Allow using C++ stdlib by default</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/7e790e4f">Foundation: Get rid of LibC.h</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c7d68f54">Plugin: Do not use nostdinc++ on plugins</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/50717f21">Build: Avoid unsupported GCC no-stdlib flag</a></li>
+</ul>
+<h1 id="async">Async</h1>
+<p><code>Async</code> also deserves its own section this month.
+The main point here is getting rid of the dynamic <code>liburing</code> loading and using <code>io_uring</code> directly instead, which makes the Linux backend story cleaner and more self-contained.</p>
+<p>There are also a few useful follow-up fixes around filesystem handles, dispatched kernel events and Ubuntu 22.04 headers.
+Not a huge flashy section, but definitely a nice set of improvements on its own.</p>
+<p><strong>Detailed list of commits:</strong></p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4540c768">Async: Preserve filesystem operation handles</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/8b1a343c">Async: Add AsyncFileSystemOperation::stop</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/28f00ce1">Async: Use io_uring directly</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/27892f4b">Async: Clear dispatched kernel events</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f8ab066e">Async: Fix io_uring headers for Ubuntu 22.04</a></li>
+</ul>
+<h1 id="others">Others</h1>
+<p>The rest of the month is a mix of practical lower-level improvements.
+There are a few platform fixes around shutdown and plugin cleanup, and the single-file generation tooling can now emit standalone amalgamations.</p>
+<p>There are also a couple of nice quality-of-life fixes around development tooling and examples.
+These are still the sort of changes that make the project easier to build, test, and use across different setups.</p>
+<p><strong>Detailed list of commits:</strong></p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1b9e045a">File: Keep POSIX pipe descriptors out of the stdio range</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a6b779b8">FileSystemWatcher: Avoid Linux shutdown fd race</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/2d1c27e9">Plugin: Skip debugger file cleanup on registry close</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f58835dd">SCExample: Close plugins before event loop shutdown</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/43b9fc3e">SingleFileLibs/Python: Emit standalone amalgamations</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/9cd93b6b">SCExample: Restore using GLES3 backend on Linux</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e7461761">VSCode: Start executable from native build folders</a></li>
+</ul>
+<p>See you next month!</p>
+</div> </article>  </div> <aside class="blog-toc" aria-label="Article sections" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Content</strong> <nav data-astro-cid-4dqtj3le> <a href="#section-0" data-astro-cid-4dqtj3le>May Updates</a><a href="#await" data-astro-cid-4dqtj3le>Await</a><a href="#http-and-httpclient" data-astro-cid-4dqtj3le>Http and HttpClient</a><a href="#build-and-sc-package" data-astro-cid-4dqtj3le>Build and SC-package</a><a href="#standard-library-integration" data-astro-cid-4dqtj3le>Standard Library Integration</a><a href="#async" data-astro-cid-4dqtj3le>Async</a><a href="#others" data-astro-cid-4dqtj3le>Others</a> </nav> </aside> </div> </main> <footer class="blog-footer" data-astro-cid-4dqtj3le> <div class="shell" data-astro-cid-4dqtj3le> <span data-astro-cid-4dqtj3le>© Stefano Cristiano</span> <a href="/feeds/all.atom.xml" data-astro-cid-4dqtj3le>Atom feed</a> </div> </footer> </body></html> 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="600" viewBox="0 0 1470 600" role="img" aria-labelledby="title desc">
+  <title id="title">Three additions to Sane C++ Libraries in December 2026</title>
+  <desc id="desc">New libraries are mint green. Https depends on Tls and Http. Both depend on Async and AsyncStreams. Json has no library dependencies.</desc>
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1.5" fill="#252c43"/>
+    </pattern>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7Z" fill="#a0bae9"/>
+    </marker>
+    <style>
+      text { font-family: "Helvetica Neue",Arial,sans-serif; font-size:46px; font-weight:700; text-anchor:middle; fill:#f6f7ff }
+      .key { font-family: Menlo,monospace; font-size:29px; font-weight:500; letter-spacing:2px }
+      .new rect { fill:#6fffd1 }
+      .new text { fill:#092021 }
+      .old rect { fill:#191b36; stroke:#ad9dec; stroke-width:3 }
+      .edge { stroke:#a0bae9; stroke-width:5; fill:none; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1470" height="600" fill="#090c18"/>
+  <rect width="1470" height="600" fill="url(#grid)"/>
+  <g class="key">
+    <text class="key" x="65" y="77" style="text-anchor:start;fill:#bdcbee">SANE C++   /   DECEMBER 2026</text>
+    <rect x="1060" y="53" width="25" height="25" rx="5" fill="#6fffd1"/>
+    <text class="key" x="1405" y="77" style="text-anchor:end;fill:#6fffd1">3 NEW LIBRARIES</text>
+  </g>
+  <path d="M65 116H1405M1054 164V547" stroke="#394058" stroke-width="2"/>
+  <path class="edge" d="M275 350H348V243Q348 227 364 227H414"/>
+  <path class="edge" d="M348 350V457Q348 473 364 473H414"/>
+  <path class="edge" d="M600 203H745"/>
+  <path class="edge" d="M600 497H745"/>
+  <path class="edge" d="M600 253C676 253 672 447 745 447"/>
+  <path class="edge" d="M600 447C676 447 672 253 745 253"/>
+  <g class="new">
+    <rect x="65" y="294" width="210" height="112" rx="17"/><text x="170" y="366">Https</text>
+    <rect x="425" y="171" width="175" height="112" rx="17"/><text x="512" y="243">Tls</text>
+    <rect x="1135" y="245" width="190" height="112" rx="17"/><text x="1230" y="317">Json</text>
+  </g>
+  <g class="old">
+    <rect x="425" y="417" width="175" height="112" rx="17"/><text x="512" y="489">Http</text>
+    <rect x="756" y="171" width="250" height="112" rx="17"/><text x="881" y="243">Async</text>
+    <rect x="756" y="417" width="250" height="112" rx="17"/><text x="881" y="485" style="font-size:33px">AsyncStreams</text>
+  </g>
+  <text x="1230" y="417" style="font-size:33px;fill:#bdcbee;font-weight:400">No library</text>
+  <text x="1230" y="458" style="font-size:33px;fill:#bdcbee;font-weight:400">dependencies</text>
+</svg>

@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-37fxchfa> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>File | Sane C++ Libraries</title><meta name="description" content="Synchronous Disk File I/O"><meta property="og:title" content="File | Sane C++ Libraries"><meta property="og:description" content="Synchronous Disk File I/O"><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/SaneCppLibraries/libraries/file/"><link rel="canonical" href="https://pagghiu.github.io/SaneCppLibraries/libraries/file/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"><script>
+      (() => {
+        const savedTheme = localStorage.getItem("sc-theme");
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.Bgq02xfL.css">
+<style>.maturity-badge[data-astro-cid-blexnnyn]{display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .75rem;border-radius:8px;border:1px solid var(--border);background:#ffffff0a;color:var(--muted-strong);font-size:.82rem;font-weight:700}.maturity-badge[data-astro-cid-blexnnyn].strong{padding:.52rem .9rem;border-color:color-mix(in srgb,var(--badge-color) 35%,var(--border));background:color-mix(in srgb,var(--badge-color) 18%,transparent);color:color-mix(in srgb,var(--badge-color) 28%,var(--text));box-shadow:inset 0 1px #ffffff14}.dot[data-astro-cid-blexnnyn]{width:.58rem;height:.58rem;border-radius:50%;background:var(--badge-color);box-shadow:0 0 .7rem color-mix(in srgb,var(--badge-color) 60%,transparent)}.draft[data-astro-cid-blexnnyn]{--badge-color: #ff6a7b}.mvp[data-astro-cid-blexnnyn]{--badge-color: #ffd166}.usable[data-astro-cid-blexnnyn]{--badge-color: #8deab0}.complete[data-astro-cid-blexnnyn]{--badge-color: #78daff}.unknown[data-astro-cid-blexnnyn]{--badge-color: #b5bfd3}
+</style>
+<link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<link rel="stylesheet" href="/_astro/_slug_.C7Nc6uu5.css"></head> <body data-astro-cid-37fxchfa> <header class="site-header" data-site-header data-astro-cid-37fxchfa> <div class="shell header-row" data-astro-cid-37fxchfa> <a class="brand" href="/SaneCppLibraries/" data-astro-cid-37fxchfa> <img class="logo-mark" src="/SaneCppLibraries/brand/sc-logo.svg" alt="Sane C++ Libraries logo" width="46" height="46" loading="eager" data-astro-cid-yykneotp>  <span data-astro-cid-37fxchfa> <strong data-astro-cid-37fxchfa>Sane C++ Libraries</strong> <small data-astro-cid-37fxchfa> <span data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</span> </small> </span> </a> <div class="nav-cluster" data-nav-cluster data-astro-cid-37fxchfa> <nav class="desktop-nav" aria-label="Primary" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a><a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a><a href="/SaneCppLibraries/skills/" data-astro-cid-37fxchfa>Skills</a><a href="https://pagghiu.github.io" target="_blank" rel="noreferrer" data-astro-cid-37fxchfa>Blog</a><a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a><a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a><a href="/SaneCppLibraries/community/" data-astro-cid-37fxchfa>Community</a> </nav> <div class="header-actions" data-astro-cid-37fxchfa> <button class="search-trigger" type="button" data-search-open data-astro-cid-otpdt6jm> <span data-astro-cid-otpdt6jm>Search the site</span> <kbd data-astro-cid-otpdt6jm>/</kbd> </button> <dialog class="search-dialog panel" data-search-dialog data-pagefind-base="/" data-astro-cid-otpdt6jm> <form method="dialog" class="search-shell" data-astro-cid-otpdt6jm> <div class="search-header" data-astro-cid-otpdt6jm> <input type="search" name="q" placeholder="Search libraries, guides, blog, reference..." autocomplete="off" data-search-input data-astro-cid-otpdt6jm> <button type="submit" class="button" data-astro-cid-otpdt6jm>Close</button> </div> <div class="search-results" data-search-results data-astro-cid-otpdt6jm></div> </form> </dialog> <script>
+  const dialog = document.querySelector("[data-search-dialog]");
+  const openButton = document.querySelector("[data-search-open]");
+  const input = document.querySelector("[data-search-input]");
+  const results = document.querySelector("[data-search-results]");
+  const searchBase = dialog?.dataset.pagefindBase || "/";
+  let pagefind;
+
+  async function loadPagefind() {
+    if (!pagefind) {
+      pagefind = await import(`${searchBase}pagefind/pagefind.js`);
+    }
+    return pagefind;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  async function runSearch(query) {
+    if (!results) return;
+    if (!query.trim()) {
+      results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+      return;
+    }
+    try {
+      const pagefindApi = await loadPagefind();
+      const search = await pagefindApi.search(query);
+      const items = await Promise.all(search.results.slice(0, 8).map((item) => item.data()));
+      results.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+                <a class="search-result" href="${escapeHtml(item.url)}">
+                  <strong>${escapeHtml(item.meta.title ?? item.url)}</strong>
+                  <span>${item.excerpt ?? ""}</span>
+                </a>`
+            )
+            .join("")
+        : '<p class="copy-muted">No results yet. Try a library name, guide, or feature.</p>';
+    } catch (error) {
+      console.warn("Pagefind search failed", error);
+      results.innerHTML = '<p class="copy-muted">Search index is not available. Run a production build before testing search locally.</p>';
+    }
+  }
+
+  function openSearch() {
+    dialog?.showModal();
+    results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+    setTimeout(() => input?.focus(), 20);
+  }
+
+  openButton?.addEventListener("click", openSearch);
+  input?.addEventListener("input", (event) => runSearch(event.currentTarget.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.metaKey && !event.ctrlKey) {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape" && dialog?.open) {
+      dialog.close();
+    }
+  });
+</script>  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  <a class="button primary" href="https://github.com/Pagghiu/SaneCppLibraries" data-astro-cid-37fxchfa>View GitHub</a> </div> </div> <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation" data-astro-cid-37fxchfa> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-37fxchfa>menu</span> </button> </div> </header> <main class="site-main" data-astro-cid-37fxchfa> <div class="site-main-shell" data-astro-cid-37fxchfa> <aside class="docs-sidebar" aria-label="Sane C++ documentation" data-astro-cid-qrwn6rcr> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Libraries</span> <span class="count" data-astro-cid-qrwn6rcr>31</span> </summary> <nav aria-label="Libraries" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/" data-astro-cid-qrwn6rcr>Library index</a> <a href="/SaneCppLibraries/libraries/async/" data-astro-cid-qrwn6rcr> Async </a><a href="/SaneCppLibraries/libraries/async-fibers/" data-astro-cid-qrwn6rcr> AsyncFibers </a><a href="/SaneCppLibraries/libraries/async-streams/" data-astro-cid-qrwn6rcr> Async Streams </a><a href="/SaneCppLibraries/libraries/await/" data-astro-cid-qrwn6rcr> Await </a><a href="/SaneCppLibraries/libraries/containers/" data-astro-cid-qrwn6rcr> Containers </a><a href="/SaneCppLibraries/libraries/containers-reflection/" data-astro-cid-qrwn6rcr> Containers Reflection </a><a href="/SaneCppLibraries/libraries/cryptography/" data-astro-cid-qrwn6rcr> Cryptography </a><a href="/SaneCppLibraries/libraries/fibers/" data-astro-cid-qrwn6rcr> Fibers </a><a class="active" href="/SaneCppLibraries/libraries/file/" aria-current="page" data-astro-cid-qrwn6rcr> File </a><a href="/SaneCppLibraries/libraries/file-system/" data-astro-cid-qrwn6rcr> File System </a><a href="/SaneCppLibraries/libraries/file-system-iterator/" data-astro-cid-qrwn6rcr> File System Iterator </a><a href="/SaneCppLibraries/libraries/file-system-watcher/" data-astro-cid-qrwn6rcr> File System Watcher </a><a href="/SaneCppLibraries/libraries/foundation/" data-astro-cid-qrwn6rcr> Foundation </a><a href="/SaneCppLibraries/libraries/hashing/" data-astro-cid-qrwn6rcr> Hashing </a><a href="/SaneCppLibraries/libraries/http/" data-astro-cid-qrwn6rcr> Http </a><a href="/SaneCppLibraries/libraries/http-client/" data-astro-cid-qrwn6rcr> Http Client </a><a href="/SaneCppLibraries/libraries/https/" data-astro-cid-qrwn6rcr> Https </a><a href="/SaneCppLibraries/libraries/json/" data-astro-cid-qrwn6rcr> Json </a><a href="/SaneCppLibraries/libraries/memory/" data-astro-cid-qrwn6rcr> Memory </a><a href="/SaneCppLibraries/libraries/plugin/" data-astro-cid-qrwn6rcr> Plugin </a><a href="/SaneCppLibraries/libraries/process/" data-astro-cid-qrwn6rcr> Process </a><a href="/SaneCppLibraries/libraries/reflection/" data-astro-cid-qrwn6rcr> Reflection </a><a href="/SaneCppLibraries/libraries/serialization-binary/" data-astro-cid-qrwn6rcr> Serialization Binary </a><a href="/SaneCppLibraries/libraries/serialization-text/" data-astro-cid-qrwn6rcr> Serialization Text </a><a href="/SaneCppLibraries/libraries/serial-port/" data-astro-cid-qrwn6rcr> SerialPort </a><a href="/SaneCppLibraries/libraries/socket/" data-astro-cid-qrwn6rcr> Socket </a><a href="/SaneCppLibraries/libraries/strings/" data-astro-cid-qrwn6rcr> Strings </a><a href="/SaneCppLibraries/libraries/testing/" data-astro-cid-qrwn6rcr> Testing </a><a href="/SaneCppLibraries/libraries/threading/" data-astro-cid-qrwn6rcr> Threading </a><a href="/SaneCppLibraries/libraries/time/" data-astro-cid-qrwn6rcr> Time </a><a href="/SaneCppLibraries/libraries/tls/" data-astro-cid-qrwn6rcr> Tls </a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Experimental</span><span class="count" data-astro-cid-qrwn6rcr>5</span></summary> <nav aria-label="Experimental" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#experimental" data-astro-cid-qrwn6rcr>Experimental policy and index</a> <a href="/SaneCppLibraries/experimental/async-execution/" data-astro-cid-qrwn6rcr>AsyncExecution</a><a href="/SaneCppLibraries/experimental/json-tree/" data-astro-cid-qrwn6rcr>JsonTree</a><a href="/SaneCppLibraries/experimental/live/" data-astro-cid-qrwn6rcr>Sane C++ Live</a><a href="/SaneCppLibraries/experimental/tls-network-framework/" data-astro-cid-qrwn6rcr>Network.framework TLS and HTTPS validation</a><a href="/SaneCppLibraries/experimental/wire/" data-astro-cid-qrwn6rcr>Sane Wire</a> </nav> </details> <details data-default-open="false" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Deprecated</span><span class="count" data-astro-cid-qrwn6rcr>3</span></summary> <nav aria-label="Deprecated" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#deprecated" data-astro-cid-qrwn6rcr>Deprecated library index</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/FoundationExtra.md" data-astro-cid-qrwn6rcr>Foundation Extra ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/ReflectionAuto.md" data-astro-cid-qrwn6rcr>Reflection Auto ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/SerializationBinaryTypeErased.md" data-astro-cid-qrwn6rcr>Serialization Binary Type Erased ↗</a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Guides</span> <span class="count" data-astro-cid-qrwn6rcr>14</span> </summary> <nav aria-label="Guides" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/guides/" data-astro-cid-qrwn6rcr>Guide index</a> <a href="/SaneCppLibraries/guides/building-user/" data-astro-cid-qrwn6rcr> Building (User) </a><a href="/SaneCppLibraries/guides/examples/" data-astro-cid-qrwn6rcr> Examples </a><a href="/SaneCppLibraries/guides/build/" data-astro-cid-qrwn6rcr> SC::Build </a><a href="/SaneCppLibraries/guides/build-external/" data-astro-cid-qrwn6rcr> SC::Build (External use) </a><a href="/SaneCppLibraries/guides/package/" data-astro-cid-qrwn6rcr> SC::Package </a><a href="/SaneCppLibraries/guides/format/" data-astro-cid-qrwn6rcr> SC::Format </a><a href="/SaneCppLibraries/guides/tools/" data-astro-cid-qrwn6rcr> Tools </a><a href="/SaneCppLibraries/guides/platforms/" data-astro-cid-qrwn6rcr> Platforms </a><a href="/SaneCppLibraries/guides/tests/" data-astro-cid-qrwn6rcr> Tests </a><a href="/SaneCppLibraries/guides/faq/" data-astro-cid-qrwn6rcr> FAQ </a><a href="/SaneCppLibraries/guides/principles/" data-astro-cid-qrwn6rcr> Principles </a><a href="/SaneCppLibraries/guides/building-contributor/" data-astro-cid-qrwn6rcr> Building (Contributor) </a><a href="/SaneCppLibraries/guides/coding-style/" data-astro-cid-qrwn6rcr> Coding Style </a><a href="/SaneCppLibraries/guides/tls-https-draft-policy/" data-astro-cid-qrwn6rcr> TLS And HTTPS Support Policy </a> </nav> </details> </aside> <script type="module">const t=window.matchMedia("(max-width: 1100px)"),s=document.querySelectorAll(".docs-sidebar details"),a=()=>{s.forEach(e=>{e.open=t.matches?!1:e.dataset.defaultOpen==="true"})};a();t.addEventListener("change",a);</script>  <div class="site-content" data-astro-cid-37fxchfa>  <section class="docs-layout" data-astro-cid-7c432cc5> <details class="mobile-context-nav" data-astro-cid-7c432cc5> <summary data-astro-cid-7c432cc5>On this page</summary> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md222">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md223">When to use File</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md224">A descriptor is an owned byte stream</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md225">Reads, EOF and positions</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md226">Metadata, durability and resizing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md227">Reopenable temporary files</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md228">Shared file mappings</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md229">Pipes: descriptors for process communication</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md230">Named pipes: discoverable local endpoints</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md231">Boundaries and tradeoffs</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md232">Status</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md233">Blog</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md234">Roadmap</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md235">Statistics</a>
+  </li>
+</ul>
+</div></div> </details> <div class="library-main" data-astro-cid-7c432cc5> <section class="page-hero library-hero" data-astro-cid-7c432cc5> <div class="library-heading" data-astro-cid-7c432cc5> <div class="eyebrow" data-astro-cid-7c432cc5>Library</div> <h1 data-astro-cid-7c432cc5>File</h1> <p data-astro-cid-7c432cc5>Synchronous Disk File I/O</p> <span class="maturity-badge usable strong" data-astro-cid-blexnnyn> <span class="dot" data-astro-cid-blexnnyn></span> <span data-astro-cid-blexnnyn>Usable</span> </span>  </div> </section> <section class="meta-grid" data-astro-cid-7c432cc5> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Dependencies</strong> <p data-astro-cid-7c432cc5>No library-level dependencies</p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Single file</strong> <p data-astro-cid-7c432cc5><a href="https://github.com/Pagghiu/SaneCppLibraries/releases/latest/download/SaneCppFile.h" data-astro-cid-7c432cc5>Download release header</a></p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Reference</strong> <p data-astro-cid-7c432cc5><a href="/SaneCppLibraries/reference/doxygen/library_file.html" data-astro-cid-7c432cc5>Open generated API/docs</a></p> </div> </section> <article class="panel prose article doxygen-content" data-astro-cid-7c432cc5><div class="textblock"><p>🟩 Synchronous Disk File I/O</p>
+<p><a href="https://github.com/Pagghiu/SaneCppLibraries/releases/latest/download/SaneCppFile.h">SaneCppFile.h</a> is a library implementing synchronous I/O operations on files and pipes. <br  />
+</p>
+<h1><a class="anchor" id="autotoc_md222"></a>
+Dependencies</h1>
+<ul>
+<li>Dependencies: <em>(none)</em></li>
+<li>All dependencies: <em>(none)</em></li>
+</ul>
+<p><img src="/SaneCppLibraries/reference/doxygen/File.svg" alt="Dependency Graph" style="pointer-events: none;" class="inline"/></p>
+<h1><a class="anchor" id="autotoc_md223"></a>
+When to use File</h1>
+<p>Use File when the program already knows <b>which byte stream</b> it wants to work with and needs portable, synchronous descriptor operations:</p>
+<ul>
+<li>opening a file and reading, writing, seeking or resizing it;</li>
+<li>inspecting or changing metadata through an already-open descriptor;</li>
+<li>redirecting a child process through an anonymous pipe;</li>
+<li>connecting two processes through a named pipe; or</li>
+<li>duplicating standard input, output or error without taking ownership of the process-wide handle.</li>
+</ul>
+<p>File deliberately stops at the descriptor boundary. Use <a class="el" href="/SaneCppLibraries/libraries/file-system/">File System</a> to create directories, copy or rename paths, traverse directory contents, or ask questions about a path that has not been opened. Use <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a> when I/O must be driven by an event loop instead of blocking the calling thread; it accepts the same <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html" title="[UniqueHandleDeclaration2Snippet]">SC::FileDescriptor</a> handles, including the read and write endpoints inside <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_pipe_descriptor.html" title="Read / Write pipe (Process stdin/stdout and IPC communication)">SC::PipeDescriptor</a>.</p>
+<h1><a class="anchor" id="autotoc_md224"></a>
+A descriptor is an owned byte stream</h1>
+<p><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html" title="[UniqueHandleDeclaration2Snippet]">SC::FileDescriptor</a> is the central abstraction. It owns one native file handle on Windows or file descriptor on POSIX, but presents one API for regular files, pipe endpoints and duplicated standard streams. It is move-only: destruction or SC::FileDescriptor::close releases the native handle, while moving transfers that responsibility. This makes descriptor ownership explicit and prevents two objects from accidentally closing the same handle.</p>
+<p>File itself does not allocate. Reads write into a caller-provided SC::Span and report the portion actually filled; writes consume a caller-provided span (or SC::StringSpan through <code>writeString</code>). The <code>readUntilEOF</code> convenience delegates any growth and allocation to its caller-provided buffer. Errors are returned as SC::Result.</p>
+<p><code>open</code> requires an absolute path in a supported encoding, and the converted native path must fit SC::StringPath. This tested excerpt shows the core write-close-reopen-read sequence:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // Open a file, write and close it</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    FileDescriptor fd</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fd</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">open</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">filePath</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">view</span><span style="color:#24292E;--shiki-dark:#9399B2">(),</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> FileOpen</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">Write</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fd</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">write</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">StringView</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"test"</span><span style="color:#24292E;--shiki-dark:#9399B2">).</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">toCharSpan</span><span style="color:#24292E;--shiki-dark:#9399B2">()));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fd</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">close</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // Re-open the file for read</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fd</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">open</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">filePath</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">view</span><span style="color:#24292E;--shiki-dark:#9399B2">(),</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> FileOpen</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">Read</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // Read some data from the file</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    char</span><span style="color:#24292E;--shiki-dark:#CDD6F4">       buffer</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">4</span><span style="color:#24292E;--shiki-dark:#9399B2">]</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> =</span><span style="color:#24292E;--shiki-dark:#9399B2"> {</span><span style="color:#005CC5;--shiki-dark:#FAB387">0</span><span style="color:#24292E;--shiki-dark:#9399B2">};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    Span</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">char</span><span style="color:#D73A49;--shiki-dark:#94E2D5">></span><span style="color:#24292E;--shiki-dark:#CDD6F4"> spanOut</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">fd</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">read</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">{buffer</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> sizeof</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">buffer</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span><span style="color:#24292E;--shiki-dark:#CDD6F4">}</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> spanOut</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span></code></pre><p>The open mode describes both access and creation behavior. <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_open.html#a11ba9a64dc70f5f26b77b842f53a4f31a4fc0523df2172fe72ff492a60d28106e" title="r Open for reading. An error occurs if the file does not exist.">SC::FileOpen::Read</a> and <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_open.html#a11ba9a64dc70f5f26b77b842f53a4f31a7c77626e0d7456dd2d8b3b566838de5f" title="r+ Open for reading and writing. An error occurs if the file does not exist.">SC::FileOpen::ReadWrite</a> require an existing file; append modes create when needed and preserve existing contents; write modes create or truncate. Additional options control exclusivity, inheritance by child processes, blocking behavior and cache-bypassing synchronous opens.</p>
+<h2><a class="anchor" id="autotoc_md225"></a>
+Reads, EOF and positions</h2>
+<p>A successful <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a8778b0792422ac7ef8d4178be9fa7f29" title="Reads bytes at offset into user supplied span.">SC::FileDescriptor::read</a> can return fewer bytes than requested. Its output span identifies the bytes that were actually read, and an empty output span signals EOF. Choose the operation according to the framing you already know:</p>
+<ul>
+<li><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a8778b0792422ac7ef8d4178be9fa7f29" title="Reads bytes at offset into user supplied span.">SC::FileDescriptor::read</a> performs one read from the current position, or from an explicit offset;</li>
+<li><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a2ba19b79e21aa101866c9523467c013b" title="Reads bytes from current position (FileDescriptor::seek) into Span, until full or EOF is reached.">SC::FileDescriptor::readUntilFullOrEOF</a> repeats reads until the supplied span is full or EOF is reached;</li>
+<li><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a6e6c17c4e2186230d5f14abb108993df" title="Reads into a given dynamic buffer until End of File (EOF) is signaled.">SC::FileDescriptor::readUntilEOF</a> grows a caller-supplied <code>String</code>, <code>SmallString</code> or <code>Buffer</code> until a stream ends.</li>
+</ul>
+<p>The last form also works for non-seekable streams such as pipes and duplicated standard handles. It resets and resizes the supplied growable buffer as data arrives, so allocation behavior comes from that buffer type: inline capacity can avoid an allocation for small inputs, while growth beyond available capacity may allocate or fail according to the type's policy.</p>
+<p>Regular files additionally support seeking relative to the start, end or current position. On POSIX, offset-based reads and writes use positional I/O and preserve the descriptor position; on Windows, they seek and then perform ordinary I/O. Portable code must therefore not assume that these overloads preserve position or provide independent concurrent access.</p>
+<h2><a class="anchor" id="autotoc_md226"></a>
+Metadata, durability and resizing</h2>
+<p><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a844dbe6f264380e03a17c1c077ebcea6" title="Obtains richer metadata associated with the currently open descriptor.">SC::FileDescriptor::stat</a> queries the entry behind the open handle, avoiding a second path lookup. The portable portion of <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor_stat.html" title="A structure to describe file stats queried through a file descriptor.">SC::FileDescriptorStat</a> describes entry type, size, link count and timestamps; platform-specific substructures retain the native POSIX identity/mode fields or Windows attributes and file identity.</p>
+<p>Descriptor-bound <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a5baaec32600e7b189aa6a2624269b62c" title="Change file permission bits for the currently open descriptor.">SC::FileDescriptor::chmod</a> and <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#ac41a148b3b63aee7e1c9ee0e63fb5e0b" title="Change owner and group for the currently open descriptor.">SC::FileDescriptor::chown</a> target that same open entry on POSIX. On Windows, <code>chmod</code> maps only the owner-write bit to the read-only attribute, and <code>chown</code> currently validates the descriptor but does not change ownership. <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#aae50b0a6cf625da780da83d454c7e1f5" title="Resize the underlying file to the specified size in bytes.">SC::FileDescriptor::truncate</a> shrinks or expands regular files; expansion and physical allocation retain the underlying platform and filesystem semantics.</p>
+<p><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#aa0ed3605f3e84c22bac1907a1e851608" title="Flush file data and metadata to stable storage.">SC::FileDescriptor::sync</a> requests that file data and metadata reach stable storage, while <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a2709a78b92ed3c180c4206b122ec6beb" title="Flush file data to stable storage.">SC::FileDescriptor::syncData</a> focuses on file data where the platform distinguishes the two. These calls provide the OS durability primitive, not a transaction: applications still need their own ordering and recovery protocol when replacing structured state safely.</p>
+<h1><a class="anchor" id="autotoc_md227"></a>
+Reopenable temporary files</h1>
+<p>Call <code>TemporaryFile::create</code> with a trusted absolute directory. Use <code>descriptor()</code> to size or map the file. Pass the borrowed <code>path()</code> to a peer before closing the owner. When reopening on Windows set <code>FileOpen::shareDelete</code> to true. Once the peer has opened the file, call <code>close()</code> to check cleanup or let the owner leave scope. The name is removed on POSIX and deletion can be deferred on Windows while a handle or view remains.</p>
+<h1><a class="anchor" id="autotoc_md228"></a>
+Shared file mappings</h1>
+<p>Open a nonempty file for reading and writing and call <code>SC::FileMapping::map</code> with its descriptor. For a new file, set the length with <code>FileDescriptor::truncate</code> first. The descriptor can close once mapping succeeds. Each process can independently map the same local file.</p>
+<p><code>bytes()</code> borrows the entire writable view. Coordinate readers and writers, for example by passing ownership through a pipe. Keep the file size fixed until every view is unmapped. Call <code>unmap()</code> to check for errors or let the destructor release the view. All borrowed spans expire when the view is released. Unmapping does not guarantee durable storage.</p>
+<h1><a class="anchor" id="autotoc_md229"></a>
+Pipes: descriptors for process communication</h1>
+<p><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_pipe_descriptor.html" title="Read / Write pipe (Process stdin/stdout and IPC communication)">SC::PipeDescriptor</a> groups a read endpoint and a write endpoint. <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_pipe_descriptor.html#a894b341a80f9f8a1d9d68756cc91160b" title="Creates a Pipe.">SC::PipeDescriptor::createPipe</a> creates an anonymous pipe, blocking and non-inheritable by default. Per-end inheritance options are intended for child-process redirection; keeping unneeded pipe ends inheritable can prevent readers from ever observing EOF. The <a class="el" href="/SaneCppLibraries/libraries/process/">Process</a> library uses these descriptors to connect standard input, output and error across processes.</p>
+<p>Set <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_pipe_options.html#a8df09a9fcc11eb36f7d2ffc1504e7994" title="Set to false if pipe will be used for Async I/O (see Async)">SC::PipeOptions::blocking</a> to <code>false</code> when the endpoints will be registered with <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a>. This flag changes native descriptor behavior; it does not make the synchronous File calls asynchronous. A synchronous read on a blocking pipe still waits for data or EOF.</p>
+<p><a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a5faef430490ca0823e4a588877e71341" title="Opens a duplicated file descriptor handle for reading from stdin.">SC::FileDescriptor::openStdInDuplicate</a>, <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#a8d049c7cf189a6605719229cb3783c3a" title="Opens a duplicated file descriptor handle for reading from stdout.">SC::FileDescriptor::openStdOutDuplicate</a> and <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_file_descriptor.html#ab21aa08cfec04e38272856b5bcde8f71" title="Opens a duplicated file descriptor handle for reading from stderr.">SC::FileDescriptor::openStdErrDuplicate</a> return independently owned duplicates. Closing them is safe because the original process-wide standard handle remains open.</p>
+<h1><a class="anchor" id="autotoc_md230"></a>
+Named pipes: discoverable local endpoints</h1>
+<p>Anonymous pipes are exchanged during process creation. Named pipes instead let independently started local processes find one another through a name. <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_named_pipe_name.html#a2a4ab36863cda76d728270c2a020c945" title="Builds a platform-native named pipe endpoint path.">SC::NamedPipeName::build</a> turns a logical token into the native convention: a filesystem path under <code>/tmp</code> (or another absolute directory) on POSIX, and a <code>\\.\pipe\...</code> name on Windows. Logical names cannot be empty or contain path separators.</p>
+<p>The server owns the listening endpoint. Each <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_named_pipe_server.html#ad78eba77a36201915473eb58743d3e36" title="Accept one client connection and return it as a connected PipeDescriptor.">SC::NamedPipeServer::accept</a> and <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_named_pipe_client.html#ab0fc2ec97960862edf3cccd1fe336fa7" title="Connects to an existing named pipe server endpoint.">SC::NamedPipeClient::connect</a> produces a connected <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_pipe_descriptor.html" title="Read / Write pipe (Process stdin/stdout and IPC communication)">SC::PipeDescriptor</a>, so established connections use the same read, write, lifetime and Async integration rules as other pipes. The server can continue accepting later connections until closed.</p>
+<p>This source-backed example shows the complete lifecycle:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">Result</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">FileTest</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">snippetForNamedPipeServer</span><span style="color:#24292E;--shiki-dark:#9399B2">()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">{</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    StringPath pipePath</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-dark:#CDD6F4">NamedPipeName</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">build</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"sc-doc-example"</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> pipePath</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    NamedPipeServer        server</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    NamedPipeServerOptions serverOptions</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    serverOptions</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">connectionOptions</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">blocking       </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> true</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    serverOptions</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">posix</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">removeEndpointBeforeCreate </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> true</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">create</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">pipePath</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">view</span><span style="color:#24292E;--shiki-dark:#9399B2">(),</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> serverOptions</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    PipeDescriptor clientConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-dark:#CDD6F4">NamedPipeClient</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">connect</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">pipePath</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">view</span><span style="color:#24292E;--shiki-dark:#9399B2">(),</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> clientConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    PipeDescriptor serverConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">accept</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">serverConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">clientConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">writePipe</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">writeString</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"ping"</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    char</span><span style="color:#24292E;--shiki-dark:#CDD6F4">       readBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">4</span><span style="color:#24292E;--shiki-dark:#9399B2">]</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> =</span><span style="color:#24292E;--shiki-dark:#9399B2"> {</span><span style="color:#005CC5;--shiki-dark:#FAB387">0</span><span style="color:#24292E;--shiki-dark:#9399B2">};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    Span</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">char</span><span style="color:#D73A49;--shiki-dark:#94E2D5">></span><span style="color:#24292E;--shiki-dark:#CDD6F4"> readData</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">serverConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">readPipe</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">read</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">{readBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> sizeof</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">readBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span><span style="color:#24292E;--shiki-dark:#CDD6F4">}</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> readData</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    StringSpan </span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">received</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">readData</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#005CC5;--shiki-dark:#FAB387"> false</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF"> StringEncoding</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">Ascii</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    if</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">received </span><span style="color:#D73A49;--shiki-dark:#94E2D5">!=</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "ping"</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        return</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> Result</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#005CC5;--shiki-dark:#FAB387">false</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">clientConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">close</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">serverConnection</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">close</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">close</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    return</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> Result</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#005CC5;--shiki-dark:#FAB387">true</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">}</span></span></code></pre><p>On POSIX, a named endpoint occupies a filesystem path. Server options control whether a stale endpoint is removed before creation and whether the endpoint is removed when the server closes. On Windows, clients may also configure a connection timeout. These are real platform differences exposed as targeted options rather than hidden behind surprising defaults.</p>
+<h1><a class="anchor" id="autotoc_md231"></a>
+Boundaries and tradeoffs</h1>
+<p>File is a low-level portability layer, not a buffered stream framework or serializer. It does not maintain an application buffer, decode text, frame messages, retry a partial application protocol, or make several operations atomic. A write is one native write operation: a short write returns failure without exposing the partial byte count, so callers that need non-blocking retry accounting must use the Async APIs or another suitable layer. This keeps ownership and allocation under the caller's control, but leaves higher-level policy to the layer that understands the data.</p>
+<p>The synchronous API is appropriate for startup work, command-line tools, worker threads and bounded local operations. It is a poor fit for latency-sensitive event-loop threads when storage or pipe peers can stall. For those cases, open or create descriptors with non-blocking/Async-compatible options and compose them through <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a> or <a class="el" href="/SaneCppLibraries/libraries/async-streams/">Async Streams</a>.</p>
+<p>For the complete API surface and option fields, see the <a class="el" href="/SaneCppLibraries/reference/doxygen/group__group__file.html">File module</a>.</p>
+<h1><a class="anchor" id="autotoc_md232"></a>
+Status</h1>
+<p>🟩 Usable <br  />
+ This library now covers synchronous descriptor I/O together with descriptor metadata, synchronization and descriptor-bound permission/ownership updates.</p>
+<h1><a class="anchor" id="autotoc_md233"></a>
+Blog</h1>
+<p>Some relevant blog posts are:</p>
+<ul>
+<li><a href="https://pagghiu.github.io/site/blog/2025-07-31-SaneCppLibrariesUpdate.html">July 2025 Update</a></li>
+<li><a href="https://pagghiu.github.io/site/blog/2025-08-31-SaneCppLibrariesUpdate.html">August 2025 Update</a></li>
+<li><a href="https://pagghiu.github.io/site/blog/2026-02-28-SaneCppLibrariesUpdate.html">February 2026 Update</a></li>
+<li><a href="https://pagghiu.github.io/site/blog/2026-03-31-SaneCppLibrariesUpdate.html">March 2026 Update</a></li>
+<li><a href="https://pagghiu.github.io/site/blog/2026-09-30-SaneCppLibrariesUpdate.html">September 2026 Update</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md234"></a>
+Roadmap</h1>
+<p>🟦 Complete Features:</p><ul>
+<li>Synchronous files, anonymous pipes and named pipes</li>
+</ul>
+<p>💡 Unplanned Features:</p><ul>
+<li><code>sendfile</code>, deferred until a dependency-safe cross-library API is defined</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md235"></a>
+Statistics</h1>
+<p>LOC counts exclude comments. Library counts files physically under <code>Libraries/File</code>. Single File counts <code>SaneCppFile.h</code>. Standalone counts <code>SaneCppFileStandalone.h</code> and intentionally includes dependency payloads.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadNone">Header   </th><th class="markdownTableHeadNone">Source   </th><th class="markdownTableHeadNone">Sum    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Library   </td><td class="markdownTableBodyNone">539   </td><td class="markdownTableBodyNone">1819   </td><td class="markdownTableBodyNone">2358    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Single File   </td><td class="markdownTableBodyNone">1730   </td><td class="markdownTableBodyNone">2331   </td><td class="markdownTableBodyNone">4061    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Standalone   </td><td class="markdownTableBodyNone">1730   </td><td class="markdownTableBodyNone">2331   </td><td class="markdownTableBodyNone">4061   </td></tr>
+</table></article> <section class="panel related-posts" aria-labelledby="related-posts-heading" data-astro-cid-7c432cc5> <h2 id="related-posts-heading" data-astro-cid-7c432cc5>Related blog posts</h2> <div class="related-links" data-astro-cid-7c432cc5> <a href="https://pagghiu.github.io/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🍂 Sane C++ September 26</a><a href="https://pagghiu.github.io/site/blog/2026-03-31-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>☔️ Sane C++ March 26</a><a href="https://pagghiu.github.io/site/blog/2026-02-28-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🔌 Sane C++ February 26</a><a href="https://pagghiu.github.io/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🌊 Sane C++ August 25</a><a href="https://pagghiu.github.io/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🏖️ Sane C++ July 25</a> </div> </section> </div> <aside class="context-rail" aria-label="Page context" data-astro-cid-7c432cc5> <div class="card context-panel" data-astro-cid-7c432cc5> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md222">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md223">When to use File</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md224">A descriptor is an owned byte stream</a>
+    <ul>
+      <li class="level2">
+        <a href="#autotoc_md225">Reads, EOF and positions</a>
+      </li>
+      <li class="level2">
+        <a href="#autotoc_md226">Metadata, durability and resizing</a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md227">Reopenable temporary files</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md228">Shared file mappings</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md229">Pipes: descriptors for process communication</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md230">Named pipes: discoverable local endpoints</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md231">Boundaries and tradeoffs</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md232">Status</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md233">Blog</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md234">Roadmap</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md235">Statistics</a>
+  </li>
+</ul>
+</div></div> </div> </aside> </section>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
+A compact set of independent libraries for building efficient programs with coding agents.
+</p> </div> <div class="footer-links" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a> <a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a> <a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/discussions" data-astro-cid-37fxchfa>Discussions</a> <a href="https://discord.gg/tyBfFp33Z6" data-astro-cid-37fxchfa>Discord</a> </div> </div> </footer> <script>
+  const siteHeader = document.querySelector("[data-site-header]");
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuIcon = menuToggle?.querySelector(".material-symbols-outlined");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = siteHeader?.classList.toggle("menu-open") ?? false;
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    if (menuIcon) menuIcon.textContent = isOpen ? "close" : "menu";
+  });
+</script> </body></html> 

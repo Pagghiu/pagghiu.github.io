@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['schannelkeyscope_0',['schannelKeyScope',['../struct_s_c_1_1_tls_pkcs12_identity.html#a92a441aef654fd0f7ca92cc8c9f820e7',1,'SC::TlsPkcs12Identity']]],
+  ['search_1',['search',['../struct_s_c_1_1_http_request_target_view.html#a07949df65640af02fabe14a1343188cd',1,'SC::HttpRequestTargetView::search'],['../struct_s_c_1_1_http_u_r_l_parser.html#aff1a89540110518482908aefe5d86ac2',1,'SC::HttpURLParser::search']]],
+  ['sendclosenotifyonwritableend_2',['sendCloseNotifyOnWritableEnd',['../struct_s_c_1_1_tls_async_transport_options.html#abe9e79896c83a282c2573433f5cf65f9',1,'SC::TlsAsyncTransportOptions']]],
+  ['separator_3',['Separator',['../struct_s_c_1_1_path.html#a00d30c9927c174ed7499b7f356638a4c',1,'SC::Path']]],
+  ['servername_4',['serverName',['../struct_s_c_1_1_tls_client_options.html#af707e8b1b7021f8f740099be29e656d6',1,'SC::TlsClientOptions']]],
+  ['sharedelete_5',['shareDelete',['../struct_s_c_1_1_file_open.html#a0e2dc53089be7da91818730d1a512cf3',1,'SC::FileOpen']]],
+  ['signalnumber_6',['signalNumber',['../struct_s_c_1_1_async_signal_1_1_completion_data.html#af025f88e6f5e4a0c80f54099bb03459e',1,'SC::AsyncSignal::CompletionData']]],
+  ['singlebuffer_7',['singleBuffer',['../struct_s_c_1_1_async_socket_send.html#a1146aca87e65e9762f3553e7c63481cd',1,'SC::AsyncSocketSend::singleBuffer'],['../struct_s_c_1_1_async_file_write.html#ab9f1dd5f308c9366011c39c9d7466d2b',1,'SC::AsyncFileWrite::singleBuffer']]],
+  ['sinks_8',['sinks',['../struct_s_c_1_1_async_pipeline.html#ab40018c8edd7fd785b4e8524cafecdf3',1,'SC::AsyncPipeline']]],
+  ['size_9',['size',['../structsc__hashing__result__t.html#aa03969d63fce399cec712507a64ea926',1,'sc_hashing_result_t']]],
+  ['sizeinbytes_10',['sizeInBytes',['../struct_s_c_1_1_http_client_request_body.html#a34821d4cdb311d97df957d17c7dd1131',1,'SC::HttpClientRequestBody']]],
+  ['source_11',['source',['../struct_s_c_1_1_file_system_1_1_copy_operation.html#ac4018a9b01d142f80cc65dfa4ccd33ed',1,'SC::FileSystem::CopyOperation']]],
+  ['sourceaddress_12',['sourceAddress',['../struct_s_c_1_1_await_socket_receive_from_result.html#a35e8434aa8c6dcac4769fcb39f46e45d',1,'SC::AwaitSocketReceiveFromResult']]],
+  ['sourcesocketaddress_13',['sourceSocketAddress',['../struct_s_c_1_1_await_socket_receive_from_result.html#a33ae58648496151a3d6058e2b86d13b8',1,'SC::AwaitSocketReceiveFromResult']]],
+  ['spafallbackpath_14',['spaFallbackPath',['../struct_s_c_1_1_http_async_file_server_options.html#ae6cc6433c322eb14cf1990bd9dab1ffc',1,'SC::HttpAsyncFileServerOptions']]],
+  ['specialdevice_15',['specialDevice',['../struct_s_c_1_1_file_descriptor_stat.html#a82ec78c7a853d8898355661a14da5b6d',1,'SC::FileDescriptorStat::specialDevice'],['../struct_s_c_1_1_file_system_stat.html#a9d9073ef12d8d3a33c85eaf52a888b73',1,'SC::FileSystemStat::specialDevice']]],
+  ['splittingcharacter_16',['splittingCharacter',['../struct_s_c_1_1_string_view_tokenizer.html#ad7749a28ae272b154fa6514a8456b2cc',1,'SC::StringViewTokenizer']]],
+  ['stackgrowthruntime_17',['stackGrowthRuntime',['../struct_s_c_1_1_fiber_worker_pool_options.html#a70aae862a3de4268efc16e4beceef5f3',1,'SC::FiberWorkerPoolOptions']]],
+  ['stackgrowthsignalstackstorage_18',['stackGrowthSignalStackStorage',['../struct_s_c_1_1_fiber_worker_pool_options.html#ae62f403cd06c02f9132837e9831be71d',1,'SC::FiberWorkerPoolOptions']]],
+  ['state_19',['state',['../struct_s_c_1_1_http_multipart_parser.html#adceb6922331a5d2e0a679df04062d8dd',1,'SC::HttpMultipartParser::state'],['../struct_s_c_1_1_http_parser.html#a405fd69749acd688e3e36bdd6a71ef3d',1,'SC::HttpParser::state']]],
+  ['statescratch_20',['stateScratch',['../struct_s_c_1_1_http_client_session_memory.html#a50538c626acb2d190389b549b88f6774',1,'SC::HttpClientSessionMemory']]],
+  ['statistics_21',['statistics',['../struct_s_c_1_1_memory_allocator.html#a8c5605d993184c8e77fbecf144df643b',1,'SC::MemoryAllocator']]],
+  ['statuscode_22',['statusCode',['../struct_s_c_1_1_http_parser.html#ab162ff7824b1a47a2f3f36c014c39e93',1,'SC::HttpParser::statusCode'],['../struct_s_c_1_1_http_client_response.html#a7952d482e4d825a54b4c36dfcaab7709',1,'SC::HttpClientResponse::statusCode']]],
+  ['sync_23',['sync',['../struct_s_c_1_1_file_open.html#a68b5dcbaa7db87ae2a06a8c56b3d7e78',1,'SC::FileOpen']]]
+];

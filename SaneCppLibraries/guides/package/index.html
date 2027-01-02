@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-37fxchfa> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SC::Package | Sane C++ Libraries</title><meta name="description" content="Install and inspect pinned development tools, cross toolchains, sysroots, and runners with SC::Package."><meta property="og:title" content="SC::Package | Sane C++ Libraries"><meta property="og:description" content="Install and inspect pinned development tools, cross toolchains, sysroots, and runners with SC::Package."><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/SaneCppLibraries/guides/package/"><link rel="canonical" href="https://pagghiu.github.io/SaneCppLibraries/guides/package/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"><script>
+      (() => {
+        const savedTheme = localStorage.getItem("sc-theme");
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.Bgq02xfL.css">
+<link rel="stylesheet" href="/_astro/_slug_.YyKvDV_q.css">
+<link rel="stylesheet" href="/_astro/index.CIXfjxd1.css"></head> <body data-astro-cid-37fxchfa> <header class="site-header" data-site-header data-astro-cid-37fxchfa> <div class="shell header-row" data-astro-cid-37fxchfa> <a class="brand" href="/SaneCppLibraries/" data-astro-cid-37fxchfa> <img class="logo-mark" src="/SaneCppLibraries/brand/sc-logo.svg" alt="Sane C++ Libraries logo" width="46" height="46" loading="eager" data-astro-cid-yykneotp>  <span data-astro-cid-37fxchfa> <strong data-astro-cid-37fxchfa>Sane C++ Libraries</strong> <small data-astro-cid-37fxchfa> <span data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</span> </small> </span> </a> <div class="nav-cluster" data-nav-cluster data-astro-cid-37fxchfa> <nav class="desktop-nav" aria-label="Primary" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a><a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a><a href="/SaneCppLibraries/skills/" data-astro-cid-37fxchfa>Skills</a><a href="https://pagghiu.github.io" target="_blank" rel="noreferrer" data-astro-cid-37fxchfa>Blog</a><a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a><a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a><a href="/SaneCppLibraries/community/" data-astro-cid-37fxchfa>Community</a> </nav> <div class="header-actions" data-astro-cid-37fxchfa> <button class="search-trigger" type="button" data-search-open data-astro-cid-otpdt6jm> <span data-astro-cid-otpdt6jm>Search the site</span> <kbd data-astro-cid-otpdt6jm>/</kbd> </button> <dialog class="search-dialog panel" data-search-dialog data-pagefind-base="/" data-astro-cid-otpdt6jm> <form method="dialog" class="search-shell" data-astro-cid-otpdt6jm> <div class="search-header" data-astro-cid-otpdt6jm> <input type="search" name="q" placeholder="Search libraries, guides, blog, reference..." autocomplete="off" data-search-input data-astro-cid-otpdt6jm> <button type="submit" class="button" data-astro-cid-otpdt6jm>Close</button> </div> <div class="search-results" data-search-results data-astro-cid-otpdt6jm></div> </form> </dialog> <script>
+  const dialog = document.querySelector("[data-search-dialog]");
+  const openButton = document.querySelector("[data-search-open]");
+  const input = document.querySelector("[data-search-input]");
+  const results = document.querySelector("[data-search-results]");
+  const searchBase = dialog?.dataset.pagefindBase || "/";
+  let pagefind;
+
+  async function loadPagefind() {
+    if (!pagefind) {
+      pagefind = await import(`${searchBase}pagefind/pagefind.js`);
+    }
+    return pagefind;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  async function runSearch(query) {
+    if (!results) return;
+    if (!query.trim()) {
+      results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+      return;
+    }
+    try {
+      const pagefindApi = await loadPagefind();
+      const search = await pagefindApi.search(query);
+      const items = await Promise.all(search.results.slice(0, 8).map((item) => item.data()));
+      results.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+                <a class="search-result" href="${escapeHtml(item.url)}">
+                  <strong>${escapeHtml(item.meta.title ?? item.url)}</strong>
+                  <span>${item.excerpt ?? ""}</span>
+                </a>`
+            )
+            .join("")
+        : '<p class="copy-muted">No results yet. Try a library name, guide, or feature.</p>';
+    } catch (error) {
+      console.warn("Pagefind search failed", error);
+      results.innerHTML = '<p class="copy-muted">Search index is not available. Run a production build before testing search locally.</p>';
+    }
+  }
+
+  function openSearch() {
+    dialog?.showModal();
+    results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+    setTimeout(() => input?.focus(), 20);
+  }
+
+  openButton?.addEventListener("click", openSearch);
+  input?.addEventListener("input", (event) => runSearch(event.currentTarget.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.metaKey && !event.ctrlKey) {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape" && dialog?.open) {
+      dialog.close();
+    }
+  });
+</script>  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  <a class="button primary" href="https://github.com/Pagghiu/SaneCppLibraries" data-astro-cid-37fxchfa>View GitHub</a> </div> </div> <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation" data-astro-cid-37fxchfa> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-37fxchfa>menu</span> </button> </div> </header> <main class="site-main" data-astro-cid-37fxchfa> <div class="site-main-shell" data-astro-cid-37fxchfa> <aside class="docs-sidebar" aria-label="Sane C++ documentation" data-astro-cid-qrwn6rcr> <details data-default-open="false" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Libraries</span> <span class="count" data-astro-cid-qrwn6rcr>31</span> </summary> <nav aria-label="Libraries" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/" data-astro-cid-qrwn6rcr>Library index</a> <a href="/SaneCppLibraries/libraries/async/" data-astro-cid-qrwn6rcr> Async </a><a href="/SaneCppLibraries/libraries/async-fibers/" data-astro-cid-qrwn6rcr> AsyncFibers </a><a href="/SaneCppLibraries/libraries/async-streams/" data-astro-cid-qrwn6rcr> Async Streams </a><a href="/SaneCppLibraries/libraries/await/" data-astro-cid-qrwn6rcr> Await </a><a href="/SaneCppLibraries/libraries/containers/" data-astro-cid-qrwn6rcr> Containers </a><a href="/SaneCppLibraries/libraries/containers-reflection/" data-astro-cid-qrwn6rcr> Containers Reflection </a><a href="/SaneCppLibraries/libraries/cryptography/" data-astro-cid-qrwn6rcr> Cryptography </a><a href="/SaneCppLibraries/libraries/fibers/" data-astro-cid-qrwn6rcr> Fibers </a><a href="/SaneCppLibraries/libraries/file/" data-astro-cid-qrwn6rcr> File </a><a href="/SaneCppLibraries/libraries/file-system/" data-astro-cid-qrwn6rcr> File System </a><a href="/SaneCppLibraries/libraries/file-system-iterator/" data-astro-cid-qrwn6rcr> File System Iterator </a><a href="/SaneCppLibraries/libraries/file-system-watcher/" data-astro-cid-qrwn6rcr> File System Watcher </a><a href="/SaneCppLibraries/libraries/foundation/" data-astro-cid-qrwn6rcr> Foundation </a><a href="/SaneCppLibraries/libraries/hashing/" data-astro-cid-qrwn6rcr> Hashing </a><a href="/SaneCppLibraries/libraries/http/" data-astro-cid-qrwn6rcr> Http </a><a href="/SaneCppLibraries/libraries/http-client/" data-astro-cid-qrwn6rcr> Http Client </a><a href="/SaneCppLibraries/libraries/https/" data-astro-cid-qrwn6rcr> Https </a><a href="/SaneCppLibraries/libraries/json/" data-astro-cid-qrwn6rcr> Json </a><a href="/SaneCppLibraries/libraries/memory/" data-astro-cid-qrwn6rcr> Memory </a><a href="/SaneCppLibraries/libraries/plugin/" data-astro-cid-qrwn6rcr> Plugin </a><a href="/SaneCppLibraries/libraries/process/" data-astro-cid-qrwn6rcr> Process </a><a href="/SaneCppLibraries/libraries/reflection/" data-astro-cid-qrwn6rcr> Reflection </a><a href="/SaneCppLibraries/libraries/serialization-binary/" data-astro-cid-qrwn6rcr> Serialization Binary </a><a href="/SaneCppLibraries/libraries/serialization-text/" data-astro-cid-qrwn6rcr> Serialization Text </a><a href="/SaneCppLibraries/libraries/serial-port/" data-astro-cid-qrwn6rcr> SerialPort </a><a href="/SaneCppLibraries/libraries/socket/" data-astro-cid-qrwn6rcr> Socket </a><a href="/SaneCppLibraries/libraries/strings/" data-astro-cid-qrwn6rcr> Strings </a><a href="/SaneCppLibraries/libraries/testing/" data-astro-cid-qrwn6rcr> Testing </a><a href="/SaneCppLibraries/libraries/threading/" data-astro-cid-qrwn6rcr> Threading </a><a href="/SaneCppLibraries/libraries/time/" data-astro-cid-qrwn6rcr> Time </a><a href="/SaneCppLibraries/libraries/tls/" data-astro-cid-qrwn6rcr> Tls </a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Experimental</span><span class="count" data-astro-cid-qrwn6rcr>5</span></summary> <nav aria-label="Experimental" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#experimental" data-astro-cid-qrwn6rcr>Experimental policy and index</a> <a href="/SaneCppLibraries/experimental/async-execution/" data-astro-cid-qrwn6rcr>AsyncExecution</a><a href="/SaneCppLibraries/experimental/json-tree/" data-astro-cid-qrwn6rcr>JsonTree</a><a href="/SaneCppLibraries/experimental/live/" data-astro-cid-qrwn6rcr>Sane C++ Live</a><a href="/SaneCppLibraries/experimental/tls-network-framework/" data-astro-cid-qrwn6rcr>Network.framework TLS and HTTPS validation</a><a href="/SaneCppLibraries/experimental/wire/" data-astro-cid-qrwn6rcr>Sane Wire</a> </nav> </details> <details data-default-open="false" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Deprecated</span><span class="count" data-astro-cid-qrwn6rcr>3</span></summary> <nav aria-label="Deprecated" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#deprecated" data-astro-cid-qrwn6rcr>Deprecated library index</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/FoundationExtra.md" data-astro-cid-qrwn6rcr>Foundation Extra ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/ReflectionAuto.md" data-astro-cid-qrwn6rcr>Reflection Auto ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/SerializationBinaryTypeErased.md" data-astro-cid-qrwn6rcr>Serialization Binary Type Erased ↗</a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Guides</span> <span class="count" data-astro-cid-qrwn6rcr>14</span> </summary> <nav aria-label="Guides" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/guides/" data-astro-cid-qrwn6rcr>Guide index</a> <a href="/SaneCppLibraries/guides/building-user/" data-astro-cid-qrwn6rcr> Building (User) </a><a href="/SaneCppLibraries/guides/examples/" data-astro-cid-qrwn6rcr> Examples </a><a href="/SaneCppLibraries/guides/build/" data-astro-cid-qrwn6rcr> SC::Build </a><a href="/SaneCppLibraries/guides/build-external/" data-astro-cid-qrwn6rcr> SC::Build (External use) </a><a class="active" href="/SaneCppLibraries/guides/package/" aria-current="page" data-astro-cid-qrwn6rcr> SC::Package </a><a href="/SaneCppLibraries/guides/format/" data-astro-cid-qrwn6rcr> SC::Format </a><a href="/SaneCppLibraries/guides/tools/" data-astro-cid-qrwn6rcr> Tools </a><a href="/SaneCppLibraries/guides/platforms/" data-astro-cid-qrwn6rcr> Platforms </a><a href="/SaneCppLibraries/guides/tests/" data-astro-cid-qrwn6rcr> Tests </a><a href="/SaneCppLibraries/guides/faq/" data-astro-cid-qrwn6rcr> FAQ </a><a href="/SaneCppLibraries/guides/principles/" data-astro-cid-qrwn6rcr> Principles </a><a href="/SaneCppLibraries/guides/building-contributor/" data-astro-cid-qrwn6rcr> Building (Contributor) </a><a href="/SaneCppLibraries/guides/coding-style/" data-astro-cid-qrwn6rcr> Coding Style </a><a href="/SaneCppLibraries/guides/tls-https-draft-policy/" data-astro-cid-qrwn6rcr> TLS And HTTPS Support Policy </a> </nav> </details> </aside> <script type="module">const t=window.matchMedia("(max-width: 1100px)"),s=document.querySelectorAll(".docs-sidebar details"),a=()=>{s.forEach(e=>{e.open=t.matches?!1:e.dataset.defaultOpen==="true"})};a();t.addEventListener("change",a);</script>  <div class="site-content" data-astro-cid-37fxchfa>  <section class="shell page-hero" data-astro-cid-lpdweqsn> <div class="section-heading" data-astro-cid-lpdweqsn> <div class="eyebrow" data-astro-cid-lpdweqsn>Guide</div> <h1 data-astro-cid-lpdweqsn>SC::Package</h1> <p data-astro-cid-lpdweqsn>Install and inspect pinned development tools, cross toolchains, sysroots, and runners with SC::Package.</p> </div> </section> <section class="shell page-grid" data-astro-cid-lpdweqsn> <div class="guide-primary" data-astro-cid-lpdweqsn>  <section class="guide-flow panel" aria-labelledby="package-flow-title" data-astro-cid-lattg6ya> <header data-astro-cid-lattg6ya> <span class="eyebrow" data-astro-cid-lattg6ya>Package lifecycle</span> <h2 id="package-flow-title" data-astro-cid-lattg6ya>From recipe to build capability</h2> </header> <div class="flow-track" data-astro-cid-lattg6ya> <div class="flow-step" data-astro-cid-lattg6ya> <span class="step-number" aria-hidden="true" data-astro-cid-lattg6ya>1</span> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-lattg6ya>menu_book</span> <strong data-astro-cid-lattg6ya>Recipe</strong> <small data-astro-cid-lattg6ya>Describe acquisition and validation</small> </div><div class="flow-step" data-astro-cid-lattg6ya> <span class="step-number" aria-hidden="true" data-astro-cid-lattg6ya>2</span> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-lattg6ya>download</span> <strong data-astro-cid-lattg6ya>Install or import</strong> <small data-astro-cid-lattg6ya>Acquire the development tool</small> </div><div class="flow-step" data-astro-cid-lattg6ya> <span class="step-number" aria-hidden="true" data-astro-cid-lattg6ya>3</span> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-lattg6ya>verified</span> <strong data-astro-cid-lattg6ya>Validate</strong> <small data-astro-cid-lattg6ya>Check the expected layout</small> </div><div class="flow-step" data-astro-cid-lattg6ya> <span class="step-number" aria-hidden="true" data-astro-cid-lattg6ya>4</span> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-lattg6ya>inventory</span> <strong data-astro-cid-lattg6ya>Receipt and exports</strong> <small data-astro-cid-lattg6ya>Expose named tools and sysroots</small> </div>  </div> </section>  <article class="panel prose article" data-astro-cid-lpdweqsn><p><code>SC::Package</code> acquires development tools, compilers, sysroots, and runners used by repository workflows. It is not an
+application dependency manager: packages live under <code>_Build</code> and support building, formatting, documentation, and
+cross-target validation.</p>
+<h2 id="think-in-recipes-receipts-and-exports">Think in recipes, receipts, and exports</h2>
+<p>Every package has three useful layers:</p>
+<ol>
+<li>A recipe describes how the package is downloaded, imported, prepared, and validated.</li>
+<li>A receipt records what was installed and which recipe version produced it.</li>
+<li>Exports name the tools, sysroots, runners, include directories, or libraries that another tool may consume.</li>
+</ol>
+<p>After installation or import, validation produces a receipt and a set of named exports. This allows <code>SC::Build</code> to ask
+for a capability such as an LLVM compiler or QEMU runner without reconstructing an installation path from directory
+naming conventions.</p>
+<h2 id="inspect-before-changing-package-state">Inspect before changing package state</h2>
+<p>Start with read-only actions:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> list</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> info</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> llvm</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> status</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> llvm</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> exports</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> llvm</span></span></code></pre><p><code>status</code> reports whether a receipt is present and structurally valid without failing merely because a package is
+missing. <code>verify</code> performs the stricter validation used when a workflow depends on that package:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> verify</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> llvm</span></span></code></pre><p>When validation fails, <code>doctor</code> explains the observed state and suggests a next action:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> doctor</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> llvm</span></span></code></pre><h2 id="install-import-or-repair">Install, import, or repair</h2>
+<p>Install a package managed by the built-in catalog:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> install</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> llvm</span></span></code></pre><p>On NetBSD and FreeBSD, archive downloads can fall back to the base system&#39;s <code>ftp</code> or <code>fetch</code> when
+<code>curl</code> and <code>wget</code> are unavailable. Git-backed packages require Git. Built-in installers for pinned
+Doxygen and LLVM binaries, QEMU, Wine, MSVC, LLVM MinGW, Fil-C, and Linux sysroots report unsupported
+hosts on NetBSD, FreeBSD, and OpenBSD. Use the native compiler for BSD builds.</p>
+<p>Some large or host-specific tools can be registered from an existing directory instead of downloaded:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> install</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> qemu</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --import-directory</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> /opt/qemu-user</span></span></code></pre><p>The default rootless Fil-C 0.687 is available on native Linux Intel64 (<code>x86_64</code>) and ARM64 (<code>aarch64</code>) hosts. <code>package install filc</code>
+selects the host-matching archive; an imported compiler must report the matching Linux target triple. The resulting
+toolchain capability is <code>toolchain.filc.x86_64</code> or <code>toolchain.filc.aarch64</code>, respectively.</p>
+<p>Install native <code>patchelf</code> first (for example, <code>sudo apt-get install patchelf</code> on Ubuntu). The rootless
+release setup uses it to configure its bundled runtime. Download the host-matching release with:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> install</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> filc</span></span></code></pre><p>To register an existing ARM64 installation, use:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> install</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> filc</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --import-directory</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> /home/user/filc-0.687-linux-aarch64</span></span></code></pre><p>For an Intel64 host, use the corresponding <code>filc-0.687-linux-x86_64</code> import directory.</p>
+<p>The separate experimental glibc CI profile remains pinned to 0.686. It requires the host-matching upstream <code>/opt/fil</code> distribution to be
+installed beforehand. SC-Build does not perform privileged installation or replace system libraries:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> compile</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Debug</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> native</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --toolchain</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> filc-glibc</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> run</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Debug</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> native</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --toolchain</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> filc-glibc</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --test</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> AsyncFibersTest</span></span></code></pre><p>This profile uses separate <code>filc-glibc</code> output/intermediate directories, <code>/opt/fil/lib</code> for runtime dependencies,
+and the bundled libc++abi for TLS destructor registration. The compiler-selected Fil-C loader already searches
+<code>/opt/fil/lib</code>; the runner does not inject that path into <code>LD_LIBRARY_PATH</code>, so native subprocesses retain their
+normal library lookup. User-provided loader environment variables are still inherited. It never prepares or loads
+the rootless package-local dependencies. Fiber contexts require explicit runtime-owned stacks and a thread-pinned
+scheduler opt-in;
+caller-stack/guard-page modes and multi-threaded fiber scheduling remain unsupported. Always-on CI continues
+to use the rootless profile. The separate <code>Fil-C Fibers</code> workflow validates the glibc profile in Release on
+native ARM Linux weekly, on manual dispatch, and on relevant pushes to the experimental <code>filc</code> branch,
+without duplicating the always-on matrix. It caches a
+checksum-pinned upstream archive and installs only its <code>/opt/fil</code> payload on disposable hosted runners.
+For a preinstalled local distribution, run <code>./Support/Scripts/RunFilCFiberTests.sh Debug</code> (or <code>Release</code>).
+This runner requires actual runtime-owned stack support; unsupported-path test results cannot pass it.</p>
+<p>Fil-C also supports the separate experimental C++20 Await target, without linking the C++ standard-library
+runtime. Build before running it:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> compile</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCAwaitTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Release</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> native</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --toolchain</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> filc-glibc</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> build</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> run</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> SCAwaitTest</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> Release</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> native</span><span style="color:#005CC5;--shiki-dark:#A6E3A1"> --toolchain</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> filc-glibc</span></span></code></pre><p>Use <code>--toolchain filc</code> for the rootless profile. The glibc workflow checks full Await in Release; always-on
+rootless CI checks the small no-standard-header coroutine shim to avoid duplicating a full library build.
+Upstream describes coroutine support as initial and notes possible additional stack-overflow panics; see the
+<a href="https://github.com/pizlonator/fil-c/releases/tag/v0.686">0.686 release notes</a>. This does not change the fiber
+stack-ownership or migration restrictions above.</p>
+<p>Rootless <code>--toolchain filc</code> runs also prepare package-local <code>zlib-filc</code>, <code>openssl-filc</code>, <code>nghttp2-filc</code> and <code>curl-filc</code> libraries and prepend their library directories to
+<code>LD_LIBRARY_PATH</code>. Host libraries are not ABI-compatible with Fil-C. No system library is replaced.</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> install</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> curl-filc</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> verify</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> curl-filc</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> install</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> openssl-filc</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> verify</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> openssl-filc</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> install</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> nghttp2-filc</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> verify</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> nghttp2-filc</span></span></code></pre><p><code>curl-filc</code> builds pinned curl 8.22.0 sources with the native Fil-C compiler using upstream configure and make.
+The profile supports HTTP/HTTPS, HTTP/2, proxies and threaded DNS. It builds compatible OpenSSL 3.6.5 and nghttp2
+1.70.0 dependencies; WebSockets and automatic content decoding remain disabled. HttpClient reports actual loaded-library
+features. OpenSSL also supplies Cryptography&#39;s optional runtime backend, without a link dependency in consumer libraries.
+Building these packages requires host <code>make</code>, <code>patch</code>, Perl and the usual configure prerequisites. OpenSSL uses the
+project-maintained <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/filc/Tools/Support/FilCOpenSSLPort.md">Fil-C port rebase</a>, retaining its assembly bridge.
+curl defaults to the Linux CA bundle <code>/etc/ssl/certs/ca-certificates.crt</code>; requests can supply a custom CA file.
+Cache identity includes source, compiler, port patch and relevant dependency identities. No system libraries are replaced.</p>
+<p>The experimental Fil-C CI builds SCTest in Release and runs it through <code>Support/Scripts/RunFilCTLSFixture.sh Release</code>
+on every push and pull request, manual dispatch, and weekly on the default branch. Both native x86_64 and ARM64
+are checked. Fil-C CI omits SaneHttpGet and single-file library compilation; those retain normal compiler coverage.
+Regular Linux CI uses Ubuntu 24.04 Debug and Ubuntu 26.04 Release; macOS retains both configurations.
+This native Linux fixture requires OpenSSL capabilities and exercises HttpClient&#39;s trusted custom CA, required HTTP/2
+response, wrong CA and hostname rejection. Ordinary runs without fixture variables report an explicit transfer-test
+skip. Its public test-only credentials must never be used for a real service or installed into a system trust store.
+Functional ABI and protocol checks do not replace upstream OpenSSL tests or establish side-channel resistance.</p>
+<p><code>repair</code> is for a recognized existing layout whose current receipt or launcher metadata can be reconstructed. It is not
+a generic substitute for a failed install:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> repair</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> llvm-mingw</span></span></code></pre><h2 id="record-the-resolved-environment">Record the resolved environment</h2>
+<p><code>lock</code> writes <code>_Build/SC-package.lock</code>, a local summary of installed receipts and exports:</p>
+<pre class="shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">./SC.sh</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> package</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> lock</span></span></code></pre><p>The lock file makes a development environment auditable. It does not turn imported packages into content-addressed
+artifacts and should not be mistaken for an application dependency lock.</p>
+<p>Use <code>./SC.sh package help</code> for the current package catalog and action syntax. The registry and recipe API live in
+<code>Tools/SC-package</code> when an external tool needs to compose its own package entries.</p>
+</article>   </div> <aside class="sidebar" data-astro-cid-lpdweqsn> <div class="card toc-card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>On this page</strong> <nav aria-label="Page sections" data-astro-cid-lpdweqsn> <a href="#think-in-recipes-receipts-and-exports" data-astro-cid-lpdweqsn>Think in recipes, receipts, and exports</a><a href="#inspect-before-changing-package-state" data-astro-cid-lpdweqsn>Inspect before changing package state</a><a href="#install-import-or-repair" data-astro-cid-lpdweqsn>Install, import, or repair</a><a href="#record-the-resolved-environment" data-astro-cid-lpdweqsn>Record the resolved environment</a> </nav> </div> <div class="card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>Reference fallback</strong> <a href="/SaneCppLibraries/reference/doxygen/page_tools.html" data-astro-cid-lpdweqsn>Open legacy generated page</a> </div> <div class="card" data-astro-cid-lpdweqsn> <strong data-astro-cid-lpdweqsn>Next places to look</strong> <a href="/SaneCppLibraries/libraries/" data-astro-cid-lpdweqsn>Library catalog</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-lpdweqsn>Generated reference</a> <a href="/SaneCppLibraries/community/" data-astro-cid-lpdweqsn>Contributing and community</a> </div> </aside> </section>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
+A compact set of independent libraries for building efficient programs with coding agents.
+</p> </div> <div class="footer-links" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a> <a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a> <a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/discussions" data-astro-cid-37fxchfa>Discussions</a> <a href="https://discord.gg/tyBfFp33Z6" data-astro-cid-37fxchfa>Discord</a> </div> </div> </footer> <script>
+  const siteHeader = document.querySelector("[data-site-header]");
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuIcon = menuToggle?.querySelector(".material-symbols-outlined");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = siteHeader?.classList.toggle("menu-open") ?? false;
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    if (menuIcon) menuIcon.textContent = isOpen ? "close" : "menu";
+  });
+</script> </body></html> 

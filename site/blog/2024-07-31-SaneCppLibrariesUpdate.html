@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-4dqtj3le> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>🏖️ Sane C++ July 24</title><meta name="description" content="Welcome to the update post for July 2024! The focus of the month has been building a nicer showcase for <code>SC::Plugin</code> and <code>SC::Serialization</code> libraries."><meta property="og:title" content="🏖️ Sane C++ July 24"><meta property="og:description" content="Welcome to the update post for July 2024! The focus of the month has been building a nicer showcase for <code>SC::Plugin</code> and <code>SC::Serialization</code> libraries."><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/site/blog/2024-07-31-SaneCppLibrariesUpdate.html/"><link rel="canonical" href="https://pagghiu.github.io/site/blog/2024-07-31-SaneCppLibrariesUpdate.html/"><link rel="alternate" type="application/atom+xml" title="Sane Coding Blog" href="/feeds/all.atom.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><script type="module">(()=>{const e=localStorage.getItem("sc-theme"),t=e==="light"||e==="dark"?e:"dark";document.documentElement.dataset.theme=t})();</script><link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<style>.blog-post[data-astro-cid-r6jj2a6h]{min-width:0}.blog-post[data-astro-cid-r6jj2a6h] header[data-astro-cid-r6jj2a6h]{margin-bottom:2rem}time[data-astro-cid-r6jj2a6h]{display:block;margin-bottom:.65rem;color:color-mix(in srgb,var(--accent-cool) 70%,var(--muted));font-size:.82rem;font-weight:850;text-transform:uppercase}h1[data-astro-cid-r6jj2a6h]{margin:0 0 1.2rem;color:var(--text);font-size:clamp(2.7rem,7vw,4.6rem);line-height:1}header[data-astro-cid-r6jj2a6h] p[data-astro-cid-r6jj2a6h]{margin:1.4rem 0 0;color:var(--muted-strong);font-size:1.16rem;line-height:1.75}.post-hero-image[data-astro-cid-r6jj2a6h]{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2.45 / 1;margin:0;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-strong)}.post-hero-image[data-astro-cid-r6jj2a6h] img[data-astro-cid-r6jj2a6h]{width:100%;height:100%;object-fit:contain}.blog-prose[data-astro-cid-r6jj2a6h]{color:var(--muted-strong)}.blog-prose[data-astro-cid-r6jj2a6h] img{max-height:72vh;object-fit:contain;border-radius:8px;margin:1.5rem auto}.blog-prose[data-astro-cid-r6jj2a6h] a{color:var(--link)}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo{margin:1.4rem 0;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-strong);overflow:hidden}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.8rem 1rem;color:var(--accent-cool);font:700 1rem/1.5 JetBrains Mono,monospace}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption span{color:var(--text);font:600 1rem/1.5 system-ui,sans-serif}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre{margin:0;padding:1rem;border:0;border-block:1px solid var(--border);border-radius:0;font-size:clamp(.82rem,1.4vw,1rem);white-space:pre-wrap;overflow-wrap:anywhere}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre code{display:block;min-width:0;font-size:inherit;overflow-wrap:anywhere;line-height:1.6}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer{padding:.8rem 1rem;font-size:.98rem;line-height:1.5}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer code{color:var(--accent-cool)}.blog-prose[data-astro-cid-r6jj2a6h] h1[id],.blog-prose[data-astro-cid-r6jj2a6h] h2[id],.blog-prose[data-astro-cid-r6jj2a6h] h3[id]{scroll-margin-top:6rem}@media(max-width:720px){h1[data-astro-cid-r6jj2a6h]{font-size:clamp(2.2rem,12vw,3.1rem)}.post-hero-image[data-astro-cid-r6jj2a6h]{aspect-ratio:2.45 / 1}}
+</style>
+<link rel="stylesheet" href="/_astro/index.JvRTTUI7.css"></head> <body class="blog-body" data-astro-cid-4dqtj3le> <header class="blog-header" data-astro-cid-4dqtj3le> <div class="shell blog-nav" data-astro-cid-4dqtj3le> <a class="blog-brand" href="/" data-astro-cid-4dqtj3le> <img src="/images/favicon.png" alt="" width="46" height="46" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Sane Coding Blog</strong> <span data-astro-cid-4dqtj3le>Notes on Sane C++ Libraries and practical systems work.</span> </a> <div class="blog-actions" data-astro-cid-4dqtj3le> <nav aria-label="Primary" data-astro-cid-4dqtj3le> <a href="/" data-astro-cid-4dqtj3le>Blog</a> <a href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <a href="https://github.com/Pagghiu" data-astro-cid-4dqtj3le>GitHub</a> </nav> <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  </div> </div> </header> <main class="blog-main has-blog-sidebar" data-astro-cid-4dqtj3le> <div class="blog-frame" data-astro-cid-4dqtj3le> <aside class="blog-sidebar" aria-label="Blog navigation" data-astro-cid-4dqtj3le> <nav data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Projects</strong> <a class="sidebar-link project-link" href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <strong data-astro-cid-4dqtj3le>Blog</strong> <a class="sidebar-link" href="/site/blog/2026-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ December 26 </a><a class="sidebar-link" href="/site/blog/2026-12-23-SaneCpp3Year.html" data-astro-cid-4dqtj3le> 3️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2026-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 26 </a><a class="sidebar-link" href="/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍁 Sane C++ October 26 </a><a class="sidebar-link" href="/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 26 </a><a class="sidebar-link" href="/site/blog/2026-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 26 </a><a class="sidebar-link" href="/site/blog/2026-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ July 26 </a><a class="sidebar-link" href="/site/blog/2026-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 26 </a><a class="sidebar-link" href="/site/blog/2026-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 26 </a><a class="sidebar-link" href="/site/blog/2026-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌷 Sane C++ April 26 </a><a class="sidebar-link" href="/site/blog/2026-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 26 </a><a class="sidebar-link" href="/site/blog/2026-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🔌 Sane C++ February 26 </a><a class="sidebar-link" href="/site/blog/2026-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 26 </a><a class="sidebar-link" href="/site/blog/2025-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ December 25 </a><a class="sidebar-link" href="/site/blog/2025-12-23-SaneCpp2Year.html" data-astro-cid-4dqtj3le> 2️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2025-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 25 </a><a class="sidebar-link" href="/site/blog/2025-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌧️ Sane C++ October 25 </a><a class="sidebar-link" href="/site/blog/2025-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 25 </a><a class="sidebar-link" href="/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 25 </a><a class="sidebar-link" href="/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 25 </a><a class="sidebar-link" href="/site/blog/2025-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 25 </a><a class="sidebar-link" href="/site/blog/2025-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 25 </a><a class="sidebar-link" href="/site/blog/2025-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 25 </a><a class="sidebar-link" href="/site/blog/2025-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 25 </a><a class="sidebar-link" href="/site/blog/2025-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 25 </a><a class="sidebar-link" href="/site/blog/2025-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 25 </a><a class="sidebar-link" href="/site/blog/2024-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☃️ Sane C++ December 24 </a><a class="sidebar-link" href="/site/blog/2024-12-23-SaneCpp1Year.html" data-astro-cid-4dqtj3le> 1️⃣ Year of Sane C++ </a><a class="sidebar-link" href="/site/blog/2024-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 24 </a><a class="sidebar-link" href="/site/blog/2024-08-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 24 </a><a class="sidebar-link active" href="/site/blog/2024-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 24 </a><a class="sidebar-link" href="/site/blog/2024-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 24 </a><a class="sidebar-link" href="/site/blog/2024-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 24 </a><a class="sidebar-link" href="/site/blog/2024-04-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 24 </a><a class="sidebar-link" href="/site/blog/2024-03-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 24 </a><a class="sidebar-link" href="/site/blog/2024-02-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 24 </a><a class="sidebar-link" href="/site/blog/2024-01-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 24 </a><a class="sidebar-link" href="/site/blog/2023-12-23-SaneCppLibrariesRelease.html" data-astro-cid-4dqtj3le> 🎉 Sane C++ Libraries </a> </nav> </aside> <div class="blog-content" data-astro-cid-4dqtj3le>  <article class="blog-post" data-astro-cid-r6jj2a6h> <header id="section-0" data-astro-cid-r6jj2a6h> <time datetime="2024-07-31" data-astro-cid-r6jj2a6h>2024-07-31</time> <h1 data-astro-cid-r6jj2a6h>🏖️ Sane C++ July 24</h1> <figure class="post-hero-image" data-astro-cid-r6jj2a6h> <img src="/images/2024-07-31-SaneCppLibrariesUpdate/article.png" alt="" loading="eager" data-astro-cid-r6jj2a6h> </figure> <p data-astro-cid-r6jj2a6h>Welcome to the update post for July 2024! The focus of the month has been building a nicer showcase for &lt;code&gt;SC::Plugin&lt;/code&gt; and &lt;code&gt;SC::Serialization&lt;/code&gt; libraries.</p> </header> <div class="prose blog-prose" data-astro-cid-r6jj2a6h><aside id="table-of-contents">
+  <nav class="is-sticky-above-lg ">
+    <details open="">
+      <summary>Content</summary>
+      <ul>
+        <li><a class="secondary" href="#section-0">Sane C++ June 2024</a></li>
+        <li><a class="secondary" href="#section-1">SCExample</a></li>
+        <li><a class="secondary" href="#section-2">SC::Serialization</a></li>
+        <li><a class="secondary" href="#section-3">SC::Plugin</a></li>
+        <li><a class="secondary" href="#section-4">SC::Build</a></li>
+        <li><a class="secondary" href="#section-5">Contributions</a></li>
+        <li><a class="secondary" href="#section-6">Additional fixes</a></li>
+      </ul>
+    </details>
+  </nav>
+</aside>
+<div id="content" role="document">
+
+<section>
+<h2 id="scexample">SCExample<a href="#section-1" id="section-1" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Serializer example</p>
+<p>
+The hot-reload system of SCExample has been tuned so that each internal example is just an hot-reloaded Plugin.
+It's now very convenient to iteratively build them and experiment!
+A nice serialization example has been added to SCExample,  based on a very well known piece of code from the official imgui demo.
+State of the canvas control is saved to binary and json using the automatic serialization provided by the reflection system.
+It's also showing a somewhat advanced usage of the Reflection system, that is how to wrap a "custom" vector implementation (ImVector<T>)
+
+
+<iframe width="700" height="400" src="https://github.com/user-attachments/assets/2a38310c-6a28-4f86-a0f3-665dc15b126d" frameborder="0" allowfullscreen>
+</iframe>
+
+<p>There is a video where I&#39;ve been recording the most important bits of this development:                    </p>
+<p>
+  <iframe width="560" height="314" src="https://www.youtube-nocookie.com/embed/d7DXxC6xG_A?si=vyQhUZ_vU5Rtn0pi"
+  title="YouTube video player" frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen></iframe>  
+</p>
+
+<p>And as a last nicety, SCExample has been fully ported to iOS!
+Hot-reload obviously requires root access to install clang compiler and a sysroot on iOS, so it will work only if you have an active jailbreak.</p>
+<p>Also here I&#39;ve been recording a video on finalizing porting SCExample to iOS.</p>
+<p>
+  <iframe width="560" height="314" src="https://www.youtube-nocookie.com/embed/6DfykfYCQdY?si=vyQhUZ_vU5Rtn0pi"
+  title="YouTube video player" frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen></iframe>  
+</p>
+
+
+<p>This is the list of SCExample related commits:</p>
+<ul>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/85e6352b" target="_new">SCExample: Port to iOS</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c839d17f" target="_new">SCExample: Show compile errors when hovering examples</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/641c9276" target="_new">SCExample: Refactoring hot-reload plugins as examples</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/b14ef5ed" target="_new">SCExample: Add Serialization example</a></li>
+</ul>
+</p>
+</section>
+
+
+<section>
+<h2 id="sc-serialization">SC::Serialization<a href="#section-2" id="section-2" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Serialize all the things</p>
+<p>
+
+<p>While building the Serialization example, a few fixes have been made necessary to 
+<code><a href="https://pagghiu.github.io/SaneCppLibraries/library_serialization_binary.html" target="_blank">SC::SerializationBinary</a></code>.
+The first has been supporting the bool data type that for some obscure reason was missing from the primitive types.
+Some helpers to read and write the schema together with serialized data have been added to make it easy supporting versioned binary serialization.
+Fields can be added or removed, and the serializer will still try to load data that can be converted assuming a matching order.
+There is also some support for changing field types. For example a float field that is converted to int (or vice-versa) will receive a truncated value on deserialization.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/fe203bb1" target="_new">Reflection: Add vector manipulation methods to ExtendedTypeInfo</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/0419d749" target="_new">Reflection: Support bool primitive type</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/f83bb784" target="_new">SerializationBinary: Add writeWithSchema and loadVersionedWithSchema</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/03ef3a13" target="_new">SerializationBinary: Reduce boilerplate needed to wrap a custom vector container</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/18d871c2" target="_new">SerializationBinary: Support bool primitive type</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/89814957" target="_new">SerializationText: Reduce boilerplate needed to wrap a custom vector container</a></li>
+</ul>
+
+
+</p>
+</section>
+
+
+<section>
+<h2 id="sc-plugin">SC::Plugin<a href="#section-3" id="section-3" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Hot-Reload like there is no tomorrow</p>
+<p>
+
+<p><code><a href="https://pagghiu.github.io/SaneCppLibraries/library_plugin.html" target="_blank">SC::Plugin</a></code>  library has received a few improvements, 
+like the ability to specify a path for the sysroot under clang (needed on iOS), and it&#39;s capturing compiler and linker outputs.
+This last one allows showing compile errors in the plugin host app, that is a nice addition to SCExample.
+Finally some dynamic export clauses have been added to many libraries in order for Plugins to find symbols in the host application that is loading them.
+This will for sure increase the executable size as the linker will not be able to trim such classes as &quot;unused&quot; code, even if they&#39;re not referenced by any Plugin.
+Probably some macro to disable this &quot;export by default&quot; behavior will be added for anyone that wants to use Sane C++ Libraries without the Plugin Library or without 
+needing to use Sane C++ Libraries type across dynamic library boundaries.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e6d21a84" target="_new">Plugin: Allow overriding isysroot path</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/61b89284" target="_new">Plugin: Capture compiler and linker output</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1ffb8749" target="_new">Everywhere: Add export clause for use across Plugin boundaries</a></li>
+</ul>
+
+
+</p>
+</section>
+
+
+
+<section>
+<h2 id="sc-build">SC::Build<a href="#section-4" id="section-4" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Actually got a promotion!</p>
+<p>
+<code><a href="https://pagghiu.github.io/SaneCppLibraries/library_build.html" target="_blank">SC::Build</a></code> library has 
+received some improvements too, supporting generation of iOS project and application icon for Xcode app bundle.
+There are still many missing features and too many hardcoded defaults but I feel that the library deserves more than a Draft status.
+For this reason I've been promoting it to MVP status: maybe this will become an incentive to add more features to make it usable!
+
+<ul>
+
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/d865cc41" target="_new"> Build: Add iOS storyboard generation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/ca0fb7b6" target="_new"> Build: Elevate to MVP status</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/6551c1e3" target="_new"> Build: Support application icon in Xcode app bundles</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/70d32b7d" target="_new"> Build: Support iOS</a></li>
+</ul>
+
+</p>
+</section>
+
+
+<section>
+<h2 id="contributions">Contributions<a href="#section-5" id="section-5" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Together we can build more!</p>
+<p>          
+This month <a href="https://x.com/_plop_" target="_new">Jeremy Laumon</a> has been adding <code>.natvis</code> support for Arrays!
+
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/415dc323" target="_new">DebugVisualizers: Add natvis for SegmentedItems and Array</a></li>
+</ul>          
+</p>
+</section>
+
+
+
+<section>
+<h2 id="additional-fixes">Additional fixes<a href="#section-6" id="section-6" class="secondary" tabindex="-1">#</a></h2>
+<p class="chapter">Fix fix fix</p>
+<p>
+
+<p>And then the usual amount of monthly fixes!
+I can never stress how important is to use the libraries in a real project or even just in an example app to trigger issues and identify missing bits!</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/050bad6a" target="_new">Strings: Export String and some SmallString<N> for use across Plugin boundaries</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1d485307" target="_new">Containers: Fix some incorrect Array member functions</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/20f2dd9b" target="_new">FileSystemWatcher: Add internal header with FSEvents declarations for iOS</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/54fb28bc" target="_new">Documentation: Improve README and fix descriptions of some libraries</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/5a72dcf1" target="_new">FileSystem: Add read and write overloads for uint8_t</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/915367a5" target="_new">Strings: Fix doubles parsing</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/a176a3e7" target="_new">Everywhere: Add lifetime bound attribute for StringViews and Spans</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e3121af6" target="_new">Foundation: Add Span::reinterpret_as_array_of<T>()</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/e5475aff" target="_new">Tools: Use Github to download doxygen releases</a></li>
+
+</ul>
+
+
+</p>
+</section>
+
+</div></div> </article>  </div>  </div> </main> <footer class="blog-footer" data-astro-cid-4dqtj3le> <div class="shell" data-astro-cid-4dqtj3le> <span data-astro-cid-4dqtj3le>© Stefano Cristiano</span> <a href="/feeds/all.atom.xml" data-astro-cid-4dqtj3le>Atom feed</a> </div> </footer> </body></html> 

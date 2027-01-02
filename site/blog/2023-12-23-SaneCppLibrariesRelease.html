@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-4dqtj3le> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>🎉 Sane C++ Libraries</title><meta name="description" content="Let's go!"><meta property="og:title" content="🎉 Sane C++ Libraries"><meta property="og:description" content="Let's go!"><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/site/blog/2023-12-23-SaneCppLibrariesRelease.html/"><link rel="canonical" href="https://pagghiu.github.io/site/blog/2023-12-23-SaneCppLibrariesRelease.html/"><link rel="alternate" type="application/atom+xml" title="Sane Coding Blog" href="/feeds/all.atom.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><script type="module">(()=>{const e=localStorage.getItem("sc-theme"),t=e==="light"||e==="dark"?e:"dark";document.documentElement.dataset.theme=t})();</script><link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<style>.blog-post[data-astro-cid-r6jj2a6h]{min-width:0}.blog-post[data-astro-cid-r6jj2a6h] header[data-astro-cid-r6jj2a6h]{margin-bottom:2rem}time[data-astro-cid-r6jj2a6h]{display:block;margin-bottom:.65rem;color:color-mix(in srgb,var(--accent-cool) 70%,var(--muted));font-size:.82rem;font-weight:850;text-transform:uppercase}h1[data-astro-cid-r6jj2a6h]{margin:0 0 1.2rem;color:var(--text);font-size:clamp(2.7rem,7vw,4.6rem);line-height:1}header[data-astro-cid-r6jj2a6h] p[data-astro-cid-r6jj2a6h]{margin:1.4rem 0 0;color:var(--muted-strong);font-size:1.16rem;line-height:1.75}.post-hero-image[data-astro-cid-r6jj2a6h]{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2.45 / 1;margin:0;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-strong)}.post-hero-image[data-astro-cid-r6jj2a6h] img[data-astro-cid-r6jj2a6h]{width:100%;height:100%;object-fit:contain}.blog-prose[data-astro-cid-r6jj2a6h]{color:var(--muted-strong)}.blog-prose[data-astro-cid-r6jj2a6h] img{max-height:72vh;object-fit:contain;border-radius:8px;margin:1.5rem auto}.blog-prose[data-astro-cid-r6jj2a6h] a{color:var(--link)}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo{margin:1.4rem 0;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-strong);overflow:hidden}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.8rem 1rem;color:var(--accent-cool);font:700 1rem/1.5 JetBrains Mono,monospace}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption span{color:var(--text);font:600 1rem/1.5 system-ui,sans-serif}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre{margin:0;padding:1rem;border:0;border-block:1px solid var(--border);border-radius:0;font-size:clamp(.82rem,1.4vw,1rem);white-space:pre-wrap;overflow-wrap:anywhere}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre code{display:block;min-width:0;font-size:inherit;overflow-wrap:anywhere;line-height:1.6}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer{padding:.8rem 1rem;font-size:.98rem;line-height:1.5}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer code{color:var(--accent-cool)}.blog-prose[data-astro-cid-r6jj2a6h] h1[id],.blog-prose[data-astro-cid-r6jj2a6h] h2[id],.blog-prose[data-astro-cid-r6jj2a6h] h3[id]{scroll-margin-top:6rem}@media(max-width:720px){h1[data-astro-cid-r6jj2a6h]{font-size:clamp(2.2rem,12vw,3.1rem)}.post-hero-image[data-astro-cid-r6jj2a6h]{aspect-ratio:2.45 / 1}}
+</style>
+<link rel="stylesheet" href="/_astro/index.JvRTTUI7.css"></head> <body class="blog-body" data-astro-cid-4dqtj3le> <header class="blog-header" data-astro-cid-4dqtj3le> <div class="shell blog-nav" data-astro-cid-4dqtj3le> <a class="blog-brand" href="/" data-astro-cid-4dqtj3le> <img src="/images/favicon.png" alt="" width="46" height="46" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Sane Coding Blog</strong> <span data-astro-cid-4dqtj3le>Notes on Sane C++ Libraries and practical systems work.</span> </a> <div class="blog-actions" data-astro-cid-4dqtj3le> <nav aria-label="Primary" data-astro-cid-4dqtj3le> <a href="/" data-astro-cid-4dqtj3le>Blog</a> <a href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <a href="https://github.com/Pagghiu" data-astro-cid-4dqtj3le>GitHub</a> </nav> <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  </div> </div> </header> <main class="blog-main has-blog-sidebar" data-astro-cid-4dqtj3le> <div class="blog-frame" data-astro-cid-4dqtj3le> <aside class="blog-sidebar" aria-label="Blog navigation" data-astro-cid-4dqtj3le> <nav data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Projects</strong> <a class="sidebar-link project-link" href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <strong data-astro-cid-4dqtj3le>Blog</strong> <a class="sidebar-link" href="/site/blog/2026-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ December 26 </a><a class="sidebar-link" href="/site/blog/2026-12-23-SaneCpp3Year.html" data-astro-cid-4dqtj3le> 3️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2026-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 26 </a><a class="sidebar-link" href="/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍁 Sane C++ October 26 </a><a class="sidebar-link" href="/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 26 </a><a class="sidebar-link" href="/site/blog/2026-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 26 </a><a class="sidebar-link" href="/site/blog/2026-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ July 26 </a><a class="sidebar-link" href="/site/blog/2026-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 26 </a><a class="sidebar-link" href="/site/blog/2026-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 26 </a><a class="sidebar-link" href="/site/blog/2026-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌷 Sane C++ April 26 </a><a class="sidebar-link" href="/site/blog/2026-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 26 </a><a class="sidebar-link" href="/site/blog/2026-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🔌 Sane C++ February 26 </a><a class="sidebar-link" href="/site/blog/2026-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 26 </a><a class="sidebar-link" href="/site/blog/2025-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ December 25 </a><a class="sidebar-link" href="/site/blog/2025-12-23-SaneCpp2Year.html" data-astro-cid-4dqtj3le> 2️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2025-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 25 </a><a class="sidebar-link" href="/site/blog/2025-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌧️ Sane C++ October 25 </a><a class="sidebar-link" href="/site/blog/2025-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 25 </a><a class="sidebar-link" href="/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 25 </a><a class="sidebar-link" href="/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 25 </a><a class="sidebar-link" href="/site/blog/2025-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 25 </a><a class="sidebar-link" href="/site/blog/2025-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 25 </a><a class="sidebar-link" href="/site/blog/2025-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 25 </a><a class="sidebar-link" href="/site/blog/2025-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 25 </a><a class="sidebar-link" href="/site/blog/2025-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 25 </a><a class="sidebar-link" href="/site/blog/2025-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 25 </a><a class="sidebar-link" href="/site/blog/2024-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☃️ Sane C++ December 24 </a><a class="sidebar-link" href="/site/blog/2024-12-23-SaneCpp1Year.html" data-astro-cid-4dqtj3le> 1️⃣ Year of Sane C++ </a><a class="sidebar-link" href="/site/blog/2024-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 24 </a><a class="sidebar-link" href="/site/blog/2024-08-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 24 </a><a class="sidebar-link" href="/site/blog/2024-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 24 </a><a class="sidebar-link" href="/site/blog/2024-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 24 </a><a class="sidebar-link" href="/site/blog/2024-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 24 </a><a class="sidebar-link" href="/site/blog/2024-04-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 24 </a><a class="sidebar-link" href="/site/blog/2024-03-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 24 </a><a class="sidebar-link" href="/site/blog/2024-02-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 24 </a><a class="sidebar-link" href="/site/blog/2024-01-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 24 </a><a class="sidebar-link active" href="/site/blog/2023-12-23-SaneCppLibrariesRelease.html" data-astro-cid-4dqtj3le> 🎉 Sane C++ Libraries </a> </nav> </aside> <div class="blog-content" data-astro-cid-4dqtj3le>  <article class="blog-post" data-astro-cid-r6jj2a6h> <header id="section-0" data-astro-cid-r6jj2a6h> <time datetime="2023-12-23" data-astro-cid-r6jj2a6h>2023-12-23</time> <h1 data-astro-cid-r6jj2a6h>🎉 Sane C++ Libraries</h1> <figure class="post-hero-image" data-astro-cid-r6jj2a6h> <img src="/images/2023-12-23-SaneCppLibrariesRelease/article.png" alt="" loading="eager" data-astro-cid-r6jj2a6h> </figure> <p data-astro-cid-r6jj2a6h>Let&#39;s go!</p> </header> <div class="prose blog-prose" data-astro-cid-r6jj2a6h><aside id="table-of-contents">
+<nav class="is-sticky-above-lg ">
+<details open="">
+<summary>Content</summary>
+<ul>
+<li><a class="secondary" href="#section-0">Sane C++ Release</a></li>
+<li><a class="secondary" href="#section-1">Where do we start from?</a></li>
+<li><a class="secondary" href="#section-2">Other languages and libraries</a></li>
+<li><a class="secondary" href="#section-3">The holy <i>hidden subset</i> of C++</a></li>
+<li><a class="secondary" href="#section-4">Defining the scope</a></li>
+<li><a class="secondary" href="#section-5">Some rules</a></li>
+<li><a class="secondary" href="#section-6">Dependencies</a></li>
+<li><a class="secondary" href="#section-7">Maturity</a></li>
+<li><a class="secondary" href="#section-8">Platforms</a></li>
+<li><a class="secondary" href="#section-9">Licensing</a></li>
+<li><a class="secondary" href="#section-10">Conclusions</a></li>
+</ul>
+</details>
+</nav>
+</aside>
+<div id="content" role="document">
+<section>
+<article>
+<h2 id="where-do-we-even-start">Where do we even start?<a href="#section-1" id="section-1" class="secondary" tabindex="-1">#</a></h2>
+<p>
+So...where do I even start? <br>
+This is probably just an articulation of my multi-decade old opinion on
+<code>How should C++ be written</code>&trade; that nobody has ever asked for 🤭.<br>
+<iframe width="560" height="315"
+src="https://www.youtube-nocookie.com/embed/5w1_rRXgyv0?si=vyQhUZ_vU5Rtn0pi" title="YouTube video player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+allowfullscreen></iframe>
+
+<h3 id="modern-c-and-standard-c-library">Modern C++ and Standard C++ Library</h3>
+I find Modern C++ style problematic 😩, causing large increases in compile time and binary
+size, frequent confusion caused to code completion engines, and micro-heap-allocations habits engraved in
+a mountain of hard-to-understand code.<br>
+Many of these (and other) problems are not easily avoidable when using the <i>Standard C++ Library</i>,
+making it too easy descending into an endless hole of growing complexity.<br>
+
+<h3 id="handmade-c">Handmade C</h3>
+On the other side of the spectrum I observe so many <i>proudly handmade</i> developers sticking to C or
+coming up with new languages sharing similar minimalistic spirit.<br>
+I'm definitively more spiritually affine to readable and well written C 🧘🏻‍♂️, rather than Modern C++.<br>
+I often feel however that such libraries are rare (<code>sqlite</code>, <code>sokol</code>,
+<code>stb</code>, <code>raylib</code> etc.) and it takes a lot of discipline and experience to stick
+successfully to such clean and coherent style.<br>
+</p>
+
+<h2 id="other-languages-and-libraries">Other languages and libraries<a href="#section-2" id="section-2" class="secondary" tabindex="-1">#</a></h2>
+<p>
+Many programming languages come with a standard library designed to solve common user needs.<br>
+That's not the case for C++ though, where any non trivial project will have to integrate
+<i>third party libraries</i> to do anything significant.<br>
+Integrating such libraries morphs C++ projects into a patchwork of incoherent programming styles,
+as direct derivation of the subset of language features chosen by the authors.<br>
+Sometimes these incoherences become actual bad practices producing hard to read and maintain code, bugs,
+instabilities, inefficiencies and security issues.<br>
+</p>
+
+<h2 id="the-holy-hidden-subset-of-c">The holy <i>hidden subset</i> of C++<a href="#section-3" id="section-3" class="secondary" tabindex="-1">#</a></h2>
+<p>
+This project is a journey of defining and discovering a C++ subset that makes writing code with it enjoyable
+😌.
+Libraries should be working harmonically with each other while still making it possible to use them in
+isolation or with minimum inter-dependencies.<br>
+This holy hidden C++ subset should encourage writing readable programs that are efficient and fast to
+compile while still being easy to develop / debug / deploy and reasonably safe on multiple platforms.<br>
+The edit / recompile cycle should ideally be closer to the ones of <i>highly productive</i> languages
+like Python and Javascript than the average C++ project / library.
+</p>
+
+<h2 id="defining-the-scope">Defining the scope<a href="#section-4" id="section-4" class="secondary" tabindex="-1">#</a></h2>
+<p>
+So what is the initial scope of the library?
+<h3 id="basic-building-blocks">Basic building blocks</h3>
+The very first basic building blocks are a good API for: async IO / networking, file system and process
+handling, serialization, text (with utf support), json and http.
+<h3 id="data-structures-and-algorithms">Data structures and algorithms</h3>
+Data structures and algorithms are for now secondary, but the library comes with a solid
+<code>Vector T</code> implementation with support for custom inline storage
+<code>SmallVector T, N</code>.
+Proper arena allocation / release strategies will be explored too.
+<h3 id="user-interfaces">User Interfaces</h3>
+User interfaces abstraction are excluded (for now).<br>
+Once most of the libraries will be in <i>MVP</i> or <i>Stable</i> the topic will be revisited.
+<h3 id="integrations">Integrations</h3>
+It's very important showing how to integrate libraries inside such system specific GUI libraries /
+toolkits.<br>
+For example it could be not obvious how to properly integrate the Async IO event loop inside a GUI event
+loop. Providing ready-made examples for such setups is going to be very useful to many users of the libraries.
+<h3 id="self-hosted-build-system">Self-hosted build system</h3>
+An optional to use build system, where build files are written in imperative C++ code (compiled on the fly) is
+being worked on. The build system links the rest of library compiled as a single unity build.
+</p>
+
+<h2 id="some-rules">Some rules<a href="#section-5" id="section-5" class="secondary" tabindex="-1">#</a></h2>
+<p>
+Some rules used in the project:
+<ul>
+<li>Libraries will not use C++ standard library at all.</li>
+<li>Libraries will not need a build system to be integrated in existing projects.</li>
+<li>Libraries will not increase build time when integrated into existing projects.</li>
+<li>Libraries will compile free of warnings on all major C++ compilers (Clang, GCC, MSVC).</li>
+<li>Libraries will try to avoid heap allocation and make efforts to let caller handle such memory.</li>
+<li>Libraries will have proper tests and documentation.</li>
+<li>Libraries will focus on common use cases rather than trying to cover every possible use case.</li>
+</ul>
+</p>
+
+<h2 id="dependencies">Dependencies<a href="#section-6" id="section-6" class="secondary" tabindex="-1">#</a></h2>
+<p>
+General advice is to avoid using 3rd party libraries as much as possible.<br>
+<br>
+There are some cases where it's simply unreasonable not using any third party library.<br>
+Windows and macOS native APIs are being leveraged to avoid needing libraries (a good example is the
+<code>Hashing</code> library).<br>
+On Linux however some of these API are not part of the kernel, are typically part of user-space
+libraries. Such libraries will need to be installed with <code>apt-get</code> or delivered by wrapping some
+3rd party dependency.<br><br>
+
+<p>In any case if 3rd party libraries will be used, they will be made optional and properly wrapped in
+a way that they will be an hidden implementation detail.<br>
+Building the library will still not require a build system and it will still be fast to compile.<br>
+No derogation will be made to these principles.</p>
+</p>
+
+<h2 id="maturity">Maturity<a href="#section-7" id="section-7" class="secondary" tabindex="-1">#</a></h2>
+<p>
+The project is being open-sourced in its very early stages.<br>
+Libraries have different level of maturity, stated in the documentations with a brief roadmap.<br>
+As of today, when this post is written, they're mostly in <i>Draft</i> or <i>MVP</i> state.<br>
+No guarantee is being done for API stability too for now.
+</p>
+
+<h2 id="platforms">Platforms<a href="#section-8" id="section-8" class="secondary" tabindex="-1">#</a></h2>
+<p>
+Initially, the only supported platforms are macOS and Windows.<br>
+A partial port to Emscripten / WebAssembly is also being worked on.<br>
+Linux support is one explicit bullet point in the roadmap of all libraries that use OS specific API.<br>
+Compatibility on iOS will be explored too.<br>
+</p>
+
+<h2 id="licensing">Licensing<a href="#section-9" id="section-9" class="secondary" tabindex="-1">#</a></h2>
+<p>
+The project is MIT licensed, so it should make things easy for any potential adopter.
+</p>
+
+<h2 id="conclusions">Conclusions<a href="#section-10" id="section-10" class="secondary" tabindex="-1">#</a></h2>
+<p>
+It'll be fun! 😎
+</p>
+</article>
+
+</section>
+</div></div> </article>  </div>  </div> </main> <footer class="blog-footer" data-astro-cid-4dqtj3le> <div class="shell" data-astro-cid-4dqtj3le> <span data-astro-cid-4dqtj3le>© Stefano Cristiano</span> <a href="/feeds/all.atom.xml" data-astro-cid-4dqtj3le>Atom feed</a> </div> </footer> </body></html> 

@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-37fxchfa> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Threading | Sane C++ Libraries</title><meta name="description" content="Native threads, synchronization primitives, and a caller-owned task pool"><meta property="og:title" content="Threading | Sane C++ Libraries"><meta property="og:description" content="Native threads, synchronization primitives, and a caller-owned task pool"><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/SaneCppLibraries/libraries/threading/"><link rel="canonical" href="https://pagghiu.github.io/SaneCppLibraries/libraries/threading/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"><script>
+      (() => {
+        const savedTheme = localStorage.getItem("sc-theme");
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.Bgq02xfL.css">
+<style>.maturity-badge[data-astro-cid-blexnnyn]{display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .75rem;border-radius:8px;border:1px solid var(--border);background:#ffffff0a;color:var(--muted-strong);font-size:.82rem;font-weight:700}.maturity-badge[data-astro-cid-blexnnyn].strong{padding:.52rem .9rem;border-color:color-mix(in srgb,var(--badge-color) 35%,var(--border));background:color-mix(in srgb,var(--badge-color) 18%,transparent);color:color-mix(in srgb,var(--badge-color) 28%,var(--text));box-shadow:inset 0 1px #ffffff14}.dot[data-astro-cid-blexnnyn]{width:.58rem;height:.58rem;border-radius:50%;background:var(--badge-color);box-shadow:0 0 .7rem color-mix(in srgb,var(--badge-color) 60%,transparent)}.draft[data-astro-cid-blexnnyn]{--badge-color: #ff6a7b}.mvp[data-astro-cid-blexnnyn]{--badge-color: #ffd166}.usable[data-astro-cid-blexnnyn]{--badge-color: #8deab0}.complete[data-astro-cid-blexnnyn]{--badge-color: #78daff}.unknown[data-astro-cid-blexnnyn]{--badge-color: #b5bfd3}
+</style>
+<link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<link rel="stylesheet" href="/_astro/_slug_.C7Nc6uu5.css"></head> <body data-astro-cid-37fxchfa> <header class="site-header" data-site-header data-astro-cid-37fxchfa> <div class="shell header-row" data-astro-cid-37fxchfa> <a class="brand" href="/SaneCppLibraries/" data-astro-cid-37fxchfa> <img class="logo-mark" src="/SaneCppLibraries/brand/sc-logo.svg" alt="Sane C++ Libraries logo" width="46" height="46" loading="eager" data-astro-cid-yykneotp>  <span data-astro-cid-37fxchfa> <strong data-astro-cid-37fxchfa>Sane C++ Libraries</strong> <small data-astro-cid-37fxchfa> <span data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</span> </small> </span> </a> <div class="nav-cluster" data-nav-cluster data-astro-cid-37fxchfa> <nav class="desktop-nav" aria-label="Primary" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a><a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a><a href="/SaneCppLibraries/skills/" data-astro-cid-37fxchfa>Skills</a><a href="https://pagghiu.github.io" target="_blank" rel="noreferrer" data-astro-cid-37fxchfa>Blog</a><a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a><a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a><a href="/SaneCppLibraries/community/" data-astro-cid-37fxchfa>Community</a> </nav> <div class="header-actions" data-astro-cid-37fxchfa> <button class="search-trigger" type="button" data-search-open data-astro-cid-otpdt6jm> <span data-astro-cid-otpdt6jm>Search the site</span> <kbd data-astro-cid-otpdt6jm>/</kbd> </button> <dialog class="search-dialog panel" data-search-dialog data-pagefind-base="/" data-astro-cid-otpdt6jm> <form method="dialog" class="search-shell" data-astro-cid-otpdt6jm> <div class="search-header" data-astro-cid-otpdt6jm> <input type="search" name="q" placeholder="Search libraries, guides, blog, reference..." autocomplete="off" data-search-input data-astro-cid-otpdt6jm> <button type="submit" class="button" data-astro-cid-otpdt6jm>Close</button> </div> <div class="search-results" data-search-results data-astro-cid-otpdt6jm></div> </form> </dialog> <script>
+  const dialog = document.querySelector("[data-search-dialog]");
+  const openButton = document.querySelector("[data-search-open]");
+  const input = document.querySelector("[data-search-input]");
+  const results = document.querySelector("[data-search-results]");
+  const searchBase = dialog?.dataset.pagefindBase || "/";
+  let pagefind;
+
+  async function loadPagefind() {
+    if (!pagefind) {
+      pagefind = await import(`${searchBase}pagefind/pagefind.js`);
+    }
+    return pagefind;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  async function runSearch(query) {
+    if (!results) return;
+    if (!query.trim()) {
+      results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+      return;
+    }
+    try {
+      const pagefindApi = await loadPagefind();
+      const search = await pagefindApi.search(query);
+      const items = await Promise.all(search.results.slice(0, 8).map((item) => item.data()));
+      results.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+                <a class="search-result" href="${escapeHtml(item.url)}">
+                  <strong>${escapeHtml(item.meta.title ?? item.url)}</strong>
+                  <span>${item.excerpt ?? ""}</span>
+                </a>`
+            )
+            .join("")
+        : '<p class="copy-muted">No results yet. Try a library name, guide, or feature.</p>';
+    } catch (error) {
+      console.warn("Pagefind search failed", error);
+      results.innerHTML = '<p class="copy-muted">Search index is not available. Run a production build before testing search locally.</p>';
+    }
+  }
+
+  function openSearch() {
+    dialog?.showModal();
+    results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+    setTimeout(() => input?.focus(), 20);
+  }
+
+  openButton?.addEventListener("click", openSearch);
+  input?.addEventListener("input", (event) => runSearch(event.currentTarget.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.metaKey && !event.ctrlKey) {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape" && dialog?.open) {
+      dialog.close();
+    }
+  });
+</script>  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  <a class="button primary" href="https://github.com/Pagghiu/SaneCppLibraries" data-astro-cid-37fxchfa>View GitHub</a> </div> </div> <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation" data-astro-cid-37fxchfa> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-37fxchfa>menu</span> </button> </div> </header> <main class="site-main" data-astro-cid-37fxchfa> <div class="site-main-shell" data-astro-cid-37fxchfa> <aside class="docs-sidebar" aria-label="Sane C++ documentation" data-astro-cid-qrwn6rcr> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Libraries</span> <span class="count" data-astro-cid-qrwn6rcr>31</span> </summary> <nav aria-label="Libraries" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/" data-astro-cid-qrwn6rcr>Library index</a> <a href="/SaneCppLibraries/libraries/async/" data-astro-cid-qrwn6rcr> Async </a><a href="/SaneCppLibraries/libraries/async-fibers/" data-astro-cid-qrwn6rcr> AsyncFibers </a><a href="/SaneCppLibraries/libraries/async-streams/" data-astro-cid-qrwn6rcr> Async Streams </a><a href="/SaneCppLibraries/libraries/await/" data-astro-cid-qrwn6rcr> Await </a><a href="/SaneCppLibraries/libraries/containers/" data-astro-cid-qrwn6rcr> Containers </a><a href="/SaneCppLibraries/libraries/containers-reflection/" data-astro-cid-qrwn6rcr> Containers Reflection </a><a href="/SaneCppLibraries/libraries/cryptography/" data-astro-cid-qrwn6rcr> Cryptography </a><a href="/SaneCppLibraries/libraries/fibers/" data-astro-cid-qrwn6rcr> Fibers </a><a href="/SaneCppLibraries/libraries/file/" data-astro-cid-qrwn6rcr> File </a><a href="/SaneCppLibraries/libraries/file-system/" data-astro-cid-qrwn6rcr> File System </a><a href="/SaneCppLibraries/libraries/file-system-iterator/" data-astro-cid-qrwn6rcr> File System Iterator </a><a href="/SaneCppLibraries/libraries/file-system-watcher/" data-astro-cid-qrwn6rcr> File System Watcher </a><a href="/SaneCppLibraries/libraries/foundation/" data-astro-cid-qrwn6rcr> Foundation </a><a href="/SaneCppLibraries/libraries/hashing/" data-astro-cid-qrwn6rcr> Hashing </a><a href="/SaneCppLibraries/libraries/http/" data-astro-cid-qrwn6rcr> Http </a><a href="/SaneCppLibraries/libraries/http-client/" data-astro-cid-qrwn6rcr> Http Client </a><a href="/SaneCppLibraries/libraries/https/" data-astro-cid-qrwn6rcr> Https </a><a href="/SaneCppLibraries/libraries/json/" data-astro-cid-qrwn6rcr> Json </a><a href="/SaneCppLibraries/libraries/memory/" data-astro-cid-qrwn6rcr> Memory </a><a href="/SaneCppLibraries/libraries/plugin/" data-astro-cid-qrwn6rcr> Plugin </a><a href="/SaneCppLibraries/libraries/process/" data-astro-cid-qrwn6rcr> Process </a><a href="/SaneCppLibraries/libraries/reflection/" data-astro-cid-qrwn6rcr> Reflection </a><a href="/SaneCppLibraries/libraries/serialization-binary/" data-astro-cid-qrwn6rcr> Serialization Binary </a><a href="/SaneCppLibraries/libraries/serialization-text/" data-astro-cid-qrwn6rcr> Serialization Text </a><a href="/SaneCppLibraries/libraries/serial-port/" data-astro-cid-qrwn6rcr> SerialPort </a><a href="/SaneCppLibraries/libraries/socket/" data-astro-cid-qrwn6rcr> Socket </a><a href="/SaneCppLibraries/libraries/strings/" data-astro-cid-qrwn6rcr> Strings </a><a href="/SaneCppLibraries/libraries/testing/" data-astro-cid-qrwn6rcr> Testing </a><a class="active" href="/SaneCppLibraries/libraries/threading/" aria-current="page" data-astro-cid-qrwn6rcr> Threading </a><a href="/SaneCppLibraries/libraries/time/" data-astro-cid-qrwn6rcr> Time </a><a href="/SaneCppLibraries/libraries/tls/" data-astro-cid-qrwn6rcr> Tls </a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Experimental</span><span class="count" data-astro-cid-qrwn6rcr>5</span></summary> <nav aria-label="Experimental" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#experimental" data-astro-cid-qrwn6rcr>Experimental policy and index</a> <a href="/SaneCppLibraries/experimental/async-execution/" data-astro-cid-qrwn6rcr>AsyncExecution</a><a href="/SaneCppLibraries/experimental/json-tree/" data-astro-cid-qrwn6rcr>JsonTree</a><a href="/SaneCppLibraries/experimental/live/" data-astro-cid-qrwn6rcr>Sane C++ Live</a><a href="/SaneCppLibraries/experimental/tls-network-framework/" data-astro-cid-qrwn6rcr>Network.framework TLS and HTTPS validation</a><a href="/SaneCppLibraries/experimental/wire/" data-astro-cid-qrwn6rcr>Sane Wire</a> </nav> </details> <details data-default-open="false" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Deprecated</span><span class="count" data-astro-cid-qrwn6rcr>3</span></summary> <nav aria-label="Deprecated" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#deprecated" data-astro-cid-qrwn6rcr>Deprecated library index</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/FoundationExtra.md" data-astro-cid-qrwn6rcr>Foundation Extra ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/ReflectionAuto.md" data-astro-cid-qrwn6rcr>Reflection Auto ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/SerializationBinaryTypeErased.md" data-astro-cid-qrwn6rcr>Serialization Binary Type Erased ↗</a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Guides</span> <span class="count" data-astro-cid-qrwn6rcr>14</span> </summary> <nav aria-label="Guides" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/guides/" data-astro-cid-qrwn6rcr>Guide index</a> <a href="/SaneCppLibraries/guides/building-user/" data-astro-cid-qrwn6rcr> Building (User) </a><a href="/SaneCppLibraries/guides/examples/" data-astro-cid-qrwn6rcr> Examples </a><a href="/SaneCppLibraries/guides/build/" data-astro-cid-qrwn6rcr> SC::Build </a><a href="/SaneCppLibraries/guides/build-external/" data-astro-cid-qrwn6rcr> SC::Build (External use) </a><a href="/SaneCppLibraries/guides/package/" data-astro-cid-qrwn6rcr> SC::Package </a><a href="/SaneCppLibraries/guides/format/" data-astro-cid-qrwn6rcr> SC::Format </a><a href="/SaneCppLibraries/guides/tools/" data-astro-cid-qrwn6rcr> Tools </a><a href="/SaneCppLibraries/guides/platforms/" data-astro-cid-qrwn6rcr> Platforms </a><a href="/SaneCppLibraries/guides/tests/" data-astro-cid-qrwn6rcr> Tests </a><a href="/SaneCppLibraries/guides/faq/" data-astro-cid-qrwn6rcr> FAQ </a><a href="/SaneCppLibraries/guides/principles/" data-astro-cid-qrwn6rcr> Principles </a><a href="/SaneCppLibraries/guides/building-contributor/" data-astro-cid-qrwn6rcr> Building (Contributor) </a><a href="/SaneCppLibraries/guides/coding-style/" data-astro-cid-qrwn6rcr> Coding Style </a><a href="/SaneCppLibraries/guides/tls-https-draft-policy/" data-astro-cid-qrwn6rcr> TLS And HTTPS Support Policy </a> </nav> </details> </aside> <script type="module">const t=window.matchMedia("(max-width: 1100px)"),s=document.querySelectorAll(".docs-sidebar details"),a=()=>{s.forEach(e=>{e.open=t.matches?!1:e.dataset.defaultOpen==="true"})};a();t.addEventListener("change",a);</script>  <div class="site-content" data-astro-cid-37fxchfa>  <section class="docs-layout" data-astro-cid-7c432cc5> <details class="mobile-context-nav" data-astro-cid-7c432cc5> <summary data-astro-cid-7c432cc5>On this page</summary> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md463">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md464">When Threading Fits</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md465">Threads Have Explicit Terminal Ownership</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md466">Choosing A Synchronization Primitive</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md467">A Bounded-By-Ownership Thread Pool</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md468">Atomics Are Intentionally Narrow</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md469">Relationship To Neighboring Libraries</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md470">Status And Further Material</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md471">Roadmap</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md472">Blog</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md473">Statistics</a>
+  </li>
+</ul>
+</div></div> </details> <div class="library-main" data-astro-cid-7c432cc5> <section class="page-hero library-hero" data-astro-cid-7c432cc5> <div class="library-heading" data-astro-cid-7c432cc5> <div class="eyebrow" data-astro-cid-7c432cc5>Library</div> <h1 data-astro-cid-7c432cc5>Threading</h1> <p data-astro-cid-7c432cc5>Native threads, synchronization primitives, and a caller-owned task pool</p> <span class="maturity-badge usable strong" data-astro-cid-blexnnyn> <span class="dot" data-astro-cid-blexnnyn></span> <span data-astro-cid-blexnnyn>Usable</span> </span>  </div> </section> <section class="meta-grid" data-astro-cid-7c432cc5> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Dependencies</strong> <p data-astro-cid-7c432cc5>No library-level dependencies</p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Single file</strong> <p data-astro-cid-7c432cc5><a href="https://github.com/Pagghiu/SaneCppLibraries/releases/latest/download/SaneCppThreading.h" data-astro-cid-7c432cc5>Download release header</a></p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Reference</strong> <p data-astro-cid-7c432cc5><a href="/SaneCppLibraries/reference/doxygen/library_threading.html" data-astro-cid-7c432cc5>Open generated API/docs</a></p> </div> </section> <article class="panel prose article doxygen-content" data-astro-cid-7c432cc5><div class="textblock"><p>🟩 Native threads, synchronization primitives, and a caller-owned task pool</p>
+<p><a href="https://github.com/Pagghiu/SaneCppLibraries/releases/latest/download/SaneCppThreading.h">SaneCppThreading.h</a> provides small cross-platform wrappers around native threads and synchronization primitives, plus a fixed-worker thread pool. It is intended for code that wants explicit lifetime and storage control without the STL, exceptions, RTTI, or a general-purpose job runtime.</p>
+<h1><a class="anchor" id="autotoc_md463"></a>
+Dependencies</h1>
+<ul>
+<li>Dependencies: <em>(none)</em></li>
+<li>All dependencies: <em>(none)</em></li>
+</ul>
+<p><img src="/SaneCppLibraries/reference/doxygen/Threading.svg" alt="Dependency Graph" style="pointer-events: none;" class="inline"/></p>
+<h1><a class="anchor" id="autotoc_md464"></a>
+When Threading Fits</h1>
+<p>Use <code>Threading</code> when an application needs a few long-lived native threads, direct mutex/condition-variable style synchronization, or a simple pool for blocking work. The library exposes familiar low-level pieces without introducing an allocator or a scheduler policy of its own.</p>
+<p>It is deliberately not a replacement for the C++ standard concurrency library. There are no RAII lock guards, futures, timed waits, cancellation tokens, work stealing, or dynamically growing task queues. Those omissions keep the surface small and ownership visible, but application code must build any higher-level policy it needs.</p>
+<p>The public building blocks are:</p>
+<ul>
+<li><code>Thread</code>, a single native thread with explicit <code>start()</code>, <code>join()</code>, or <code>detach()</code>;</li>
+<li><code>Mutex</code> and <code>ConditionVariable</code>, direct blocking synchronization primitives;</li>
+<li><code>RWLock</code>, <code>Semaphore</code>, <code>Barrier</code>, and <code>EventObject</code>, implemented from those primitives;</li>
+<li><code>Atomic&lt;int32_t&gt;</code> and <code>Atomic&lt;bool&gt;</code>, with explicit memory-order operations;</li>
+<li><code>ThreadPool</code>, a fixed set of native workers consuming caller-owned tasks from an intrusive FIFO.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md465"></a>
+Threads Have Explicit Terminal Ownership</h1>
+<p>A <code>Thread</code> stores its callable inside the thread object and creates one native operating-system thread. The object is not copyable or movable, so its address and callable storage remain stable while the thread runs. After a successful <code>start()</code>, the owner must call either <code>join()</code> or <code>detach()</code> before destroying the <code>Thread</code>; the destructor asserts in debug builds when that obligation is missed.</p>
+<p>The callable uses <code>SC::Function</code>, whose capture storage has a fixed inline capacity. An oversized capturing lambda is rejected rather than heap-allocated; capture a pointer to caller-owned context when the state does not fit, and keep that context alive for the whole execution.</p>
+<p><code>join()</code> waits for completion and releases the native thread handle. <code>detach()</code> releases ownership of that handle but does not wait for the callable to finish. The running entry point still refers to the <code>Thread</code> object and its stored callable, so the object and everything referenced by its captures must outlive the actual detached execution. Reusing or destroying that storage merely because <code>detach()</code> returned is unsafe; detached completion needs an external protocol if the owner must know when reclamation is safe.</p>
+<p>Thread creation can fail and returns <code>Result</code>. Although the library performs no heap allocation itself, creating a native thread allocates operating-system resources and a platform stack. <code>Thread::Sleep()</code> and thread naming are thin platform operations; <code>setThreadName()</code> must be called by the thread being named.</p>
+<h1><a class="anchor" id="autotoc_md466"></a>
+Choosing A Synchronization Primitive</h1>
+<p><code>Mutex</code> is the basic exclusive lock. <code>ConditionVariable::wait()</code> expects an already locked <code>Mutex</code>, releases it while waiting, and returns with it locked again. Waiting code must check its predicate in a loop. The API intentionally does not provide a lock guard, so every control path is responsible for unlocking.</p>
+<p>This compiled test shows the complete mutex shape:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    Mutex  mutex</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    int</span><span style="color:#24292E;--shiki-dark:#CDD6F4">    globalVariable </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 0</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    Thread thread1</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    auto</span><span style="color:#24292E;--shiki-dark:#CDD6F4">   thread1Func </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#9399B2"> [</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#24292E;--shiki-dark:#9399B2">](</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">Thread</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> thread</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        thread</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">setThreadName</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_NATIVE_STR</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"Thread1"</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        mutex</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">lock</span><span style="color:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        globalVariable</span><span style="color:#D73A49;--shiki-dark:#94E2D5">++</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        mutex</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">unlock</span><span style="color:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    };</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">thread1</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">start</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">thread1Func</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">    Thread thread2</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    auto</span><span style="color:#24292E;--shiki-dark:#CDD6F4">   thread2Func </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#9399B2"> [</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#24292E;--shiki-dark:#9399B2">](</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">Thread</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> thread</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        thread</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">setThreadName</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">SC_NATIVE_STR</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#032F62;--shiki-dark:#A6E3A1">"Signaling2"</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        mutex</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">lock</span><span style="color:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        globalVariable</span><span style="color:#D73A49;--shiki-dark:#94E2D5">++</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        mutex</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">unlock</span><span style="color:#24292E;--shiki-dark:#9399B2">();</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    };</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">thread2</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">start</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">thread2Func</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">thread1</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">join</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">thread2</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">join</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">globalVariable </span><span style="color:#D73A49;--shiki-dark:#94E2D5">==</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 2</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span></code></pre><p>The higher-level primitives encode a small amount of policy:</p>
+<ul>
+<li><code>RWLock</code> allows concurrent readers and gives waiting writers priority over new readers.</li>
+<li><code>Semaphore</code> blocks at a zero count and wakes one waiter on <code>release()</code>; it has no timed or non-blocking acquire.</li>
+<li><code>Barrier</code> is reusable across generations. Every generation needs exactly the configured number of arrivals; losing a participant leaves the others blocked.</li>
+<li><code>EventObject</code> retains a signal and, by default, automatically consumes it in one waiter. Setting its public <code>autoReset</code> field to <code>false</code> retains the signaled state, but <code>signal()</code> still wakes only one existing waiter rather than broadcasting. It is therefore not a complete manual-reset event, and the type has no separate reset operation.</li>
+</ul>
+<p>None of these operations accept cancellation or timeouts. If shutdown must interrupt a blocked thread, that protocol has to be represented in shared state and signaled explicitly by the application.</p>
+<h1><a class="anchor" id="autotoc_md467"></a>
+A Bounded-By-Ownership Thread Pool</h1>
+<p><code>ThreadPool</code> creates a fixed number of detached native workers. It does not allocate task nodes: each <code>ThreadPool::Task</code> supplied by the caller contains its callable and the intrusive links used by the FIFO. This makes queueing allocation-free inside the library and naturally prevents the same task object from being queued twice or used by two pools at once. Task callables have the same fixed <code>SC::Function</code> capture capacity as thread callables.</p>
+<p>The following SCTest example is compiled on every supported test build:</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    static</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> const</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> size_t</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> wantedThreads </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 4</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    static</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> const</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> size_t</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> numTasks      </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 100</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // 1. Create the threadpool with the wanted number of threads</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">    SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">ThreadPool threadPool</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">threadPool</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">create</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">wantedThreads</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    size_t</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> values</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#24292E;--shiki-dark:#CDD6F4">numTasks</span><span style="color:#24292E;--shiki-dark:#9399B2">];</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // 2. Allocate the wanted number of tasks. Tasks memory should be valid until a task is finished.</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">    SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#F9E2AF">ThreadPool</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#24292E;--shiki-dark:#CDD6F4">Task tasks</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#24292E;--shiki-dark:#CDD6F4">numTasks</span><span style="color:#24292E;--shiki-dark:#9399B2">];</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    for</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">size_t</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 0</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx </span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> numTasks</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx</span><span style="color:#D73A49;--shiki-dark:#94E2D5">++</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        size_t</span><span style="color:#D73A49;--shiki-dark:#94E2D5">*</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> value </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> values </span><span style="color:#D73A49;--shiki-dark:#94E2D5">+</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#94E2D5">        *</span><span style="color:#24292E;--shiki-dark:#CDD6F4">value        </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">        // 3. Setup the task function to execute on some random thread</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        tasks</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#24292E;--shiki-dark:#CDD6F4">idx</span><span style="color:#24292E;--shiki-dark:#9399B2">].</span><span style="color:#24292E;--shiki-dark:#CDD6F4">function </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#9399B2"> [</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic">value</span><span style="color:#24292E;--shiki-dark:#9399B2">]()</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">        {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">            if</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#D73A49;--shiki-dark:#94E2D5">*</span><span style="color:#24292E;--shiki-dark:#CDD6F4">value </span><span style="color:#D73A49;--shiki-dark:#94E2D5">%</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 2</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">            {</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#F9E2AF">                SC</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-dark:#CDD6F4">Thread</span><span style="color:#24292E;--shiki-dark:#9399B2">::</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">Sleep</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#005CC5;--shiki-dark:#FAB387">10</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">            }</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#94E2D5">            *</span><span style="color:#24292E;--shiki-dark:#CDD6F4">value </span><span style="color:#D73A49;--shiki-dark:#94E2D5">*=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 100</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">        };</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">        // 4. Queue the task in thread pool</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">threadPool</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">queueTask</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tasks</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#24292E;--shiki-dark:#CDD6F4">idx</span><span style="color:#24292E;--shiki-dark:#9399B2">]));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // 5. [Optional] Wait for a single task</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">threadPool</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">waitForTask</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">tasks</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">1</span><span style="color:#24292E;--shiki-dark:#9399B2">]));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">values</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">1</span><span style="color:#24292E;--shiki-dark:#9399B2">]</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> ==</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 100</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // 6. [Optional] Wait for all remaining tasks to be finished</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">threadPool</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">waitForAllTasks</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // Checking Results</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    bool</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> allGood </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> true</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    for</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">size_t</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 0</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx </span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x3C;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> numTasks</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx</span><span style="color:#D73A49;--shiki-dark:#94E2D5">++</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        allGood </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> allGood </span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;&#x26;</span><span style="color:#24292E;--shiki-dark:#9399B2"> (</span><span style="color:#24292E;--shiki-dark:#CDD6F4">values</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#24292E;--shiki-dark:#CDD6F4">idx</span><span style="color:#24292E;--shiki-dark:#9399B2">]</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> ==</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> idx </span><span style="color:#D73A49;--shiki-dark:#94E2D5">*</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 100</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">allGood</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // 6. [Optional] Destroy the threadpool.</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // Note: destructor will wait for tasks to finish, but this avoids it from accessing invalid tasks,</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-light-font-style:inherit;--shiki-dark:#9399B2;--shiki-dark-font-style:italic">    // as stack objects are reclaimed in inverse declaration order</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">    SC_TEST_EXPECT</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">threadPool</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">destroy</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span></code></pre><p>The important constraint is address and lifetime, not just capacity. A queued task must stay at the same address until it finishes or the pool releases it during destruction. Everything referenced by its callable must remain valid for the same interval. Arrays, arenas, or other caller-owned stable storage are natural ways to bound the number of tasks.</p>
+<p><code>waitForTask()</code> waits for one task and <code>waitForAllTasks()</code> drains all queued and running work. <code>destroy()</code> has different semantics: it removes tasks that have not started, asks workers to stop, and waits only for work already running. Call <code>waitForAllTasks()</code> before <code>destroy()</code> when every accepted task must execute.</p>
+<p>Declaration order matters for stack-owned pools and tasks. Because local objects are destroyed in reverse order, declare task storage before the pool, or explicitly drain and destroy the pool before task storage leaves scope. The pool destructor calls <code>destroy()</code>, but it cannot make already-invalid task addresses safe.</p>
+<p>This pool is a good fit for coarse blocking jobs and for libraries such as <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a> that need a caller-supplied blocking backend. It is less suitable for very small jobs, dependency graphs, priorities, recursive parallelism, or workloads that need work stealing.</p>
+<h1><a class="anchor" id="autotoc_md468"></a>
+Atomics Are Intentionally Narrow</h1>
+<p><code>Atomic</code> currently has specializations only for <code>int32_t</code> and <code>bool</code>. The integer specialization provides load/store, exchange, fetch-add/subtract, compare-exchange, and increment/decrement; the Boolean specialization omits arithmetic. Both accept the library's <code>memory_order</code> values and default to sequential consistency.</p>
+<p>This is enough for counters, flags, and small coordination protocols, but it is not a general <code>std::atomic&lt;T&gt;</code> substitute: there are no pointer, 64-bit, user-defined, wait/notify, or atomic-flag specializations. Prefer the default ordering unless a protocol has been designed and tested with weaker ordering.</p>
+<h1><a class="anchor" id="autotoc_md469"></a>
+Relationship To Neighboring Libraries</h1>
+<p><code>Threading</code> sits below several higher-level SC libraries but depends on none of them:</p>
+<ul>
+<li><a class="el" href="/SaneCppLibraries/libraries/async/">Async</a> multiplexes operating-system I/O and can use <code>ThreadPool</code> for operations that may block. Choose it when one thread should coordinate many I/O operations rather than dedicating a thread to each operation.</li>
+<li><a class="el" href="/SaneCppLibraries/libraries/await/">Await</a> adds C++20 coroutine syntax over <code>Async</code>; it does not change the underlying request and thread-pool lifetime rules.</li>
+<li><a class="el" href="/SaneCppLibraries/libraries/fibers/">Fibers</a> is a stackful task scheduler with explicit stacks, task groups, and work distribution. Choose it when tasks need to suspend through ordinary call stacks or participate in a scheduler rather than merely run to completion on a simple FIFO worker pool.</li>
+<li><a class="el" href="/SaneCppLibraries/libraries/async-fibers/">AsyncFibers</a> connects fiber suspension to the asynchronous I/O loop.</li>
+</ul>
+<p>Direct <code>Threading</code> primitives remain appropriate at application boundaries, for coarse background ownership, and when building a deliberately small synchronization protocol. Moving to a neighboring library trades that directness for a richer execution model.</p>
+<h1><a class="anchor" id="autotoc_md470"></a>
+Status And Further Material</h1>
+<p>🟩 Usable. The main native threading and synchronization primitives are implemented. The clearest current limitation is the deliberately small set of <code>Atomic&lt;T&gt;</code> specializations; the pool also remains intentionally simple rather than aiming to be a full job system.</p>
+<p>Development background:</p>
+<ul>
+<li><a href="https://pagghiu.github.io/site/blog/2025-08-31-SaneCppLibrariesUpdate.html">August 2025 Update</a></li>
+<li><a href="https://www.youtube.com/watch?v=e48ruImESxI">Ep.13 - Simple ThreadPool</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md471"></a>
+Roadmap</h1>
+<p>🟦 Complete Features:</p><ul>
+<li>Support more types in <code>Atomic&lt;T&gt;</code>.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md472"></a>
+Blog</h1>
+<ul>
+<li><a href="https://pagghiu.github.io/site/blog/2026-09-30-SaneCppLibrariesUpdate.html">September 2026 Update</a></li>
+<li><a href="https://pagghiu.github.io/site/blog/2026-10-31-SaneCppLibrariesUpdate.html">October 2026 Update</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md473"></a>
+Statistics</h1>
+<p>LOC counts exclude comments. Library counts files physically under <code>Libraries/Threading</code>. Single File counts <code>SaneCppThreading.h</code>. Standalone counts <code>SaneCppThreadingStandalone.h</code> and intentionally includes dependency payloads.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadNone">Header   </th><th class="markdownTableHeadNone">Source   </th><th class="markdownTableHeadNone">Sum    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Library   </td><td class="markdownTableBodyNone">566   </td><td class="markdownTableBodyNone">974   </td><td class="markdownTableBodyNone">1540    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Single File   </td><td class="markdownTableBodyNone">1522   </td><td class="markdownTableBodyNone">1153   </td><td class="markdownTableBodyNone">2675    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Standalone   </td><td class="markdownTableBodyNone">1522   </td><td class="markdownTableBodyNone">1153   </td><td class="markdownTableBodyNone">2675   </td></tr>
+</table></article> <section class="panel related-posts" aria-labelledby="related-posts-heading" data-astro-cid-7c432cc5> <h2 id="related-posts-heading" data-astro-cid-7c432cc5>Related blog posts</h2> <div class="related-links" data-astro-cid-7c432cc5> <a href="https://pagghiu.github.io/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🍁 Sane C++ October 26</a><a href="https://pagghiu.github.io/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🍂 Sane C++ September 26</a><a href="https://pagghiu.github.io/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🌊 Sane C++ August 25</a> </div> </section> </div> <aside class="context-rail" aria-label="Page context" data-astro-cid-7c432cc5> <div class="card context-panel" data-astro-cid-7c432cc5> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md463">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md464">When Threading Fits</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md465">Threads Have Explicit Terminal Ownership</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md466">Choosing A Synchronization Primitive</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md467">A Bounded-By-Ownership Thread Pool</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md468">Atomics Are Intentionally Narrow</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md469">Relationship To Neighboring Libraries</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md470">Status And Further Material</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md471">Roadmap</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md472">Blog</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md473">Statistics</a>
+  </li>
+</ul>
+</div></div> </div> </aside> </section>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
+A compact set of independent libraries for building efficient programs with coding agents.
+</p> </div> <div class="footer-links" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a> <a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a> <a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/discussions" data-astro-cid-37fxchfa>Discussions</a> <a href="https://discord.gg/tyBfFp33Z6" data-astro-cid-37fxchfa>Discord</a> </div> </div> </footer> <script>
+  const siteHeader = document.querySelector("[data-site-header]");
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuIcon = menuToggle?.querySelector(".material-symbols-outlined");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = siteHeader?.classList.toggle("menu-open") ?? false;
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    if (menuIcon) menuIcon.textContent = isOpen ? "close" : "menu";
+  });
+</script> </body></html> 

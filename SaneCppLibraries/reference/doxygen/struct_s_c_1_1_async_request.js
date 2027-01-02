@@ -1,0 +1,35 @@
+var struct_s_c_1_1_async_request =
+[
+    [ "Type", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524", [
+      [ "LoopTimeout", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a71ee59b61aa037f9247d066a7ef7384d", null ],
+      [ "LoopWakeUp", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524ad0ef686c2f1efec57dc91359943dad6d", null ],
+      [ "LoopWork", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524affa2555a68a66905750979f46d81bf8b", null ],
+      [ "ProcessExit", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524aa3f077cb262fbabb3168de84317d1ec5", null ],
+      [ "Signal", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a085fea7abdc5d904fe69a3081efd7398", null ],
+      [ "SocketAccept", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a67023dca17a49d1311fb32963581b66f", null ],
+      [ "SocketConnect", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524ae0abbcdda16ef722717b62fa921473cf", null ],
+      [ "SocketSend", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a0ee37a3e0ab94c4074507fe2ef896a46", null ],
+      [ "SocketSendTo", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a6c4bac20af5e2b4b0f28720f58d88fe2", null ],
+      [ "SocketReceive", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a15554c7d7411245226ffe818516cae90", null ],
+      [ "SocketReceiveFrom", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524abf32b4a4a94f9347e2047b2c2818b8f1", null ],
+      [ "FileRead", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524aac986feb3052f4ac59400a84056c3839", null ],
+      [ "FileWrite", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a693ed2547c9ef849d2af2c59b0ce818d", null ],
+      [ "FileSend", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524abefab43235629b9d62f28ac18a74003d", null ],
+      [ "FileReadiness", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524ace457daaa18a53ac67fdc847232a3b7c", null ],
+      [ "ExternalCompletion", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a92e8726b7924fdef0c0397b5492d9d17", null ],
+      [ "FileSystemOperation", "struct_s_c_1_1_async_request.html#af5065f89c50d598913f77f9e6a53c524a6e839406d7864194e3b461409c536391", null ]
+    ] ],
+    [ "AsyncRequest", "struct_s_c_1_1_async_request.html#a0cad8875aba183bd5c3790f7b0b5cb1b", null ],
+    [ "disableThreadPool", "struct_s_c_1_1_async_request.html#ac30e68d75c7c2e7cd3b245995141af41", null ],
+    [ "executeOn", "struct_s_c_1_1_async_request.html#aefb78bfb0f0f75cc51e79d027d3902c5", null ],
+    [ "executeOn", "struct_s_c_1_1_async_request.html#a727220e17e563511d79a8ca1bdd6c724", null ],
+    [ "getCloseCallback", "struct_s_c_1_1_async_request.html#a36ae8a4f8ede7f32ff662c2a27add137", null ],
+    [ "getType", "struct_s_c_1_1_async_request.html#adeb07b4584311a4b54436fcee4344a1d", null ],
+    [ "getUserFlags", "struct_s_c_1_1_async_request.html#a30d6471c05f7834b6cfa810e0e2dcd87", null ],
+    [ "isActive", "struct_s_c_1_1_async_request.html#a61a96b9147bb90615a8352454354607b", null ],
+    [ "isCancelling", "struct_s_c_1_1_async_request.html#a07a607966dcbfd9347e789160578e0c2", null ],
+    [ "isFree", "struct_s_c_1_1_async_request.html#a8536e53b63755127477b5b740140eacb", null ],
+    [ "setUserFlags", "struct_s_c_1_1_async_request.html#adf23c96c573f1b7da6e327232f1e5852", null ],
+    [ "start", "struct_s_c_1_1_async_request.html#a2d427d0658bdfe2739cff3abff6c457e", null ],
+    [ "stop", "struct_s_c_1_1_async_request.html#ae9ea6a7e89ead3d254b317abf8ad90d9", null ]
+];

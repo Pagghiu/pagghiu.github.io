@@ -1,0 +1,104 @@
+digraph LibraryDependencies {
+  graph [bgcolor="transparent", pad="0.3", nodesep="0.45", ranksep="0.7"];
+  node [shape=box, style="rounded,filled", color="#7895D5", fillcolor="#E9F1FF", fontcolor="#17233D", fontname="Helvetica Neue", fontsize=13, penwidth=1.4, margin="0.16,0.1"];
+  edge [color="#6B8FC9", penwidth=1.5, arrowsize=0.75];
+  splines=polyline;
+
+  Async;
+  AsyncFibers;
+  AsyncStreams;
+  Await;
+  Containers;
+  ContainersReflection;
+  Cryptography;
+  Fibers;
+  File;
+  FileSystem;
+  FileSystemIterator;
+  FileSystemWatcher;
+  Foundation;
+  Hashing;
+  Http;
+  HttpClient;
+  Https;
+  Json;
+  Memory;
+  Plugin;
+  Process;
+  Reflection;
+  SerialPort;
+  SerializationBinary;
+  SerializationText;
+  Socket;
+  Strings;
+  Testing;
+  Threading;
+  Time;
+  Tls;
+
+  subgraph rank0 {
+    rank=same;
+    AsyncStreams;
+    Cryptography;
+    Fibers;
+    File;
+    FileSystem;
+    FileSystemIterator;
+    FileSystemWatcher;
+    Foundation;
+    Hashing;
+    HttpClient;
+    Json;
+    Memory;
+    Reflection;
+    Socket;
+    Strings;
+    Testing;
+    Threading;
+    Time;
+  }
+  subgraph rank1 {
+    rank=same;
+    Async;
+    Containers;
+    Process;
+    SerialPort;
+    SerializationBinary;
+    SerializationText;
+  }
+  subgraph rank2 {
+    rank=same;
+    AsyncFibers;
+    Await;
+    ContainersReflection;
+    Http;
+    Plugin;
+    Tls;
+  }
+  subgraph rank3 {
+    rank=same;
+    Https;
+  }
+
+  Async -> File;
+  Async -> FileSystem;
+  Async -> Socket;
+  Async -> Threading;
+  AsyncFibers -> Async;
+  AsyncFibers -> Fibers;
+  Await -> Async;
+  Containers -> Memory;
+  ContainersReflection -> Containers;
+  ContainersReflection -> Reflection;
+  Http -> Async;
+  Http -> AsyncStreams;
+  Https -> Http;
+  Https -> Tls;
+  Plugin -> Process;
+  Process -> File;
+  SerialPort -> File;
+  SerializationBinary -> Reflection;
+  SerializationText -> Reflection;
+  Tls -> Async;
+  Tls -> AsyncStreams;
+}

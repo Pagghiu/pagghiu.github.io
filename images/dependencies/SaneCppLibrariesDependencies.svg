@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="816" viewBox="0 0 1240 816" role="img" aria-labelledby="title description">
+  <title id="title">Sane C++ Libraries dependencies</title>
+  <desc id="description">All 31 libraries, grouped by library dependencies. Arrows point from each library to its minimal dependencies. Dashed borders identify allocation policies.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L7 3.5 0 7Z" fill="#141414"/>
+    </marker>
+    <style>
+      .node rect { rx: 6px; stroke: #141414; stroke-width: 2; }
+      .node text { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 19px; font-weight: 500; text-anchor: middle; dominant-baseline: middle; }
+      .independent rect { fill: #000; }
+      .independent text, .higher text { fill: #fff; }
+      .base-deps rect { fill: #8efa00; }
+      .higher rect { fill: #9437ff; }
+      .edges { fill: none; stroke: #141414; stroke-width: 2; stroke-linejoin: round; }
+      .edges path { marker-end: url(#arrow); }
+      .allocation { fill: none; stroke-width: 3; stroke-dasharray: 6 5; }
+      .opt-out { stroke: #eb351d; }
+      .opt-in { stroke: #0076ba; }
+      .legend { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; fill: #141414; }
+    </style>
+  </defs>
+  <rect width="1240" height="816" fill="#fff"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" fill="#141414">
+    <text x="24" y="44" font-size="29" font-weight="700">Sane C++ Libraries</text>
+    <text x="1212" y="43" font-size="21" text-anchor="end">31 libraries  ·  21 minimal dependencies</text>
+    <path d="M24 64H1216" stroke="#c3cbd8" stroke-width="2"/>
+    <rect x="993" y="86" width="228" height="705" rx="14" fill="#f1f3f8"/>
+    <text x="1107" y="130" font-size="20" font-weight="bold" text-anchor="middle">Isolated libraries</text>
+    <text x="1107" y="156" font-size="16" text-anchor="middle">No incoming or</text>
+    <text x="1107" y="177" font-size="16" text-anchor="middle">outgoing arrows</text>
+  </g>
+  <g transform="translate(0 66)">
+
+  <!-- Minimal dependencies. Shared routes represent common dependencies. -->
+  <g class="edges">
+    <path data-from="Https" data-to="Tls" d="M350 60V82H238V107"/>
+    <path data-from="Https" data-to="Http" d="M350 60V82H471V107"/>
+    <path data-from="Tls" data-to="AsyncStreams" d="M212 148V172H80V345"/>
+    <path data-from="Tls" data-to="Async" d="M264 148V172H554V268H571"/>
+    <path data-from="Http" data-to="AsyncStreams" d="M445 148V190H124V345"/>
+    <path data-from="Http" data-to="Async" d="M490 148V190H526V288H571"/>
+    <path data-from="Await" data-to="Async" d="M614 148V256"/>
+    <path data-from="AsyncFibers" data-to="Async" d="M790 148V278H657"/>
+    <path data-from="AsyncFibers" data-to="Fibers" d="M868 130H915V345"/>
+    <path data-from="Plugin" data-to="Process" d="M335 242V270"/>
+    <path data-from="Process" data-to="File" d="M335 309V368H396"/>
+    <path data-from="SerialPort" data-to="File" d="M207 309V368H396"/>
+    <path data-from="Async" data-to="File" d="M614 297V324H432V345"/>
+    <path data-from="Async" data-to="FileSystem" d="M614 297V324H543V345"/>
+    <path data-from="Async" data-to="Socket" d="M614 297V324H665V345"/>
+    <path data-from="Async" data-to="Threading" d="M614 297V324H782V345"/>
+    <path data-from="SerializationText" data-to="Reflection" d="M347 565V535H453V504"/>
+    <path data-from="SerializationBinary" data-to="Reflection" d="M563 565V535H453V504"/>
+    <path data-from="Containers" data-to="Memory" d="M774 565V504"/>
+    <path data-from="ContainersReflection" data-to="Reflection" d="M618 683V647H453V504"/>
+    <path data-from="ContainersReflection" data-to="Containers" d="M618 683V647H774V605"/>
+  </g>
+
+  <g class="node higher" id="Https">
+    <rect x="295" y="24" width="110" height="36"/>
+    <text x="350" y="42">Https</text>
+  </g>
+  <g class="node higher" id="Tls">
+    <rect x="183" y="110" width="110" height="38"/>
+    <text x="238" y="129">Tls</text>
+  </g>
+  <g class="node higher" id="Http">
+    <rect x="426" y="110" width="90" height="38"/>
+    <text x="471" y="129">Http</text>
+  </g>
+  <rect class="allocation opt-in" x="558" y="97" width="112" height="64"/>
+  <g class="node higher" id="Await">
+    <rect x="570" y="110" width="88" height="38"/>
+    <text x="614" y="129">Await</text>
+  </g>
+  <g class="node higher" id="AsyncFibers">
+    <rect x="712" y="110" width="156" height="38"/>
+    <text x="790" y="129">AsyncFibers</text>
+  </g>
+  <g class="node higher" id="Plugin">
+    <rect x="272" y="204" width="126" height="38"/>
+    <text x="335" y="223">Plugin</text>
+  </g>
+  <g class="node base-deps" id="SerialPort">
+    <rect x="147" y="273" width="120" height="36"/>
+    <text x="207" y="291">SerialPort</text>
+  </g>
+  <g class="node base-deps" id="Process">
+    <rect x="280" y="273" width="110" height="36"/>
+    <text x="335" y="291">Process</text>
+  </g>
+  <g class="node base-deps" id="Async">
+    <rect x="574" y="259" width="80" height="38"/>
+    <text x="614" y="278">Async</text>
+  </g>
+
+  <g class="node independent" id="AsyncStreams">
+    <rect x="24" y="348" width="160" height="39"/>
+    <text x="104" y="367.5">AsyncStreams</text>
+  </g>
+  <g class="node independent" id="File">
+    <rect x="399" y="348" width="66" height="39"/>
+    <text x="432" y="367.5">File</text>
+  </g>
+  <g class="node independent" id="FileSystem">
+    <rect x="480" y="348" width="126" height="39"/>
+    <text x="543" y="367.5">FileSystem</text>
+  </g>
+  <g class="node independent" id="Socket">
+    <rect x="621" y="348" width="88" height="39"/>
+    <text x="665" y="367.5">Socket</text>
+  </g>
+  <g class="node independent" id="Threading">
+    <rect x="724" y="348" width="116" height="39"/>
+    <text x="782" y="367.5">Threading</text>
+  </g>
+  <rect class="allocation opt-in" x="855" y="334" width="120" height="66"/>
+  <g class="node independent" id="Fibers">
+    <rect x="869" y="348" width="92" height="39"/>
+    <text x="915" y="367.5">Fibers</text>
+  </g>
+
+  <g class="node independent" id="Reflection">
+    <rect x="394" y="462" width="118" height="39"/>
+    <text x="453" y="481.5">Reflection</text>
+  </g>
+  <rect class="allocation opt-out" x="692" y="449" width="164" height="168"/>
+  <g class="node independent" id="Memory">
+    <rect x="720" y="462" width="108" height="39"/>
+    <text x="774" y="481.5">Memory</text>
+  </g>
+  <g class="node base-deps" id="SerializationText">
+    <rect x="250" y="568" width="194" height="36"/>
+    <text x="347" y="586">SerializationText</text>
+  </g>
+  <g class="node base-deps" id="SerializationBinary">
+    <rect x="458" y="568" width="210" height="36"/>
+    <text x="563" y="586">SerializationBinary</text>
+  </g>
+  <g class="node base-deps" id="Containers">
+    <rect x="705" y="568" width="138" height="36"/>
+    <text x="774" y="586">Containers</text>
+  </g>
+  <g class="node higher" id="ContainersReflection">
+    <rect x="485" y="683" width="266" height="36"/>
+    <text x="618" y="701">ContainersReflection</text>
+  </g>
+
+  <!-- Independent libraries with no incoming dependencies in the manifest. -->
+  <g class="node independent">
+    <g id="Cryptography"><rect x="1005" y="138" width="204" height="39"/><text x="1107" y="157.5">Cryptography</text></g>
+    <g id="FileSystemIterator"><rect x="1005" y="196" width="204" height="39"/><text x="1107" y="215.5">FileSystemIterator</text></g>
+    <g id="FileSystemWatcher"><rect x="1005" y="254" width="204" height="39"/><text x="1107" y="273.5">FileSystemWatcher</text></g>
+    <g id="Foundation"><rect x="1005" y="312" width="204" height="39"/><text x="1107" y="331.5">Foundation</text></g>
+    <g id="Hashing"><rect x="1005" y="370" width="204" height="39"/><text x="1107" y="389.5">Hashing</text></g>
+    <g id="HttpClient"><rect x="1005" y="428" width="204" height="39"/><text x="1107" y="447.5">HttpClient</text></g>
+    <g id="Json"><rect x="1005" y="486" width="204" height="39"/><text x="1107" y="505.5">Json</text></g>
+    <g id="Strings"><rect x="1005" y="544" width="204" height="39"/><text x="1107" y="563.5">Strings</text></g>
+    <g id="Testing"><rect x="1005" y="602" width="204" height="39"/><text x="1107" y="621.5">Testing</text></g>
+    <g id="Time"><rect x="1005" y="660" width="204" height="39"/><text x="1107" y="679.5">Time</text></g>
+  </g>
+
+  <g class="legend">
+    <path d="M24 459H176" stroke="#141414" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <text x="53" y="451">Depends on</text>
+    <rect x="25" y="478" width="30" height="30" fill="#000"/>
+    <text x="69" y="497">No dependencies</text>
+    <rect x="25" y="525" width="30" height="30" fill="#8efa00" stroke="#141414" stroke-width="2"/>
+    <text x="69" y="538">Depends only on</text>
+    <text x="69" y="555">independent libraries</text>
+    <rect x="25" y="572" width="30" height="30" fill="#9437ff" stroke="#141414" stroke-width="2"/>
+    <text x="69" y="591">Higher-level libraries</text>
+    <rect class="allocation opt-out" x="25" y="619" width="30" height="30"/>
+    <text x="69" y="638">Opt-out allocation</text>
+    <rect class="allocation opt-in" x="25" y="666" width="30" height="30"/>
+    <text x="69" y="685">Opt-in allocation</text>
+  </g>
+  </g>
+</svg>

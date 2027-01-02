@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-4dqtj3le> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>☀️ Sane C++ June 25</title><meta name="description" content="Welcome to the update post for June 2025! This month brings a new async file system operations, an enhanced UDP socket support in <a href=&#34;https://pagghiu.github.io/SaneCppLibraries/library_async.html&#34;>SC::Async</a> and some dependency cleanup with the Memory library split from Foundation!"><meta property="og:title" content="☀️ Sane C++ June 25"><meta property="og:description" content="Welcome to the update post for June 2025! This month brings a new async file system operations, an enhanced UDP socket support in <a href=&#34;https://pagghiu.github.io/SaneCppLibraries/library_async.html&#34;>SC::Async</a> and some dependency cleanup with the Memory library split from Foundation!"><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/site/blog/2025-06-30-SaneCppLibrariesUpdate.html/"><link rel="canonical" href="https://pagghiu.github.io/site/blog/2025-06-30-SaneCppLibrariesUpdate.html/"><link rel="alternate" type="application/atom+xml" title="Sane Coding Blog" href="/feeds/all.atom.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><script type="module">(()=>{const e=localStorage.getItem("sc-theme"),t=e==="light"||e==="dark"?e:"dark";document.documentElement.dataset.theme=t})();</script><link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<style>.blog-post[data-astro-cid-r6jj2a6h]{min-width:0}.blog-post[data-astro-cid-r6jj2a6h] header[data-astro-cid-r6jj2a6h]{margin-bottom:2rem}time[data-astro-cid-r6jj2a6h]{display:block;margin-bottom:.65rem;color:color-mix(in srgb,var(--accent-cool) 70%,var(--muted));font-size:.82rem;font-weight:850;text-transform:uppercase}h1[data-astro-cid-r6jj2a6h]{margin:0 0 1.2rem;color:var(--text);font-size:clamp(2.7rem,7vw,4.6rem);line-height:1}header[data-astro-cid-r6jj2a6h] p[data-astro-cid-r6jj2a6h]{margin:1.4rem 0 0;color:var(--muted-strong);font-size:1.16rem;line-height:1.75}.post-hero-image[data-astro-cid-r6jj2a6h]{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2.45 / 1;margin:0;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-strong)}.post-hero-image[data-astro-cid-r6jj2a6h] img[data-astro-cid-r6jj2a6h]{width:100%;height:100%;object-fit:contain}.blog-prose[data-astro-cid-r6jj2a6h]{color:var(--muted-strong)}.blog-prose[data-astro-cid-r6jj2a6h] img{max-height:72vh;object-fit:contain;border-radius:8px;margin:1.5rem auto}.blog-prose[data-astro-cid-r6jj2a6h] a{color:var(--link)}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo{margin:1.4rem 0;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-strong);overflow:hidden}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.8rem 1rem;color:var(--accent-cool);font:700 1rem/1.5 JetBrains Mono,monospace}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption span{color:var(--text);font:600 1rem/1.5 system-ui,sans-serif}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre{margin:0;padding:1rem;border:0;border-block:1px solid var(--border);border-radius:0;font-size:clamp(.82rem,1.4vw,1rem);white-space:pre-wrap;overflow-wrap:anywhere}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre code{display:block;min-width:0;font-size:inherit;overflow-wrap:anywhere;line-height:1.6}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer{padding:.8rem 1rem;font-size:.98rem;line-height:1.5}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer code{color:var(--accent-cool)}.blog-prose[data-astro-cid-r6jj2a6h] h1[id],.blog-prose[data-astro-cid-r6jj2a6h] h2[id],.blog-prose[data-astro-cid-r6jj2a6h] h3[id]{scroll-margin-top:6rem}@media(max-width:720px){h1[data-astro-cid-r6jj2a6h]{font-size:clamp(2.2rem,12vw,3.1rem)}.post-hero-image[data-astro-cid-r6jj2a6h]{aspect-ratio:2.45 / 1}}
+</style>
+<link rel="stylesheet" href="/_astro/index.JvRTTUI7.css"></head> <body class="blog-body" data-astro-cid-4dqtj3le> <header class="blog-header" data-astro-cid-4dqtj3le> <div class="shell blog-nav" data-astro-cid-4dqtj3le> <a class="blog-brand" href="/" data-astro-cid-4dqtj3le> <img src="/images/favicon.png" alt="" width="46" height="46" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Sane Coding Blog</strong> <span data-astro-cid-4dqtj3le>Notes on Sane C++ Libraries and practical systems work.</span> </a> <div class="blog-actions" data-astro-cid-4dqtj3le> <nav aria-label="Primary" data-astro-cid-4dqtj3le> <a href="/" data-astro-cid-4dqtj3le>Blog</a> <a href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <a href="https://github.com/Pagghiu" data-astro-cid-4dqtj3le>GitHub</a> </nav> <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  </div> </div> </header> <main class="blog-main has-blog-sidebar has-toc" data-astro-cid-4dqtj3le> <div class="blog-frame" data-astro-cid-4dqtj3le> <aside class="blog-sidebar" aria-label="Blog navigation" data-astro-cid-4dqtj3le> <nav data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Projects</strong> <a class="sidebar-link project-link" href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <strong data-astro-cid-4dqtj3le>Blog</strong> <a class="sidebar-link" href="/site/blog/2026-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ December 26 </a><a class="sidebar-link" href="/site/blog/2026-12-23-SaneCpp3Year.html" data-astro-cid-4dqtj3le> 3️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2026-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 26 </a><a class="sidebar-link" href="/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍁 Sane C++ October 26 </a><a class="sidebar-link" href="/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 26 </a><a class="sidebar-link" href="/site/blog/2026-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 26 </a><a class="sidebar-link" href="/site/blog/2026-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ July 26 </a><a class="sidebar-link" href="/site/blog/2026-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 26 </a><a class="sidebar-link" href="/site/blog/2026-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 26 </a><a class="sidebar-link" href="/site/blog/2026-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌷 Sane C++ April 26 </a><a class="sidebar-link" href="/site/blog/2026-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 26 </a><a class="sidebar-link" href="/site/blog/2026-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🔌 Sane C++ February 26 </a><a class="sidebar-link" href="/site/blog/2026-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 26 </a><a class="sidebar-link" href="/site/blog/2025-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ December 25 </a><a class="sidebar-link" href="/site/blog/2025-12-23-SaneCpp2Year.html" data-astro-cid-4dqtj3le> 2️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2025-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 25 </a><a class="sidebar-link" href="/site/blog/2025-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌧️ Sane C++ October 25 </a><a class="sidebar-link" href="/site/blog/2025-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 25 </a><a class="sidebar-link" href="/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 25 </a><a class="sidebar-link" href="/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 25 </a><a class="sidebar-link active" href="/site/blog/2025-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 25 </a><a class="sidebar-link" href="/site/blog/2025-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 25 </a><a class="sidebar-link" href="/site/blog/2025-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 25 </a><a class="sidebar-link" href="/site/blog/2025-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 25 </a><a class="sidebar-link" href="/site/blog/2025-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 25 </a><a class="sidebar-link" href="/site/blog/2025-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 25 </a><a class="sidebar-link" href="/site/blog/2024-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☃️ Sane C++ December 24 </a><a class="sidebar-link" href="/site/blog/2024-12-23-SaneCpp1Year.html" data-astro-cid-4dqtj3le> 1️⃣ Year of Sane C++ </a><a class="sidebar-link" href="/site/blog/2024-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 24 </a><a class="sidebar-link" href="/site/blog/2024-08-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 24 </a><a class="sidebar-link" href="/site/blog/2024-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 24 </a><a class="sidebar-link" href="/site/blog/2024-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 24 </a><a class="sidebar-link" href="/site/blog/2024-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 24 </a><a class="sidebar-link" href="/site/blog/2024-04-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 24 </a><a class="sidebar-link" href="/site/blog/2024-03-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 24 </a><a class="sidebar-link" href="/site/blog/2024-02-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 24 </a><a class="sidebar-link" href="/site/blog/2024-01-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 24 </a><a class="sidebar-link" href="/site/blog/2023-12-23-SaneCppLibrariesRelease.html" data-astro-cid-4dqtj3le> 🎉 Sane C++ Libraries </a> </nav> </aside> <div class="blog-content" data-astro-cid-4dqtj3le>  <article class="blog-post" data-astro-cid-r6jj2a6h> <header id="section-0" data-astro-cid-r6jj2a6h> <time datetime="2025-06-30" data-astro-cid-r6jj2a6h>2025-06-30</time> <h1 data-astro-cid-r6jj2a6h>☀️ Sane C++ June 25</h1> <figure class="post-hero-image" data-astro-cid-r6jj2a6h> <img src="/images/2025-06-30-SaneCppLibrariesUpdate/article.png" alt="" loading="eager" data-astro-cid-r6jj2a6h> </figure> <p data-astro-cid-r6jj2a6h>Welcome to the update post for June 2025! This month brings a new async file system operations, an enhanced UDP socket support in &lt;a href=&quot;https://pagghiu.github.io/SaneCppLibraries/library_async.html&quot;&gt;SC::Async&lt;/a&gt; and some dependency cleanup with the Memory library split from Foundation!</p> </header> <div class="prose blog-prose" data-astro-cid-r6jj2a6h><h1 id="async-file-system-operations">Async File System Operations</h1>
+<p>A major new feature this month is the unified <code>AsyncFileSystemOperation</code> that provides async file system operations across all platforms. This replaces the previous <code>AsyncFileClose</code> and <code>AsyncSocketClose</code> with a more comprehensive and consistent API.</p>
+<p>The new operations include:</p>
+<ul>
+<li><strong>open/close</strong> (File)</li>
+<li><strong>read/write</strong> (File)</li>
+<li><strong>copyFile/copyDirectory</strong> (File / Directory)</li>
+<li><strong>rename</strong> (File / Directory)</li>
+<li><strong>removeFile/removeEmptyDirectory</strong>: (File / Directory)</li>
+</ul>
+<p>Eventually <code>AsyncFileRead</code> / <code>AsyncFileWrite</code> will be renamed to something like <code>AsyncPipeRead</code> / <code>AsyncPipeWrite</code>, losing their threading support needed for buffered files, now that dedicated fs read / write operation exist.</p>
+<p>Under the hood, this leverages platform-specific async APIs:</p>
+<ul>
+<li><code>io_uring</code> on Linux</li>
+<li><code>IOCP</code> (I/O Completion Ports) on Windows.</li>
+</ul>
+<p>The abstraction handles the complexity of these very different APIs while providing a consistent interface.</p>
+<p>Here&#39;s an example (extracted from the test suite) on how it&#39;s meant to be used:</p>
+<a href="/images/2025-06-30-SaneCppLibrariesUpdate/SCAsyncFileSystemOperation.png" target="_blank">
+<img src="/images/2025-06-30-SaneCppLibrariesUpdate/SCAsyncFileSystemOperation.png">
+</a>
+
+<p>Detailed list of commits:</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/cf2dac7">Async: Add AsyncFileSystemOperation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/5eea13c">Async: Add &quot;open&quot; async file system operation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1656732">Async: Add &quot;close&quot; async file system operation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/3eb4d4e">Async: Add &quot;read&quot; async file system operation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/1656732">Async: Add &quot;write&quot; async file system operation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/04a77a1">Async: Add &quot;copyFile&quot; async file system operation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/427a70c">Async: Add &quot;rename&quot; async file system operation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/8033b48">Async: Add &quot;removeFile&quot; async file system operation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/427a70c">Async: Add &quot;removeDirectory&quot; async file system operation</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/4bee0c0">Async: Add &quot;copyDirectory&quot; async file system operation</a></li>
+</ul>
+<h1 id="async-udp-socket-operations">Async UDP Socket Operations</h1>
+<p>New async operations for UDP sockets have been added: <code>sendTo</code> and <code>receiveFrom</code> for unconnected sockets. </p>
+<p>This is particularly useful for UDP networking scenarios where you need to send/receive from multiple endpoints.</p>
+<p>The implementation handles the platform differences elegantly:</p>
+<ul>
+<li><strong>Linux</strong>: Uses <code>io_uring</code> with <code>IORING_OP_SENDMSG</code> and <code>IORING_OP_RECVMSG</code></li>
+<li><strong>Windows</strong>: Uses <code>IOCP</code> with <code>WSASendTo</code> and <code>WSARecvFrom</code></li>
+</ul>
+<p>Here&#39;s how the async sendTo operation looks in practice:
+<a href="/images/2025-06-30-SaneCppLibrariesUpdate/SCAsyncSendTo.jpg" target="_blank">
+<img src="/images/2025-06-30-SaneCppLibrariesUpdate/SCAsyncSendTo.jpg">
+</a></p>
+<p>And the corresponding receiveFrom operation:
+<a href="/images/2025-06-30-SaneCppLibrariesUpdate/SCAsyncReceiveFrom.jpg" target="_blank">
+<img src="/images/2025-06-30-SaneCppLibrariesUpdate/SCAsyncReceiveFrom.jpg">
+</a></p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/7a728f2">Async: Add sendTo and receiveFrom requests for unconnected sockets</a></li>
+</ul>
+<h1 id="memory-library-split">Memory Library Split</h1>
+<p>One important change this mont is the split of memory management components from the Foundation library into a dedicated Memory library.</p>
+<p>The goal has been isolating <code>Segment</code>, <code>Buffer</code>, <code>Globals</code>, and <code>VirtualMemory</code> - all the components that perform dynamic allocation.</p>
+<p>This change brings much clearer dependency boundaries. Now if something depends only on Foundation, you can be certain it doesn&#39;t perform any dynamic allocation. This is particularly important for embedded systems, low-level libraries, or any code that needs to avoid heap allocation.</p>
+<p>The split involved moving 46 files and updating countless include statements across the codebase. 
+While this was a slighltly distrupting refactoring effort, it makes the library architecture much more predictable and easier to reason about.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/07a30bd">Memory: Split Segment, Buffer, Globals and VirtualMemory out of Foundation</a></li>
+</ul>
+<h1 id="filesystemiterator-and-filesystemwatcher-dependency-cleanup">FileSystemIterator and FileSystemWatcher Dependency Cleanup</h1>
+<p>This month saw significant work on cleaning up the dependency graph, which demonstrates the commitment to the <a href="/SaneCppLibraries/guides/principles/">Sane C++ Libraries principles</a>.</p>
+<p><code>FileSystemWatcher</code> and <code>FileSystemIterator</code> have been cleaned up to remove unnecessary dependencies on <code>Strings</code> and <code>Containers</code>, making the dependency graph cleaner and more predictable.</p>
+<p>As part of this cleanup, <code>FileSystemIterator</code> now requires you to pass in a fixed span of <code>FileSystemIterator::FolderState</code> that the iterator will use, avoiding any internal allocation.</p>
+<p>Also <code>FileSystemWatcher</code> got the <em>no allocation</em> treatment with the only exceptionon Linux where it&#39;s still doing a small (single) allocation holding paths for watching sub-directories (in case of recursive watch).
+One could tecnically request the span of memory to use to the caller but maybe it&#39;s not great to bend the API for all other backends just for this one specific Linux difference. This topic will be re-visited in the future eventually maybe providing some hooks to remove also this very last allocation.</p>
+<p>This kind of architectural hygiene is crucial for maintaining the &quot;bloat free&quot; and &quot;easy to integrate&quot; principles - when libraries have minimal, clear dependencies, they&#39;re much easier to understand, test, and integrate into existing projects!</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/2f59c19">FileSystemWatcher: Remove dependency from Strings, Containers and FileSystemIterator</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/7b743ee">FileSystemIterator: Remove dependency from Strings and Containers</a></li>
+</ul>
+<h1 id="foundation">Foundation</h1>
+<p>A new <code>SC::StringViewData</code> class has been added to <code>Foundation</code> and it can be used in place of <code>SC::StringView</code> when parsing is not needed.</p>
+<p>It&#39;s a non-owning view over a string and the most common use case is to pass it in and out of OS API as is for file system paths.
+As it holds also the encoding, some libraries will convert the string in some internal buffer before passing it to OS api.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/5ee30f6">Foundation: Add StringViewData</a></li>
+</ul>
+<h1 id="socket">Socket</h1>
+<p>Added methods to shutdown sockets and get string representations of SocketIPAddress.</p>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/3e036b5">Socket: Add method to shutdown sockets</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/3271b9a">Socket: Add method to return SocketIPAddress string representation</a></li>
+</ul>
+<h1 id="other-improvements">Other improvements</h1>
+<ul>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/94c8849">Algorithms: Add contains and output found index from findIf</a></li>
+<li><a href="https://github.com/Pagghiu/SaneCppLibraries/commit/c8e251b">File: Fix infinite loop on FileDescriptor::write (Windows)</a></li>
+</ul>
+</div> </article>  </div> <aside class="blog-toc" aria-label="Article sections" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Content</strong> <nav data-astro-cid-4dqtj3le> <a href="#section-0" data-astro-cid-4dqtj3le>Sane C++ June 25</a><a href="#async-file-system-operations" data-astro-cid-4dqtj3le>Async File System Operations</a><a href="#async-udp-socket-operations" data-astro-cid-4dqtj3le>Async UDP Socket Operations</a><a href="#memory-library-split" data-astro-cid-4dqtj3le>Memory Library Split</a><a href="#filesystemiterator-and-filesystemwatcher-dependency-cleanup" data-astro-cid-4dqtj3le>FileSystemIterator and FileSystemWatcher Dependency Cleanup</a><a href="#foundation" data-astro-cid-4dqtj3le>Foundation</a><a href="#socket" data-astro-cid-4dqtj3le>Socket</a><a href="#other-improvements" data-astro-cid-4dqtj3le>Other improvements</a> </nav> </aside> </div> </main> <footer class="blog-footer" data-astro-cid-4dqtj3le> <div class="shell" data-astro-cid-4dqtj3le> <span data-astro-cid-4dqtj3le>© Stefano Cristiano</span> <a href="/feeds/all.atom.xml" data-astro-cid-4dqtj3le>Atom feed</a> </div> </footer> </body></html> 

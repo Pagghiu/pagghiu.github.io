@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-37fxchfa> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Await | Sane C++ Libraries</title><meta name="description" content="C++20 coroutine layer over Async"><meta property="og:title" content="Await | Sane C++ Libraries"><meta property="og:description" content="C++20 coroutine layer over Async"><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/SaneCppLibraries/libraries/await/"><link rel="canonical" href="https://pagghiu.github.io/SaneCppLibraries/libraries/await/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet"><script>
+      (() => {
+        const savedTheme = localStorage.getItem("sc-theme");
+        const theme = savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.Bgq02xfL.css">
+<style>.maturity-badge[data-astro-cid-blexnnyn]{display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .75rem;border-radius:8px;border:1px solid var(--border);background:#ffffff0a;color:var(--muted-strong);font-size:.82rem;font-weight:700}.maturity-badge[data-astro-cid-blexnnyn].strong{padding:.52rem .9rem;border-color:color-mix(in srgb,var(--badge-color) 35%,var(--border));background:color-mix(in srgb,var(--badge-color) 18%,transparent);color:color-mix(in srgb,var(--badge-color) 28%,var(--text));box-shadow:inset 0 1px #ffffff14}.dot[data-astro-cid-blexnnyn]{width:.58rem;height:.58rem;border-radius:50%;background:var(--badge-color);box-shadow:0 0 .7rem color-mix(in srgb,var(--badge-color) 60%,transparent)}.draft[data-astro-cid-blexnnyn]{--badge-color: #ff6a7b}.mvp[data-astro-cid-blexnnyn]{--badge-color: #ffd166}.usable[data-astro-cid-blexnnyn]{--badge-color: #8deab0}.complete[data-astro-cid-blexnnyn]{--badge-color: #78daff}.unknown[data-astro-cid-blexnnyn]{--badge-color: #b5bfd3}
+</style>
+<link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<link rel="stylesheet" href="/_astro/_slug_.C7Nc6uu5.css"></head> <body data-astro-cid-37fxchfa> <header class="site-header" data-site-header data-astro-cid-37fxchfa> <div class="shell header-row" data-astro-cid-37fxchfa> <a class="brand" href="/SaneCppLibraries/" data-astro-cid-37fxchfa> <img class="logo-mark" src="/SaneCppLibraries/brand/sc-logo.svg" alt="Sane C++ Libraries logo" width="46" height="46" loading="eager" data-astro-cid-yykneotp>  <span data-astro-cid-37fxchfa> <strong data-astro-cid-37fxchfa>Sane C++ Libraries</strong> <small data-astro-cid-37fxchfa> <span data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</span> </small> </span> </a> <div class="nav-cluster" data-nav-cluster data-astro-cid-37fxchfa> <nav class="desktop-nav" aria-label="Primary" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a><a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a><a href="/SaneCppLibraries/skills/" data-astro-cid-37fxchfa>Skills</a><a href="https://pagghiu.github.io" target="_blank" rel="noreferrer" data-astro-cid-37fxchfa>Blog</a><a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a><a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a><a href="/SaneCppLibraries/community/" data-astro-cid-37fxchfa>Community</a> </nav> <div class="header-actions" data-astro-cid-37fxchfa> <button class="search-trigger" type="button" data-search-open data-astro-cid-otpdt6jm> <span data-astro-cid-otpdt6jm>Search the site</span> <kbd data-astro-cid-otpdt6jm>/</kbd> </button> <dialog class="search-dialog panel" data-search-dialog data-pagefind-base="/" data-astro-cid-otpdt6jm> <form method="dialog" class="search-shell" data-astro-cid-otpdt6jm> <div class="search-header" data-astro-cid-otpdt6jm> <input type="search" name="q" placeholder="Search libraries, guides, blog, reference..." autocomplete="off" data-search-input data-astro-cid-otpdt6jm> <button type="submit" class="button" data-astro-cid-otpdt6jm>Close</button> </div> <div class="search-results" data-search-results data-astro-cid-otpdt6jm></div> </form> </dialog> <script>
+  const dialog = document.querySelector("[data-search-dialog]");
+  const openButton = document.querySelector("[data-search-open]");
+  const input = document.querySelector("[data-search-input]");
+  const results = document.querySelector("[data-search-results]");
+  const searchBase = dialog?.dataset.pagefindBase || "/";
+  let pagefind;
+
+  async function loadPagefind() {
+    if (!pagefind) {
+      pagefind = await import(`${searchBase}pagefind/pagefind.js`);
+    }
+    return pagefind;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  async function runSearch(query) {
+    if (!results) return;
+    if (!query.trim()) {
+      results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+      return;
+    }
+    try {
+      const pagefindApi = await loadPagefind();
+      const search = await pagefindApi.search(query);
+      const items = await Promise.all(search.results.slice(0, 8).map((item) => item.data()));
+      results.innerHTML = items.length
+        ? items
+            .map(
+              (item) => `
+                <a class="search-result" href="${escapeHtml(item.url)}">
+                  <strong>${escapeHtml(item.meta.title ?? item.url)}</strong>
+                  <span>${item.excerpt ?? ""}</span>
+                </a>`
+            )
+            .join("")
+        : '<p class="copy-muted">No results yet. Try a library name, guide, or feature.</p>';
+    } catch (error) {
+      console.warn("Pagefind search failed", error);
+      results.innerHTML = '<p class="copy-muted">Search index is not available. Run a production build before testing search locally.</p>';
+    }
+  }
+
+  function openSearch() {
+    dialog?.showModal();
+    results.innerHTML = '<p class="copy-muted">Type to search across libraries, guides, skills, and generated reference.</p>';
+    setTimeout(() => input?.focus(), 20);
+  }
+
+  openButton?.addEventListener("click", openSearch);
+  input?.addEventListener("input", (event) => runSearch(event.currentTarget.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && !event.metaKey && !event.ctrlKey) {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape" && dialog?.open) {
+      dialog.close();
+    }
+  });
+</script>  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  <a class="button primary" href="https://github.com/Pagghiu/SaneCppLibraries" data-astro-cid-37fxchfa>View GitHub</a> </div> </div> <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open navigation" data-astro-cid-37fxchfa> <span class="material-symbols-outlined" aria-hidden="true" data-astro-cid-37fxchfa>menu</span> </button> </div> </header> <main class="site-main" data-astro-cid-37fxchfa> <div class="site-main-shell" data-astro-cid-37fxchfa> <aside class="docs-sidebar" aria-label="Sane C++ documentation" data-astro-cid-qrwn6rcr> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Libraries</span> <span class="count" data-astro-cid-qrwn6rcr>31</span> </summary> <nav aria-label="Libraries" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/" data-astro-cid-qrwn6rcr>Library index</a> <a href="/SaneCppLibraries/libraries/async/" data-astro-cid-qrwn6rcr> Async </a><a href="/SaneCppLibraries/libraries/async-fibers/" data-astro-cid-qrwn6rcr> AsyncFibers </a><a href="/SaneCppLibraries/libraries/async-streams/" data-astro-cid-qrwn6rcr> Async Streams </a><a class="active" href="/SaneCppLibraries/libraries/await/" aria-current="page" data-astro-cid-qrwn6rcr> Await </a><a href="/SaneCppLibraries/libraries/containers/" data-astro-cid-qrwn6rcr> Containers </a><a href="/SaneCppLibraries/libraries/containers-reflection/" data-astro-cid-qrwn6rcr> Containers Reflection </a><a href="/SaneCppLibraries/libraries/cryptography/" data-astro-cid-qrwn6rcr> Cryptography </a><a href="/SaneCppLibraries/libraries/fibers/" data-astro-cid-qrwn6rcr> Fibers </a><a href="/SaneCppLibraries/libraries/file/" data-astro-cid-qrwn6rcr> File </a><a href="/SaneCppLibraries/libraries/file-system/" data-astro-cid-qrwn6rcr> File System </a><a href="/SaneCppLibraries/libraries/file-system-iterator/" data-astro-cid-qrwn6rcr> File System Iterator </a><a href="/SaneCppLibraries/libraries/file-system-watcher/" data-astro-cid-qrwn6rcr> File System Watcher </a><a href="/SaneCppLibraries/libraries/foundation/" data-astro-cid-qrwn6rcr> Foundation </a><a href="/SaneCppLibraries/libraries/hashing/" data-astro-cid-qrwn6rcr> Hashing </a><a href="/SaneCppLibraries/libraries/http/" data-astro-cid-qrwn6rcr> Http </a><a href="/SaneCppLibraries/libraries/http-client/" data-astro-cid-qrwn6rcr> Http Client </a><a href="/SaneCppLibraries/libraries/https/" data-astro-cid-qrwn6rcr> Https </a><a href="/SaneCppLibraries/libraries/json/" data-astro-cid-qrwn6rcr> Json </a><a href="/SaneCppLibraries/libraries/memory/" data-astro-cid-qrwn6rcr> Memory </a><a href="/SaneCppLibraries/libraries/plugin/" data-astro-cid-qrwn6rcr> Plugin </a><a href="/SaneCppLibraries/libraries/process/" data-astro-cid-qrwn6rcr> Process </a><a href="/SaneCppLibraries/libraries/reflection/" data-astro-cid-qrwn6rcr> Reflection </a><a href="/SaneCppLibraries/libraries/serialization-binary/" data-astro-cid-qrwn6rcr> Serialization Binary </a><a href="/SaneCppLibraries/libraries/serialization-text/" data-astro-cid-qrwn6rcr> Serialization Text </a><a href="/SaneCppLibraries/libraries/serial-port/" data-astro-cid-qrwn6rcr> SerialPort </a><a href="/SaneCppLibraries/libraries/socket/" data-astro-cid-qrwn6rcr> Socket </a><a href="/SaneCppLibraries/libraries/strings/" data-astro-cid-qrwn6rcr> Strings </a><a href="/SaneCppLibraries/libraries/testing/" data-astro-cid-qrwn6rcr> Testing </a><a href="/SaneCppLibraries/libraries/threading/" data-astro-cid-qrwn6rcr> Threading </a><a href="/SaneCppLibraries/libraries/time/" data-astro-cid-qrwn6rcr> Time </a><a href="/SaneCppLibraries/libraries/tls/" data-astro-cid-qrwn6rcr> Tls </a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Experimental</span><span class="count" data-astro-cid-qrwn6rcr>5</span></summary> <nav aria-label="Experimental" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#experimental" data-astro-cid-qrwn6rcr>Experimental policy and index</a> <a href="/SaneCppLibraries/experimental/async-execution/" data-astro-cid-qrwn6rcr>AsyncExecution</a><a href="/SaneCppLibraries/experimental/json-tree/" data-astro-cid-qrwn6rcr>JsonTree</a><a href="/SaneCppLibraries/experimental/live/" data-astro-cid-qrwn6rcr>Sane C++ Live</a><a href="/SaneCppLibraries/experimental/tls-network-framework/" data-astro-cid-qrwn6rcr>Network.framework TLS and HTTPS validation</a><a href="/SaneCppLibraries/experimental/wire/" data-astro-cid-qrwn6rcr>Sane Wire</a> </nav> </details> <details data-default-open="false" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr><span data-astro-cid-qrwn6rcr>Deprecated</span><span class="count" data-astro-cid-qrwn6rcr>3</span></summary> <nav aria-label="Deprecated" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/libraries/#deprecated" data-astro-cid-qrwn6rcr>Deprecated library index</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/FoundationExtra.md" data-astro-cid-qrwn6rcr>Foundation Extra ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/ReflectionAuto.md" data-astro-cid-qrwn6rcr>Reflection Auto ↗</a><a href="https://github.com/Pagghiu/SaneCppLibraries/blob/main/Extra/Deprecated/Documentation/SerializationBinaryTypeErased.md" data-astro-cid-qrwn6rcr>Serialization Binary Type Erased ↗</a> </nav> </details> <details open data-default-open="true" data-astro-cid-qrwn6rcr> <summary data-astro-cid-qrwn6rcr> <span data-astro-cid-qrwn6rcr>Guides</span> <span class="count" data-astro-cid-qrwn6rcr>14</span> </summary> <nav aria-label="Guides" data-astro-cid-qrwn6rcr> <a href="/SaneCppLibraries/guides/" data-astro-cid-qrwn6rcr>Guide index</a> <a href="/SaneCppLibraries/guides/building-user/" data-astro-cid-qrwn6rcr> Building (User) </a><a href="/SaneCppLibraries/guides/examples/" data-astro-cid-qrwn6rcr> Examples </a><a href="/SaneCppLibraries/guides/build/" data-astro-cid-qrwn6rcr> SC::Build </a><a href="/SaneCppLibraries/guides/build-external/" data-astro-cid-qrwn6rcr> SC::Build (External use) </a><a href="/SaneCppLibraries/guides/package/" data-astro-cid-qrwn6rcr> SC::Package </a><a href="/SaneCppLibraries/guides/format/" data-astro-cid-qrwn6rcr> SC::Format </a><a href="/SaneCppLibraries/guides/tools/" data-astro-cid-qrwn6rcr> Tools </a><a href="/SaneCppLibraries/guides/platforms/" data-astro-cid-qrwn6rcr> Platforms </a><a href="/SaneCppLibraries/guides/tests/" data-astro-cid-qrwn6rcr> Tests </a><a href="/SaneCppLibraries/guides/faq/" data-astro-cid-qrwn6rcr> FAQ </a><a href="/SaneCppLibraries/guides/principles/" data-astro-cid-qrwn6rcr> Principles </a><a href="/SaneCppLibraries/guides/building-contributor/" data-astro-cid-qrwn6rcr> Building (Contributor) </a><a href="/SaneCppLibraries/guides/coding-style/" data-astro-cid-qrwn6rcr> Coding Style </a><a href="/SaneCppLibraries/guides/tls-https-draft-policy/" data-astro-cid-qrwn6rcr> TLS And HTTPS Support Policy </a> </nav> </details> </aside> <script type="module">const t=window.matchMedia("(max-width: 1100px)"),s=document.querySelectorAll(".docs-sidebar details"),a=()=>{s.forEach(e=>{e.open=t.matches?!1:e.dataset.defaultOpen==="true"})};a();t.addEventListener("change",a);</script>  <div class="site-content" data-astro-cid-37fxchfa>  <section class="docs-layout" data-astro-cid-7c432cc5> <details class="mobile-context-nav" data-astro-cid-7c432cc5> <summary data-astro-cid-7c432cc5>On this page</summary> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md144">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md145">When Await Fits</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md146">The Programming Model</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md147">Coroutine Frame Allocation</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md148">Structured and Background Tasks</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md149">Cancellation and Lifetime</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md150">I/O Shape</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md151">Examples</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md152">Platform and Build Boundaries</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md153">API Reference</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md154">Status</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md155">Blog</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md156">Roadmap</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md157">Statistics</a>
+  </li>
+</ul>
+</div></div> </details> <div class="library-main" data-astro-cid-7c432cc5> <section class="page-hero library-hero" data-astro-cid-7c432cc5> <div class="library-heading" data-astro-cid-7c432cc5> <div class="eyebrow" data-astro-cid-7c432cc5>Library</div> <h1 data-astro-cid-7c432cc5>Await</h1> <p data-astro-cid-7c432cc5>C++20 coroutine layer over Async</p> <span class="maturity-badge mvp strong" data-astro-cid-blexnnyn> <span class="dot" data-astro-cid-blexnnyn></span> <span data-astro-cid-blexnnyn>MVP</span> </span>  </div> </section> <section class="meta-grid" data-astro-cid-7c432cc5> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Dependencies</strong> <p class="dependency-links" data-astro-cid-7c432cc5> <a href="/SaneCppLibraries/libraries/async/" data-astro-cid-7c432cc5>Async</a> </p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Single file</strong> <p data-astro-cid-7c432cc5><a href="https://github.com/Pagghiu/SaneCppLibraries/releases/latest/download/SaneCppAwait.h" data-astro-cid-7c432cc5>Download release header</a></p> </div> <div class="card" data-astro-cid-7c432cc5> <strong data-astro-cid-7c432cc5>Reference</strong> <p data-astro-cid-7c432cc5><a href="/SaneCppLibraries/reference/doxygen/library_await.html" data-astro-cid-7c432cc5>Open generated API/docs</a></p> </div> </section> <article class="panel prose article doxygen-content" data-astro-cid-7c432cc5><div class="textblock"><p>🟨 C++20 coroutine layer over Async</p>
+<p><a href="https://github.com/Pagghiu/SaneCppLibraries/releases/latest/download/SaneCppAwait.h">SaneCppAwait.h</a> adds <code>co_await</code> syntax to <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a>. It is for workflows where callback state machines obscure the operation being performed, but where the explicit storage, lifetime, and error-handling rules of Sane C++ must remain visible.</p>
+<dl class="section warning"><dt>Warning</dt><dd>This library is currently <b>MVP / Experimental</b>. It covers useful <code>Async</code> workflows, but the API may still change as the coroutine model is refined. Use it for focused experiments and examples, not as a stable public API yet.</dd></dl>
+<h1><a class="anchor" id="autotoc_md144"></a>
+Dependencies</h1>
+<ul>
+<li>Dependencies: <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a></li>
+<li>All dependencies: <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a>, <a class="el" href="/SaneCppLibraries/libraries/file/">File</a>, <a class="el" href="/SaneCppLibraries/libraries/file-system/">FileSystem</a>, <a class="el" href="/SaneCppLibraries/libraries/socket/">Socket</a>, <a class="el" href="/SaneCppLibraries/libraries/threading/">Threading</a></li>
+</ul>
+<p><img src="/SaneCppLibraries/reference/doxygen/Await.svg" alt="Dependency Graph" style="pointer-events: none;" class="inline"/></p>
+<h1><a class="anchor" id="autotoc_md145"></a>
+When Await Fits</h1>
+<p>Choose <code>Await</code> when a sequence of asynchronous operations is easier to understand as ordinary control flow, you can use C++20 coroutines, and you want to keep using <code>AsyncEventLoop</code>. Coroutine functions return <code>AwaitTask</code>; awaited operations and coroutine completion return plain <code>Result</code>; additional outputs go into explicit caller-owned result objects.</p>
+<p><code>Await</code> is not a new I/O backend and does not make asynchronous work blocking. <code>AwaitEventLoop</code> wraps an existing caller-owned <code>AsyncEventLoop&amp;</code>. While a coroutine is suspended, that underlying loop still performs the work and resumes the coroutine from the completion callback. Callback-style <code>Async</code> requests and coroutine-style tasks can therefore share one loop during an incremental migration.</p>
+<p>Consider another layer when:</p>
+<ul>
+<li>the API must already be stable;</li>
+<li>the project cannot use C++20 coroutines;</li>
+<li>callbacks already express the workflow clearly—in that case <a class="el" href="/SaneCppLibraries/libraries/async/">Async</a> is the smaller layer;</li>
+<li>stackful synchronous-looking code is preferred and fixed task stacks are acceptable—in that case <a class="el" href="/SaneCppLibraries/libraries/async-fibers/">AsyncFibers</a> makes a different tradeoff.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md146"></a>
+The Programming Model</h1>
+<p>The compiler generates the coroutine state machine, but does not take ownership decisions away from the program:</p>
+<ul>
+<li><code>AwaitEventLoop</code> borrows an <code>AsyncEventLoop</code> and an opened <code>AwaitAllocator</code>;</li>
+<li>every coroutine frame is allocated explicitly through that allocator;</li>
+<li>sockets, file descriptors, buffers, output objects, wake-up objects, and child task objects remain stable while active;</li>
+<li><code>SC_CO_TRY(co_await operation)</code> propagates a failed <code>Result</code> with <code>co_return</code>;</li>
+<li>the owner drives progress with <code>run()</code>, <code>runOnce()</code>, or <code>runNoWait()</code> and explicitly drains or cancels work at shutdown.</li>
+</ul>
+<p>The following compiled test illustrates coroutine composition: two child tasks share the loop and caller-owned sockets, keep suspended state in their explicit coroutine frames, and are joined by a task group with fixed pointer storage. The client's reply buffer and result object remain owned by the calling scope. The surrounding test supplies the allocator, constructs and drives the event loop, and checks the root task's result.</p>
+<pre class="fragment shiki shiki-themes github-light catppuccin-mocha" style="background-color:#fff;--shiki-dark-bg:#1e1e2e;color:#24292e;--shiki-dark:#cdd6f4" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    static</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> AwaitTask</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> tinyEchoServer</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">AwaitEventLoop</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> const</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> SocketDescriptor</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> serverSocket</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">                                    SocketDescriptor</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> accepted</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        char</span><span style="color:#24292E;--shiki-dark:#CDD6F4">                     receiveBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">64</span><span style="color:#24292E;--shiki-dark:#9399B2">]</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> =</span><span style="color:#24292E;--shiki-dark:#9399B2"> {};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        AwaitSocketReceiveResult receiveResult</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">co_await</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">accept</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">serverSocket</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> accepted</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">co_await</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">receive</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">accepted</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> {receiveBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> sizeof</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">receiveBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span><span style="color:#24292E;--shiki-dark:#CDD6F4">}</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> receiveResult</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">co_await</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">sendAll</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">accepted</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> receiveResult</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#24292E;--shiki-dark:#CDD6F4">data</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        co_return</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> Result</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#005CC5;--shiki-dark:#FAB387">true</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    static</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> AwaitTask</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> tinyEchoClient</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">AwaitEventLoop</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> const</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> SocketDescriptor</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> client</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> SocketIPAddress</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> address</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">                                    Span</span><span style="color:#24292E;--shiki-dark:#9399B2">&#x3C;</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">char</span><span style="color:#24292E;--shiki-dark:#9399B2">></span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> receiveBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> AwaitSocketReceiveResult</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> reply</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        const</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> char</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> message[] </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#032F62;--shiki-dark:#A6E3A1"> "niche readable await"</span><span style="color:#24292E;--shiki-dark:#9399B2">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">co_await</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">connect</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> address</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">co_await</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">sendAll</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> {message</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> sizeof</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">message</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> -</span><span style="color:#005CC5;--shiki-dark:#FAB387"> 1</span><span style="color:#24292E;--shiki-dark:#CDD6F4">}</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">co_await</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">receive</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">client</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> receiveBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> reply</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        co_return</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> Result</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#005CC5;--shiki-dark:#FAB387">true</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">    static</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> AwaitTask</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> tinyEchoConversationOnce</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">AwaitEventLoop</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> await</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#D73A49;--shiki-dark:#CBA6F7"> const</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> SocketDescriptor</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> serverSocket</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">                                              const</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> SocketDescriptor</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> client</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> SocketIPAddress</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> address</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">                                              SocketDescriptor</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> accepted</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic"> Span</span><span style="color:#24292E;--shiki-dark:#9399B2">&#x3C;</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">char</span><span style="color:#24292E;--shiki-dark:#9399B2">></span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> replyBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#F9E2AF;--shiki-dark-font-style:italic">                                              AwaitSocketReceiveResult</span><span style="color:#D73A49;--shiki-dark:#94E2D5">&#x26;</span><span style="color:#E36209;--shiki-light-font-style:inherit;--shiki-dark:#EBA0AC;--shiki-dark-font-style:italic"> reply</span><span style="color:#24292E;--shiki-dark:#9399B2">)</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        AwaitTask server     </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> tinyEchoServer</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">await</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> serverSocket</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> accepted</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        AwaitTask clientTask </span><span style="color:#D73A49;--shiki-dark:#94E2D5">=</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> tinyEchoClient</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">await</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> client</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> address</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> replyBuffer</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> reply</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        AwaitTask</span><span style="color:#D73A49;--shiki-dark:#94E2D5">*</span><span style="color:#24292E;--shiki-dark:#CDD6F4">     storage</span><span style="color:#24292E;--shiki-dark:#9399B2">[</span><span style="color:#005CC5;--shiki-dark:#FAB387">2</span><span style="color:#24292E;--shiki-dark:#9399B2">]</span><span style="color:#D73A49;--shiki-dark:#94E2D5"> =</span><span style="color:#24292E;--shiki-dark:#9399B2"> {};</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4">        AwaitTaskGroup </span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">group</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">await</span><span style="color:#24292E;--shiki-dark:#9399B2">,</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> storage</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">group</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">spawn</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">server</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">group</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">spawn</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#24292E;--shiki-dark:#CDD6F4">clientTask</span><span style="color:#24292E;--shiki-dark:#9399B2">));</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">        SC_CO_TRY</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#D73A49;--shiki-dark:#CBA6F7">co_await</span><span style="color:#24292E;--shiki-dark:#CDD6F4"> group</span><span style="color:#24292E;--shiki-dark:#9399B2">.</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic">waitAll</span><span style="color:#24292E;--shiki-dark:#9399B2">());</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#CDD6F4"> </span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#CBA6F7">        co_return</span><span style="color:#6F42C1;--shiki-light-font-style:inherit;--shiki-dark:#89B4FA;--shiki-dark-font-style:italic"> Result</span><span style="color:#24292E;--shiki-dark:#9399B2">(</span><span style="color:#005CC5;--shiki-dark:#FAB387">true</span><span style="color:#24292E;--shiki-dark:#9399B2">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#9399B2">    }</span></span></code></pre><p>The result spans produced by receive and read operations point into the supplied buffers. Inspect or copy those results before the buffers go out of scope.</p>
+<h1><a class="anchor" id="autotoc_md147"></a>
+Coroutine Frame Allocation</h1>
+<p><code>AwaitAllocator</code> is mandatory; there is no hidden standard allocation fallback. The recommended mode is <code>createFixed(Span&lt;char&gt;)</code>, which allocates and releases individual coroutine frames inside caller-provided storage. <code>AwaitAllocatorStatistics</code> reports current and peak use, the largest successful request, and allocation failures, so a workflow can be measured and its arena sized with deliberate concurrency headroom.</p>
+<p>Three explicit opt-in modes exist for integration work:</p>
+<ul>
+<li><code>createVirtual()</code> reserves virtual address space and commits pages lazily;</li>
+<li><code>createMalloc()</code> performs a <code>malloc()</code> / <code>free()</code> pair per allocation;</li>
+<li><code>createPolymorphic()</code> delegates to a caller-provided <code>AwaitAllocatorInterface</code>.</li>
+</ul>
+<p>These modes are visible policy choices, not transparent fallbacks. A completed task can retain its frame until its <code>AwaitTask</code> is destroyed or cleared from a registry, so arena sizing must account for both active concurrency and completed-but-owned tasks. Current examples use fixed arenas in the 8–20 KiB range and expose allocator diagnostics; those numbers are examples, not portable guarantees about coroutine frame size.</p>
+<h1><a class="anchor" id="autotoc_md148"></a>
+Structured and Background Tasks</h1>
+<p>For one child, <code>spawnAndWait()</code> starts and joins an existing <code>AwaitTask</code>. For several related children, <code>AwaitTaskGroup</code> stores task pointers in caller-provided storage and offers <code>spawn()</code>, <code>spawnAll()</code>, <code>waitAll()</code>, and <code>waitAny()</code>. Its structured defaults cancel active children when a waiting parent is cancelled and cancel remaining siblings after <code>waitAny()</code> finds a winner.</p>
+<p>Escape-hatch policies (<code>LeaveChildrenRunning</code> and <code>LeaveRemainingRunning</code>) are available only for owners that can prove the child storage outlives the waiter. Result aggregation is likewise bounded: <code>collectResults()</code> writes into supplied storage, while <code>summarizeResults()</code> returns counts and the first failure without allocating.</p>
+<p><code>AwaitTaskRegistry</code> handles genuinely detached or background tasks with fixed caller-provided slots. The registry owns bookkeeping, not coroutine frames. Shutdown remains explicit: cancel or drain active tasks, run the loop so cancellation can complete, then clear completed slots. There is intentionally no destructor that hides a fallible cancel-and-drain sequence.</p>
+<h1><a class="anchor" id="autotoc_md149"></a>
+Cancellation and Lifetime</h1>
+<p>Cancellation is cooperative. When possible, the active awaiter asks its underlying <code>AsyncRequest</code> to stop and resumes with <code>AwaitCancelledResult()</code>; <code>AwaitIsCancelled()</code> distinguishes that result from ordinary failure. If completion has already won the race, the normal completion result remains. Cancelling a completed task succeeds without replacing its result.</p>
+<p>Destroying an active <code>AwaitTask</code> is an assert-release programming error. During callback unwinding, destruction of a completed child frame is deferred until the event-loop run call returns, keeping embedded <code>AsyncRequest</code> state alive through lower-level teardown without allocating.</p>
+<p>Thread-pool-backed file and filesystem operations are also cooperative: once work is executing on a worker, completion may arrive before a stop request takes effect. This is an important distinction from preemptive cancellation.</p>
+<h1><a class="anchor" id="autotoc_md150"></a>
+I/O Shape</h1>
+<p>Awaiters fall into two useful categories.</p>
+<p>Direct wrappers preserve one lower-level operation: <code>send()</code> may send only part of a stream buffer, <code>receive()</code> may return any non-empty prefix, and <code>fileRead()</code> may read fewer bytes than requested. They are appropriate when the caller wants to own the loop or protocol policy.</p>
+<p>Bounded convenience helpers repeat an operation without introducing hidden storage: <code>sendAll()</code> sends the complete caller span, <code>receiveExact()</code> fills a buffer or reports a partial result on disconnect, <code>receiveLine()</code> finds <code>\n</code> in a fixed buffer and trims a preceding <code>\r</code>, and <code>fileReadUntilFullOrEOF()</code> fills a supplied buffer or stops at EOF. <code>fileWrite()</code> already writes its supplied single or scatter/gather buffers fully. For portable offset-write examples, prefer one contiguous buffer; scatter/gather writes combined with explicit offsets remain backend-sensitive.</p>
+<p>The current surface covers timers; IP and Unix-domain stream and datagram sockets; loop wake-ups; files and POSIX file readiness; selected thread-pool filesystem operations; process exit and one-shot signals; thread-pool work; child tasks, groups, registries, and timeouts. <code>SerialDescriptor</code> can use the file awaiters because <code>Async</code> models serial I/O as file reads and writes.</p>
+<p>Filesystem watching is deliberately not another one-shot <code>AwaitEventLoop</code> method. A watcher produces a long-lived event stream, so a future coroutine integration is likely to need an explicit caller-owned adapter with bounded event storage and overflow semantics—closer to a channel than to the request-shaped awaiters currently in this library.</p>
+<h1><a class="anchor" id="autotoc_md151"></a>
+Examples</h1>
+<p>The examples under <code>Examples/</code> are small complete programs rather than isolated API demonstrations:</p>
+<ul>
+<li><code>AwaitEcho</code>, <code>AwaitDatagramPing</code>, and <code>AwaitLineProtocol</code> cover stream and datagram protocols;</li>
+<li><code>AwaitTaskGroupFiles</code>, <code>AwaitFirstResponse</code>, <code>AwaitDeadline</code>, and <code>AwaitBackgroundJobs</code> cover task ownership, fan-out, racing, timeouts, and detached work;</li>
+<li><code>AwaitFilePatch</code>, <code>AwaitManifestPreview</code>, and <code>AwaitFileCourier</code> cover file I/O and file-to-socket transfer;</li>
+<li><code>AwaitBackgroundDigest</code> and <code>AwaitProcessExitCodes</code> cover thread-pool work and process waiting;</li>
+<li><code>AwaitCallbackBridge</code> demonstrates callback-style <code>Async</code> and coroutine-style <code>Await</code> sharing one loop;</li>
+<li><code>AwaitConfigReload</code>, <code>AwaitThreadWakeUp</code>, and <code>AwaitServiceProbe</code> combine the primitives into application-shaped workflows and expose shutdown or allocator concerns.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md152"></a>
+Platform and Build Boundaries</h1>
+<p>The default path uses the standard <code>&lt;coroutine&gt;</code> header with exceptions disabled. <code>SCAwaitTest</code> is separate from <code>SCTest</code> because normal Await tests and examples enable C++20 and standard C++ headers. Await itself still has no Memory library dependency because frame storage is supplied through <code>AwaitAllocator</code>.</p>
+<p>A narrow strict-no-stdlib path exists behind <code>SC_AWAIT_ENABLE_NO_STDLIB_COROUTINE=1</code>. Its compiler-facing coroutine shim is tested by <code>SCAwaitCoroutineShimTest</code>, but normal examples do not use it yet. Full <code>SCTest</code> and single-file-library participation remain stability work.</p>
+<p><code>Await</code> inherits backend differences from <code>Async</code>. In particular, <code>filePoll()</code> supports suitable POSIX handles; on Windows it fails fast because ordinary <code>AsyncFileReadiness</code> is not exposed for those handles.</p>
+<h1><a class="anchor" id="autotoc_md153"></a>
+API Reference</h1>
+<p>The complete type and method reference is in <a class="el" href="/SaneCppLibraries/reference/doxygen/group__group__await.html">the Await API group</a>. Start with <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_await_event_loop.html">AwaitEventLoop</a>, <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_await_task.html">AwaitTask</a>, <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_await_allocator.html">AwaitAllocator</a>, <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_await_task_group.html">AwaitTaskGroup</a>, and <a class="el" href="/SaneCppLibraries/reference/doxygen/struct_s_c_1_1_await_task_registry.html">AwaitTaskRegistry</a>.</p>
+<h1><a class="anchor" id="autotoc_md154"></a>
+Status</h1>
+<p>🟨 MVP / Experimental</p>
+<p>The implemented surface is broad enough for realistic examples, but stability still depends on lifecycle hardening, especially ASan-covered teardown for thread-pool-backed operations and child-task destruction. Optional stream adapters should be added only after concrete workflows establish their storage and overflow semantics.</p>
+<h1><a class="anchor" id="autotoc_md155"></a>
+Blog</h1>
+<p>Some relevant blog posts are:</p>
+<ul>
+<li><a href="https://pagghiu.github.io/site/blog/2026-05-31-SaneCppLibrariesUpdate.html">May 2026 Update</a></li>
+<li><a href="https://pagghiu.github.io/site/blog/2026-09-30-SaneCppLibrariesUpdate.html">September 2026 Update</a></li>
+<li><a href="https://pagghiu.github.io/site/blog/2026-10-31-SaneCppLibrariesUpdate.html">October 2026 Update</a></li>
+</ul>
+<h1><a class="anchor" id="autotoc_md156"></a>
+Roadmap</h1>
+<p>🟨 MVP Follow-ups:</p>
+<ul>
+<li>Add only the next <code>Async</code> operations that have concrete examples or migration pressure.</li>
+<li>Add ASan-focused teardown coverage for thread-pool-backed awaiters and child-task destruction.</li>
+<li>Decide whether filesystem watcher integration should become an explicit stream/channel-style adapter.</li>
+<li>Continue tightening coroutine allocation portability, especially around member coroutine allocation discovery.</li>
+<li>Grow the no-stdlib coroutine shim from isolated probe coverage toward full Await coverage before moving <code>Await</code> into <code>SCTest</code>.</li>
+</ul>
+<h1><a class="anchor" id="autotoc_md157"></a>
+Statistics</h1>
+<p>LOC counts exclude comments. Library counts files physically under <code>Libraries/Await</code>. Single File counts <code>SaneCppAwait.h</code>. Standalone counts <code>SaneCppAwaitStandalone.h</code> and intentionally includes dependency payloads.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metric   </th><th class="markdownTableHeadNone">Header   </th><th class="markdownTableHeadNone">Source   </th><th class="markdownTableHeadNone">Sum    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Library   </td><td class="markdownTableBodyNone">1316   </td><td class="markdownTableBodyNone">3265   </td><td class="markdownTableBodyNone">4581    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Single File   </td><td class="markdownTableBodyNone">2030   </td><td class="markdownTableBodyNone">3427   </td><td class="markdownTableBodyNone">5457    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Standalone   </td><td class="markdownTableBodyNone">10715   </td><td class="markdownTableBodyNone">18895   </td><td class="markdownTableBodyNone">29610   </td></tr>
+</table></article> <section class="panel related-posts" aria-labelledby="related-posts-heading" data-astro-cid-7c432cc5> <h2 id="related-posts-heading" data-astro-cid-7c432cc5>Related blog posts</h2> <div class="related-links" data-astro-cid-7c432cc5> <a href="https://pagghiu.github.io/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🍁 Sane C++ October 26</a><a href="https://pagghiu.github.io/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🍂 Sane C++ September 26</a><a href="https://pagghiu.github.io/site/blog/2026-05-31-SaneCppLibrariesUpdate.html" target="_blank" rel="noreferrer" data-astro-cid-7c432cc5>🌸 Sane C++ May 26</a> </div> </section> </div> <aside class="context-rail" aria-label="Page context" data-astro-cid-7c432cc5> <div class="card context-panel" data-astro-cid-7c432cc5> <div class="generated-toc" aria-label="Page sections" data-astro-cid-7c432cc5><div class="toc"><h3>Table of Contents</h3>
+<ul>
+  <li class="level1">
+    <a href="#autotoc_md144">Dependencies</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md145">When Await Fits</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md146">The Programming Model</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md147">Coroutine Frame Allocation</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md148">Structured and Background Tasks</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md149">Cancellation and Lifetime</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md150">I/O Shape</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md151">Examples</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md152">Platform and Build Boundaries</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md153">API Reference</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md154">Status</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md155">Blog</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md156">Roadmap</a>
+  </li>
+  <li class="level1">
+    <a href="#autotoc_md157">Statistics</a>
+  </li>
+</ul>
+</div></div> </div> </aside> </section>  </div> </div> </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="shell footer-grid" data-astro-cid-37fxchfa> <div data-astro-cid-37fxchfa> <div class="eyebrow" data-astro-cid-37fxchfa>Platform Abstraction C++ Libraries</div> <h2 data-astro-cid-37fxchfa>Sane C++ Libraries</h2> <p class="copy-muted" data-astro-cid-37fxchfa>
+A compact set of independent libraries for building efficient programs with coding agents.
+</p> </div> <div class="footer-links" data-astro-cid-37fxchfa> <a href="/SaneCppLibraries/libraries/" data-astro-cid-37fxchfa>Libraries</a> <a href="/SaneCppLibraries/guides/" data-astro-cid-37fxchfa>Guides</a> <a href="/SaneCppLibraries/reference/" data-astro-cid-37fxchfa>Reference</a> <a href="/SaneCppLibraries/talks/" data-astro-cid-37fxchfa>Talks</a> <a href="https://github.com/Pagghiu/SaneCppLibraries/discussions" data-astro-cid-37fxchfa>Discussions</a> <a href="https://discord.gg/tyBfFp33Z6" data-astro-cid-37fxchfa>Discord</a> </div> </div> </footer> <script>
+  const siteHeader = document.querySelector("[data-site-header]");
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuIcon = menuToggle?.querySelector(".material-symbols-outlined");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = siteHeader?.classList.toggle("menu-open") ?? false;
+    menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    if (menuIcon) menuIcon.textContent = isOpen ? "close" : "menu";
+  });
+</script> </body></html> 

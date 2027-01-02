@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-4dqtj3le> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2️⃣ Years of Sane C++ Libraries</title><meta name="description" content="A look back at the second year of the Sane C++ Libraries project, highlighting a massive dependency cleanup, the &#34;No Allocations&#34; guarantee, single-file libraries, and much more."><meta property="og:title" content="2️⃣ Years of Sane C++ Libraries"><meta property="og:description" content="A look back at the second year of the Sane C++ Libraries project, highlighting a massive dependency cleanup, the &#34;No Allocations&#34; guarantee, single-file libraries, and much more."><meta property="og:type" content="website"><meta property="og:url" content="https://pagghiu.github.io/site/blog/2025-12-23-SaneCpp2Year.html/"><link rel="canonical" href="https://pagghiu.github.io/site/blog/2025-12-23-SaneCpp2Year.html/"><link rel="alternate" type="application/atom+xml" title="Sane Coding Blog" href="/feeds/all.atom.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;850&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><script type="module">(()=>{const e=localStorage.getItem("sc-theme"),t=e==="light"||e==="dark"?e:"dark";document.documentElement.dataset.theme=t})();</script><link rel="stylesheet" href="/_astro/index.CIXfjxd1.css">
+<style>.blog-post[data-astro-cid-r6jj2a6h]{min-width:0}.blog-post[data-astro-cid-r6jj2a6h] header[data-astro-cid-r6jj2a6h]{margin-bottom:2rem}time[data-astro-cid-r6jj2a6h]{display:block;margin-bottom:.65rem;color:color-mix(in srgb,var(--accent-cool) 70%,var(--muted));font-size:.82rem;font-weight:850;text-transform:uppercase}h1[data-astro-cid-r6jj2a6h]{margin:0 0 1.2rem;color:var(--text);font-size:clamp(2.7rem,7vw,4.6rem);line-height:1}header[data-astro-cid-r6jj2a6h] p[data-astro-cid-r6jj2a6h]{margin:1.4rem 0 0;color:var(--muted-strong);font-size:1.16rem;line-height:1.75}.post-hero-image[data-astro-cid-r6jj2a6h]{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2.45 / 1;margin:0;overflow:hidden;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface-strong)}.post-hero-image[data-astro-cid-r6jj2a6h] img[data-astro-cid-r6jj2a6h]{width:100%;height:100%;object-fit:contain}.blog-prose[data-astro-cid-r6jj2a6h]{color:var(--muted-strong)}.blog-prose[data-astro-cid-r6jj2a6h] img{max-height:72vh;object-fit:contain;border-radius:8px;margin:1.5rem auto}.blog-prose[data-astro-cid-r6jj2a6h] a{color:var(--link)}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo{margin:1.4rem 0;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-strong);overflow:hidden}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption{display:flex;flex-wrap:wrap;gap:.25rem 1rem;padding:.8rem 1rem;color:var(--accent-cool);font:700 1rem/1.5 JetBrains Mono,monospace}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo figcaption span{color:var(--text);font:600 1rem/1.5 system-ui,sans-serif}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre{margin:0;padding:1rem;border:0;border-block:1px solid var(--border);border-radius:0;font-size:clamp(.82rem,1.4vw,1rem);white-space:pre-wrap;overflow-wrap:anywhere}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo pre code{display:block;min-width:0;font-size:inherit;overflow-wrap:anywhere;line-height:1.6}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer{padding:.8rem 1rem;font-size:.98rem;line-height:1.5}.blog-prose[data-astro-cid-r6jj2a6h] .code-demo footer code{color:var(--accent-cool)}.blog-prose[data-astro-cid-r6jj2a6h] h1[id],.blog-prose[data-astro-cid-r6jj2a6h] h2[id],.blog-prose[data-astro-cid-r6jj2a6h] h3[id]{scroll-margin-top:6rem}@media(max-width:720px){h1[data-astro-cid-r6jj2a6h]{font-size:clamp(2.2rem,12vw,3.1rem)}.post-hero-image[data-astro-cid-r6jj2a6h]{aspect-ratio:2.45 / 1}}
+</style>
+<link rel="stylesheet" href="/_astro/index.JvRTTUI7.css"></head> <body class="blog-body" data-astro-cid-4dqtj3le> <header class="blog-header" data-astro-cid-4dqtj3le> <div class="shell blog-nav" data-astro-cid-4dqtj3le> <a class="blog-brand" href="/" data-astro-cid-4dqtj3le> <img src="/images/favicon.png" alt="" width="46" height="46" data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Sane Coding Blog</strong> <span data-astro-cid-4dqtj3le>Notes on Sane C++ Libraries and practical systems work.</span> </a> <div class="blog-actions" data-astro-cid-4dqtj3le> <nav aria-label="Primary" data-astro-cid-4dqtj3le> <a href="/" data-astro-cid-4dqtj3le>Blog</a> <a href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <a href="https://github.com/Pagghiu" data-astro-cid-4dqtj3le>GitHub</a> </nav> <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme" data-astro-cid-x3pjskd3> <span class="theme-icon" aria-hidden="true" data-astro-cid-x3pjskd3>◐</span> <span class="theme-label" data-astro-cid-x3pjskd3>Theme</span> </button> <script>
+  const themeStorageKey = "sc-theme";
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const button = document.querySelector("[data-theme-toggle]");
+    const label = button?.querySelector(".theme-label");
+    const icon = button?.querySelector(".theme-icon");
+    if (label) {
+      label.textContent = theme === "light" ? "Light" : "Dark";
+    }
+    if (icon) {
+      icon.textContent = theme === "light" ? "☀" : "☾";
+    }
+  }
+
+  function getInitialTheme() {
+    const saved = localStorage.getItem(themeStorageKey);
+    if (saved === "light" || saved === "dark") return saved;
+    return "dark";
+  }
+
+  applyTheme(getInitialTheme());
+
+  document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const next = current === "light" ? "dark" : "light";
+    localStorage.setItem(themeStorageKey, next);
+    applyTheme(next);
+  });
+</script>  </div> </div> </header> <main class="blog-main has-blog-sidebar" data-astro-cid-4dqtj3le> <div class="blog-frame" data-astro-cid-4dqtj3le> <aside class="blog-sidebar" aria-label="Blog navigation" data-astro-cid-4dqtj3le> <nav data-astro-cid-4dqtj3le> <strong data-astro-cid-4dqtj3le>Projects</strong> <a class="sidebar-link project-link" href="/SaneCppLibraries/" data-astro-cid-4dqtj3le>Sane C++ Libraries</a> <strong data-astro-cid-4dqtj3le>Blog</strong> <a class="sidebar-link" href="/site/blog/2026-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ December 26 </a><a class="sidebar-link" href="/site/blog/2026-12-23-SaneCpp3Year.html" data-astro-cid-4dqtj3le> 3️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2026-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 26 </a><a class="sidebar-link" href="/site/blog/2026-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍁 Sane C++ October 26 </a><a class="sidebar-link" href="/site/blog/2026-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 26 </a><a class="sidebar-link" href="/site/blog/2026-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 26 </a><a class="sidebar-link" href="/site/blog/2026-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ July 26 </a><a class="sidebar-link" href="/site/blog/2026-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 26 </a><a class="sidebar-link" href="/site/blog/2026-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 26 </a><a class="sidebar-link" href="/site/blog/2026-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌷 Sane C++ April 26 </a><a class="sidebar-link" href="/site/blog/2026-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 26 </a><a class="sidebar-link" href="/site/blog/2026-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🔌 Sane C++ February 26 </a><a class="sidebar-link" href="/site/blog/2026-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 26 </a><a class="sidebar-link" href="/site/blog/2025-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ December 25 </a><a class="sidebar-link active" href="/site/blog/2025-12-23-SaneCpp2Year.html" data-astro-cid-4dqtj3le> 2️⃣ Years of Sane C++ Libraries </a><a class="sidebar-link" href="/site/blog/2025-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 25 </a><a class="sidebar-link" href="/site/blog/2025-10-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌧️ Sane C++ October 25 </a><a class="sidebar-link" href="/site/blog/2025-09-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🍂 Sane C++ September 25 </a><a class="sidebar-link" href="/site/blog/2025-08-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 25 </a><a class="sidebar-link" href="/site/blog/2025-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 25 </a><a class="sidebar-link" href="/site/blog/2025-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 25 </a><a class="sidebar-link" href="/site/blog/2025-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 25 </a><a class="sidebar-link" href="/site/blog/2025-04-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 25 </a><a class="sidebar-link" href="/site/blog/2025-03-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 25 </a><a class="sidebar-link" href="/site/blog/2025-02-28-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 25 </a><a class="sidebar-link" href="/site/blog/2025-01-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 25 </a><a class="sidebar-link" href="/site/blog/2024-12-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☃️ Sane C++ December 24 </a><a class="sidebar-link" href="/site/blog/2024-12-23-SaneCpp1Year.html" data-astro-cid-4dqtj3le> 1️⃣ Year of Sane C++ </a><a class="sidebar-link" href="/site/blog/2024-11-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌫️ Sane C++ November 24 </a><a class="sidebar-link" href="/site/blog/2024-08-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌊 Sane C++ August 24 </a><a class="sidebar-link" href="/site/blog/2024-07-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🏖️ Sane C++ July 24 </a><a class="sidebar-link" href="/site/blog/2024-06-30-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☀️ Sane C++ June 24 </a><a class="sidebar-link" href="/site/blog/2024-05-31-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🌸 Sane C++ May 24 </a><a class="sidebar-link" href="/site/blog/2024-04-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 💤 Sane C++ April 24 </a><a class="sidebar-link" href="/site/blog/2024-03-27-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ☔️ Sane C++ March 24 </a><a class="sidebar-link" href="/site/blog/2024-02-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> 🎠 Sane C++ February 24 </a><a class="sidebar-link" href="/site/blog/2024-01-23-SaneCppLibrariesUpdate.html" data-astro-cid-4dqtj3le> ❄️ Sane C++ January 24 </a><a class="sidebar-link" href="/site/blog/2023-12-23-SaneCppLibrariesRelease.html" data-astro-cid-4dqtj3le> 🎉 Sane C++ Libraries </a> </nav> </aside> <div class="blog-content" data-astro-cid-4dqtj3le>  <article class="blog-post" data-astro-cid-r6jj2a6h> <header id="section-0" data-astro-cid-r6jj2a6h> <time datetime="2025-12-23" data-astro-cid-r6jj2a6h>2025-12-23</time> <h1 data-astro-cid-r6jj2a6h>2️⃣ Years of Sane C++ Libraries</h1> <figure class="post-hero-image" data-astro-cid-r6jj2a6h> <img src="/images/2025-12-23-SaneCpp2Year/article.svg" alt="" loading="eager" data-astro-cid-r6jj2a6h> </figure> <p data-astro-cid-r6jj2a6h>A look back at the second year of the Sane C++ Libraries project, highlighting a massive dependency cleanup, the &quot;No Allocations&quot; guarantee, single-file libraries, and much more.</p> </header> <div class="prose blog-prose" data-astro-cid-r6jj2a6h><p>Another year has passed, and it&#39;s time to celebrate the second anniversary of Sane C++ Libraries
+<a href="https://github.com/pagghiu/SaneCppLibraries">https://github.com/pagghiu/SaneCppLibraries</a>!<br>The journey continues toward the goal of providing simple, modern, and dependency-free C++ platform abstraction libraries for macOS, Windows, and Linux.</p>
+<p>The core principles remain the same:</p>
+<p>✅ Fast compile times<br>✅ Bloat free<br>✅ Simple and readable code<br>✅ Easy to integrate<br>⛔️ No C++ Standard Library / Exceptions / RTTI<br>⛔️ No third party build dependencies (prefer OS API)  </p>
+<p>This second year was defined by a relentless focus on architectural purity, developer experience, and delivering on the project&#39;s core promises in a tangible way.</p>
+<h2 id="the-great-cleanup">The Great Cleanup</h2>
+<p class="chapter">The "No Allocations" Guarantee</p>
+
+<p>The single most important achievement of this year was a massive dependency cleanup that culminated in making them single-file libraries with clean dependencies.</p>
+<p>Isn&#39;t this final clean internal dependency graph super cool? 😎</p>
+<a href="/images/2025-12-23-SaneCpp2year/2025-12-23-SaneCpp2Year-Dependencies.svg" target="_blank">
+<img src="/images/2025-12-23-SaneCpp2year/2025-12-23-SaneCpp2Year-Dependencies.svg">
+</a>
+
+<p>A powerful guarantee for most of the libraries has been gained too:<br><strong>No dynamic memory allocations.</strong></p>
+<p>As the official <code>README.md</code> now states:</p>
+<blockquote>
+<ul>
+<li>All libraries do not dynamically allocate memory (excluding <code>Memory</code> and <code>Containers</code>)</li>
+<li>All libraries are designed to work inside user-provided memory buffers.</li>
+<li>All libraries return error codes when running out of such memory buffers.</li>
+<li>Third-party container classes, including <code>std::</code> ones, are supported (see <code>InteropSTL</code> for an example).</li>
+<li><code>Memory</code> and <code>Containers</code> are fully optional and just provided for convenience.</li>
+</ul>
+</blockquote>
+<p>This was a multi-month effort that involved:</p>
+<ul>
+<li><strong>Splitting the <code>Memory</code> library (<a href="%7Bfilename%7D2025-06-30-SaneCppLibrariesUpdate.md">June</a>):</strong><br>All components responsible for dynamic allocation (<code>Segment</code>, <code>Buffer</code>, <code>VirtualMemory</code>) were moved from <code>Foundation</code> into their own dedicated library.<br>This created a clear architectural boundary.</li>
+<li><strong>Aggressive Refactoring (<a href="%7Bfilename%7D2025-07-31-SaneCppLibrariesUpdate.md">July</a>-<a href="%7Bfilename%7D2025-10-31-SaneCppLibrariesUpdate.md">October</a>):</strong><br>Guided by a new <a href="https://pagghiu.github.io/SaneCppLibraries/page_dependencies.html">automated dependency tracking system</a>, libraries like <code>File</code>, <code>Socket</code>, <code>Process</code>, <code>FileSystem</code>, and <code>FileSystemWatcher</code> were refactored to remove all dependencies on <code>Memory</code> or <code>Strings</code>.</li>
+<li><strong>&quot;Bring Your Own Containers&quot; (<a href="%7Bfilename%7D2025-10-31-SaneCppLibrariesUpdate.md">October</a>):</strong><br>To prove this wasn&#39;t about locking users in, the <code>InteropSTL</code> example was created to show how easily <code>std::string</code> and <code>std::vector</code> can be used with the libraries, thanks to the lightweight <code>IGrowableBuffer</code> interface.</li>
+</ul>
+<p>Now, if you use a library that doesn&#39;t depend on <code>Memory</code> (directly or indirectly), you have a compile-time guarantee that it performs no heap allocations.  </p>
+<h2 id="the-year-in-review">The Year in Review</h2>
+<p class="chapter">A Look Back at The Updates </p>
+
+<p>Beyond the architectural overhaul, the year was packed with new features and improvements.</p>
+<h3 id="async-evolution">🟨 Async Evolution</h3>
+<p class="chapter">Async all the things</p>
+
+<p>The async ecosystem has been refined consistently throughout the year:</p>
+<ul>
+<li><strong><code>AsyncStreams</code> (<a href="%7Bfilename%7D2024-12-31-SaneCppLibrariesUpdate.md">December</a>):</strong><br>Gained transform streams, demonstrated with an async ZLib compression stream.<br>It was later promoted to <strong>MVP</strong> status (August).</li>
+<li><strong><code>Async</code> Core (<a href="%7Bfilename%7D2025-01-31-SaneCppLibrariesUpdate.md">January</a>):</strong><br>The core event loop was refined with a large number of bug fixes and improvements, timers were improved, and the <code>SC::Function</code> object was optimized to save memory.  Significant effort has been spent trying to unify cancellation behaviors of the wildly different OS APIs.</li>
+<li><strong><code>AsyncSequence</code> (<a href="%7Bfilename%7D2025-05-31-SaneCppLibrariesUpdate.md">May</a>):</strong><br>A major quality-of-life improvement, allowing for easy chaining of async operations without complex callback nesting.</li>
+<li><strong><code>AsyncFileSystemOperation</code> (<a href="%7Bfilename%7D2025-06-30-SaneCppLibrariesUpdate.md">June</a>):</strong><br>A powerful new feature unifying a huge range of async file system operations (<code>copy</code>, <code>rename</code>, <code>remove</code>, etc.) under a single cross-platform API.</li>
+<li><strong>UDP Support (<a href="%7Bfilename%7D2025-06-30-SaneCppLibrariesUpdate.md">June</a>):</strong><br>Added <code>sendTo</code> and <code>receiveFrom</code> for unconnected UDP sockets.</li>
+<li><strong>Http Async Evolution (<a href="%7Bfilename%7D2025-11-30-SaneCppLibrariesUpdate.md">November</a>):</strong><br>Work on overhauling the <code>Http</code> library drove improvements in <code>AsyncStreams</code>, making it more flexible to handle externally managed buffers.</li>
+</ul>
+<a href="/images/2025-05-31-SaneCppLibrariesUpdate/SCAsyncSequence.png" target="_blank">
+<img src="/images/2025-05-31-SaneCppLibrariesUpdate/SCAsyncSequence.png">
+</a>
+
+<h3 id="memory-management-revolution-february-march">🧠 Memory Management Revolution (<a href="%7Bfilename%7D2025-02-28-SaneCppLibrariesUpdate.md">February</a>-<a href="%7Bfilename%7D2025-03-31-SaneCppLibrariesUpdate.md">March</a>)</h3>
+<p class="chapter">Do not allocate as if your life depends on it!</p>
+
+<p>The foundation for the &quot;No Allocations&quot; guarantee was laid early in the year.</p>
+<ul>
+<li><strong><code>Containers</code> Rewrite (<a href="%7Bfilename%7D2025-02-28-SaneCppLibrariesUpdate.md">February</a>):</strong> The <code>Containers</code> library was rewritten, and the crucial <code>Buffer</code> and <code>SmallBuffer</code> types were born in <code>Foundation</code>, and later on isolated inside the <code>Memory</code> library.</li>
+<li><strong>Advanced Memory Management (<a href="%7Bfilename%7D2025-03-31-SaneCppLibrariesUpdate.md">March</a>):</strong><br>A number of useful features were added:<ul>
+<li><strong>Custom Allocators:</strong><br>  A global, scoped, non-template-based allocator system for strategies like arena allocation.</li>
+<li><strong>Relative Pointers:</strong><br>  To enable fast, memcpy-able serialization of complex data structures (if you can accept a little bit of un-avoidable UB...).</li>
+<li><strong>Virtual Memory:</strong><br>  <code>VirtualAllocator</code> allows reserving large chunks of virtual address space to avoid reallocations.</li>
+</ul>
+</li>
+</ul>
+<a href="/images/2025-03-31-SaneCppLibrariesUpdate/CustomVirtualAllocator.png" target="_blank">
+<img src="/images/2025-03-31-SaneCppLibrariesUpdate/CustomVirtualAllocator.png">
+</a>
+
+<a href="/images/2025-04-30-SaneCppLibrariesUpdate/StructDump.jpg" target="_blank">
+<img src="/images/2025-04-30-SaneCppLibrariesUpdate/StructDump.jpg">
+</a>
+
+<h3 id="tooling-and-developer-experience">🛠️ Tooling and Developer Experience</h3>
+<p>A major theme this year was making the libraries easier to use and develop.</p>
+<ul>
+<li><strong>Single-File Libraries (<a href="%7Bfilename%7D2025-08-31-SaneCppLibrariesUpdate.md">August</a>):</strong><br>A huge usability win! All libraries can now be amalgamated into single header files.<br>A <a href="https://pagghiu.github.io/SaneCppLibraries/page_single_file_libs.html">browser-based tool</a> makes it incredibly easy to generate them.</li>
+<li><strong>GDB Pretty Printer (<a href="%7Bfilename%7D2025-09-30-SaneCppLibrariesUpdate.md">September</a>):</strong><br>With <code>LLDB</code> and <code>MSVC</code> visualizers already present, the addition of a <code>GDB</code> pretty printer completed the set, providing a first-class debugging experience for the project&#39;s custom containers.</li>
+<li><strong>Automated Dependency Checking (<a href="%7Bfilename%7D2025-09-30-SaneCppLibrariesUpdate.md">September</a>):</strong><br>The CI now automatically verifies that new code doesn&#39;t introduce unwanted dependencies, enforcing architectural hygiene.</li>
+<li><strong>Self-Hosting Bootstrap (<a href="%7Bfilename%7D2025-10-31-SaneCppLibrariesUpdate.md">October</a>):</strong><br>The build tool system (<code>SC::Tools</code>) threw away its dependency on <code>make</code>/<code>nmake</code> and now bootstraps itself with a minimal, dependency-free C++ program (which was later ported to C for even faster startup!).</li>
+</ul>
+<a href="https://pagghiu.github.io/SaneCppLibraries/single_file_libs.html" target="_blank">
+<img src="/images/2025-08-31-SaneCppLibrariesUpdate/SCAmalgamationGenerator.jpg">
+</a>
+
+<h2 id="community-content-and-growth">Community, Content &amp; Growth</h2>
+<p>The project is still a solo development effort for the most part, but this year saw a few contributions!<br>A special thank you to <strong><a href="http://coz.is">Francesco &quot;cozis&quot; Cozzuto</a></strong> for his useful contributions and bug reports.</p>
+<p>Growth on GitHub has been slow and steady.<br>While there&#39;s no exponential explosion in stars, the project continues to find its audience, making me happy 😃.</p>
+<a href="https://star-history.com/#Pagghiu/SaneCppLibraries&Date" target="_blank">
+  <img src="https://api.star-history.com/svg?repos=Pagghiu/SaneCppLibraries&type=Date" alt="Star History Chart">
+</a>
+
+<p>In terms of content, my focus this year shifted heavily from producing YouTube videos to implementing the architectural changes described above. I may come back to making videos at some point, once I&#39;m more satisfied with the status of the libraries, but the priority for now remains on the code.</p>
+<h2 id="looking-ahead-to-year-three">Looking Ahead to Year Three</h2>
+<p>With the architecture in a much cleaner state, the plan for the third year is to build on this solid foundation.</p>
+<ul>
+<li><strong>Mature Existing Libraries:</strong> The main objective is to bring more libraries from <code>Draft</code> and <code>MVP</code> states to <code>Usable</code>.<br>The top priority is the <code>Http</code> library, whose overhaul has already begun.</li>
+<li><strong>No New Libraries (Probably!):</strong> I will try <em>not</em> to add any new libraries. The focus will be on hardening and perfecting the existing ones.</li>
+<li><strong>Examples and Documentation:</strong> With the APIs stabilizing, improving documentation and adding more real-world examples will be more important than ever.</li>
+</ul>
+<p>It&#39;s been a marathon of a year focused on deep, foundational work.<br>Thank you to everyone who has followed along, starred the repository, or used the libraries. </p>
+<p>The journey is far from over!</p>
+<p>See you soon! 🎊👋🏼</p>
+</div> </article>  </div>  </div> </main> <footer class="blog-footer" data-astro-cid-4dqtj3le> <div class="shell" data-astro-cid-4dqtj3le> <span data-astro-cid-4dqtj3le>© Stefano Cristiano</span> <a href="/feeds/all.atom.xml" data-astro-cid-4dqtj3le>Atom feed</a> </div> </footer> </body></html> 
